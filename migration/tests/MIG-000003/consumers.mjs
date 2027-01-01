@@ -9,7 +9,9 @@ const groups = [1, 5, 10].map((size, i) => ({ range: { start: 10 * i, end: 10 * 
 for (const [start, end, length] of [
 	[0, 0, 1], [10, 20, 1], [2, 8, 1], [2, 8, 2], [12, 18, 2], [2, 18, 2], [2, 28, 3],
 	[0, 10, 2], [8, 5, 1], [-Infinity, Infinity, 3], [NaN, 7, 1], [1, NaN, 1],
-	[-0, 10, 1], [0, -0, 1]
+	[-0, 10, 1], [0, -0, 1],
+	// A finite bound can rule out a group even when the opposite bound is NaN.
+	[11, NaN, 2], [NaN, -1, 2]
 ]) {
 	const clipped = groupIntersect({ start, end }, groups.slice(0, length));
 	const numbers = [start, end, length, ...clipped.flatMap(g => [g.range.start, g.range.end, g.size])];
@@ -34,4 +36,11 @@ for (const [start, end, from, to] of [[2, 6, 3, 4], [3, 4, 2, 6], [1, 7, 0, 4], 
 	const insert = Range.relativeComplement(after, before).reverse();
 	const encode = ranges => ranges.flatMap(r => [r.start, r.end]);
 	console.log('rows', start, end, from, to, remove.length, ...encode(remove), ...encode(insert));
+}
+
+// Unbounded cuts exercise fragment ordering without treating infinities as row indices.
+for (const [start, end, from, to] of [[-Infinity, 8, -Infinity, 3], [0, Infinity, 3, Infinity]]) {
+	const parts = Range.relativeComplement({ start, end }, { start: from, end: to });
+	assert.equal(parts.length, 2);
+	console.log('fragments', start, end, from, to, ...parts.flatMap(r => [r.start, r.end]));
 }
