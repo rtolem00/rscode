@@ -24,6 +24,7 @@ node --test migration/tests/*/upstream.test.mjs
 | MIG-000002 | [Rotation](modules/rot.md) preserves index cycling, intermediate rounding, signed zero and grid positions. |
 | MIG-000003 | [Ranges](../migration/tests/MIG-000003/README.md) preserve clipping, anchor placement, row changes and unbounded fragments. |
 | MIG-000004 | [Numeric bounds](../migration/tests/MIG-000004/README.md) cover ordered binary64 operations, real debounce sessions and notebook range contracts. |
+| MIG-000005 | [Counter](../migration/tests/MIG-000005/README.md) verifies per-workspace identifiers and request routing through the upstream search handlers. |
 
 Run the independent [native coverage checks](COVERAGE.md) separately. Compare a new regression run with the same platform, harness and original test IDs. Investigate every new or worsened failure. Keep the [baseline exceptions](../migration/baseline-exceptions.json) open until their causes are established. Isolated success cannot justify suppressing a suite failure.
 

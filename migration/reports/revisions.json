@@ -115,11 +115,19 @@
       "pr": 22,
       "issue": 20,
       "tree": "2912d03360fc51c22d752967532af4e24feeb0ea"
+    },
+    {
+      "branch": "migration/MIG-000005-counter",
+      "local": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+      "remote": "016122dedc817d68c56af2b4b06e7296a77952e0",
+      "pr": 24,
+      "issue": 23,
+      "tree": "5b31d8e03c6efde764865d931b6e1750ae585fd6"
     }
   ],
   "history": "Branch data records the original review revisions. Development merge receipts record the actual base and final heads, including reservation fixes and module declaration reconciliation. The verified tree is the object tested locally. Review archives are closed without merge and retained. No production replacement.",
   "historical_checkpoint": "f950db5370fb022de8ba7a0d9427f3364b41b831",
-  "verified_through": "684a80b520b749014894482900ad48755fe31a78",
+  "verified_through": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
   "review_archives": [
     15,
     18,
@@ -197,6 +205,14 @@
       "tree": "8a1c9587bfda0f4c74e465c2a0600925761fd4df",
       "merged": "684a80b520b749014894482900ad48755fe31a78",
       "verified_after_merge": true
+    },
+    {
+      "pr": 22,
+      "base": "684a80b520b749014894482900ad48755fe31a78",
+      "head": "031f40a041673efeca755329561b0b46729635e6",
+      "tree": "c0cfdf7be54c83f4beffa1a4d078b4ee71e742d2",
+      "merged": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
+      "verified_after_merge": true
     }
   ],
   "evidence_map": {
@@ -211,6 +227,10 @@
     "9b912a6098633d59c2a6e83f4ce679a17e02bff1": {
       "path": "migration/tests/MIG-000004",
       "published": "ae52abc41a9957e7a8933f07a89926403eb0db07"
+    },
+    "d5ceb5cd66169bae9ccd62e3b7bb8eb525debb34": {
+      "path": "migration/tests/MIG-000005",
+      "published": "016122dedc817d68c56af2b4b06e7296a77952e0"
     }
   }
 }

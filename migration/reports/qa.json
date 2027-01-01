@@ -7,7 +7,8 @@
     14,
     17,
     18,
-    22
+    22,
+    24
   ],
   "evidence": [
     {
@@ -110,6 +111,36 @@
         "integration": 10,
         "differential": 10
       },
+      "production_unchanged": true
+    },
+    {
+      "ids": [
+        "MIG-000005"
+      ],
+      "revision": "016122dedc817d68c56af2b4b06e7296a77952e0",
+      "local": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+      "checks": [
+        "fmt, Clippy, rustdoc and debug and release tests",
+        "86 original tests and 51 original workspace tests",
+        "15 unit, 8 integration, 5 differential and 6 doctests",
+        "Separate UT, IT and combined 68/68 lines, 12/12 functions, 16/16 branches and 74/74 regions"
+      ],
+      "mutants": [
+        "initial one",
+        "negative zero",
+        "preincrement",
+        "no increment",
+        "step two",
+        "global sequence",
+        "premature wrap at MAX_SAFE_INTEGER",
+        "binary32 addition"
+      ],
+      "killed": {
+        "unit": 8,
+        "integration": 6,
+        "differential": 6
+      },
+      "limitations": "Only seeded UT caught premature wrap and binary32 addition in the first pass. Public precision tests requested. No approval for production.",
       "production_unchanged": true
     }
   ],

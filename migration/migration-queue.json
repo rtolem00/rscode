@@ -7,17 +7,17 @@
     "MIG-000001",
     "MIG-000002",
     "MIG-000003",
-    "MIG-000004"
+    "MIG-000004",
+    "MIG-000005"
   ],
   "next": [
     {
-      "task": "MIG-000005",
-      "issue": 23,
+      "task": "Review next pure numeric leaf",
       "owner": "dependency_analyzer",
-      "source": "src/vs/base/common/numbers.ts#Counter",
-      "requires": "Revalidate the workspace search, callback and cancellation contracts. Serialize shared changes after PR 22.",
-      "action": "Check the 11 upstream search cases. Characterize binary64 postincrement and request ID routing before implementation.",
-      "analysis": "migration/reports/next-leaves.json"
+      "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "requires": "Revalidate the graph and resolve the status of #24 before assigning shared files.",
+      "action": "Review the three original tests and SafeTriangle boundary. Characterize floating-point edge behavior in isolation. Keep all visual presentation deferred.",
+      "analysis": "migration/reports/after-counter.json"
     },
     {
       "task": "Repeat original baseline on a compatible host",
@@ -34,7 +34,7 @@
         "src/vs/editor/common/model/prefixSumComputer.ts"
       ],
       "state": "REANALYSIS_REQUIRED",
-      "action": "Review Counter after clamp to serialize the numbers module. Verify remaining edges before assignment. A development merge cannot satisfy a production dependency."
+      "action": "Confirm runtime edges and consumer scope before assigning. Revalidate any eligibility affected by a production merge."
     },
     {
       "task": "Normalization",
@@ -50,6 +50,38 @@
       "state": "DEFERRED_GUI",
       "inventory": "migration/inventory/files.ndjson.gz",
       "requires": "Verified nonvisual subsystems and framework ADR"
+    }
+  ],
+  "ranked_follow_up": [
+    {
+      "symbol": "isPointWithinTriangle",
+      "rank": 1,
+      "score": 3,
+      "eligibility": "Isolated arithmetic only"
+    },
+    {
+      "symbol": "formatTokenCount",
+      "rank": 2,
+      "score": 10,
+      "eligibility": "Isolated formatter with ECMAScript number conversion parity required"
+    },
+    {
+      "symbol": "MovingAverage",
+      "rank": 3,
+      "score": 10,
+      "eligibility": "Isolated class including both fields, update and getter"
+    },
+    {
+      "symbol": "SlidingWindowAverage",
+      "rank": 4,
+      "score": 25,
+      "eligibility": "Review array capacity, allocation errors and cache behavior before assigning the entire class"
+    },
+    {
+      "symbol": "randomChance",
+      "rank": 5,
+      "score": 27,
+      "eligibility": "BLOCKED"
     }
   ]
 }

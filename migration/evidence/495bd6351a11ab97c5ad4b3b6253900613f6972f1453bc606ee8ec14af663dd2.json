@@ -1,0 +1,11 @@
+{
+  "id": "MIG-000005",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+  "artifact": "migration/reports/counter-contracts.json",
+  "reason": "The original ExtHostWorkspace still assigns search IDs and routes callbacks in TypeScript. The isolated test controls the search transport. Production handoff is unverified.",
+  "recovery": "Migrate the search service dependencies. Verify real providers, fan-out, result ownership and cancellation. Resolve retained early-cancellation callbacks and precision-limit behavior before retiring the legacy class.",
+  "issue": "https://github.com/rtolem00/rscode/issues/23",
+  "legacyRetained": true
+}

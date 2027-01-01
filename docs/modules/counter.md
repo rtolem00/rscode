@@ -13,3 +13,9 @@ The upstream postincrement uses JavaScript numbers. At 2^53, adding one rounds t
 The [test mapping](../../migration/tests/MIG-000005/README.md) covers interleaved instances, independent defaults, private boundary cases and live reference comparisons. The integration test uses IDs returned by Rust with the original TypeScript workspace handlers. It controls the search transport and checks callback order, cancellation and failure. The separate reference run includes all eleven workspace text-search tests.
 
 The test channel is isolated from the application. Do not retire the TypeScript class until the workspace API, progress routing, cleanup, cancellation and extension workflows run through verified native consumers. Keep the GUI deferred.
+
+## Precision and test boundaries
+
+Independent review injected eight faults in disposable checkouts. Unit tests detected all eight. The first integration and differential runs each caught six. They caught an incorrect starting value, negative zero, preincrement, a missing increment, a double increment and a shared global sequence. The short public sequences could not distinguish addition in binary32 or premature wrapping at the safe-integer limit. The private unit fixture catches both.
+
+An exhaustive public run to 2^53 is impractical. Keep private boundary coverage paired with the original seeded observation. The library deliberately provides no seed or setter. The production handoff remains blocked on the downstream contract, and no exception is granted.

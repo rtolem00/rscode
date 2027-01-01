@@ -1,6 +1,6 @@
 # Rust Studio Code · RS Code
 
-Independent native Rust migration of Code - OSS 1.151.1 for Windows, Linux and macOS. The development branch contains the upstream reference, migration tools, four isolated Rust units and their evidence. The production editor remains Code - OSS. No native editor release is available.
+Independent native Rust migration of Code - OSS 1.151.1 for Windows, Linux and macOS. The development branch contains the upstream reference, migration tools, five isolated Rust units and their evidence. The production editor remains Code - OSS. No native editor release is available.
 
 **[Current status and blockers](MIGRATION.md)** · [Resume the work](docs/ONBOARDING.md) · [Build](docs/BUILD.md) · [Native coverage](docs/COVERAGE.md) · [Architecture](docs/ARCHITECTURE.md)
 
