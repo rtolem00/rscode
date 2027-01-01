@@ -1,0 +1,12 @@
+{
+  "id": "MIG-000005",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "constraint": "Expose construction and binary64 postincrement only. Preserve separate state per workspace. No public seed, clone or shared global counter.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "migration/reports/counter-contracts.json"
+    }
+  }
+}

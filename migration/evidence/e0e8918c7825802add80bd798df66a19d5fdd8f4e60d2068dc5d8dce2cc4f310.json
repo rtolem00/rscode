@@ -1,0 +1,22 @@
+{
+  "id": "MIG-000005",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "before": "The original Rust workspace lacked the Counter import. Rust tests failed at the intended missing symbol before implementation.",
+  "expected_increments": 8197,
+  "expected_resets": 32,
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests/counter.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/counter.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/counter_differential.rs"
+    }
+  }
+}
