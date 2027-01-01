@@ -83,7 +83,7 @@
             "branch_outcomes": 2
           }
         },
-        "branch_note": "No instrumented branches in rot. Explicit branches measured elsewhere.",
+        "branch_note": "Both outcomes measured for the strict word upper limit.",
         "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
       },
       "qa": "migration/reports/qa.json",
@@ -279,7 +279,7 @@
             "branch_outcomes": 14
           }
         },
-        "branch_note": "No instrumented branches in rot. Explicit branches measured elsewhere.",
+        "branch_note": "Fourteen measured outcomes, including the numeric helpers then in range.rs.",
         "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
       },
       "qa": "migration/reports/qa.json",
@@ -305,7 +305,7 @@
     }
   ],
   "production_migrations": 0,
-  "merged_prs": 0,
+  "merged_prs": 8,
   "runtime_bridges": 0,
   "active_reservations": {}
 }
