@@ -1,0 +1,243 @@
+{
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "node": "24.24.0",
+  "compiler_package": "@typescript/typescript6@6.0.2",
+  "harness": "upstream.test.mjs",
+  "status": "PRESERVED_LEGACY",
+  "rust_test_target": null,
+  "pass_count": 51,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "pending": 0,
+  "suites": [
+    {
+      "suite": "CharacterClassifier",
+      "source": "src/vs/editor/test/common/core/characterClassifier.test.ts",
+      "consumer": "src/vs/editor/common/core/characterClassifier.ts",
+      "related_contract": "byte_results_fit_the_real_classifier_and_preserve_active_values",
+      "passed": [
+        {
+          "line": 14,
+          "name": "works"
+        }
+      ]
+    },
+    {
+      "suite": "Editor ViewModel - PrefixSumComputer",
+      "source": "src/vs/editor/test/common/viewModel/prefixSumComputer.test.ts",
+      "consumer": "src/vs/editor/common/model/prefixSumComputer.ts",
+      "related_contract": "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage",
+      "passed": [
+        {
+          "line": 64,
+          "name": "comprehensive setValue and getIndexOf"
+        },
+        {
+          "line": 154,
+          "name": "getTotalSum with typical values"
+        },
+        {
+          "line": 160,
+          "name": "getTotalSum with all zeroes"
+        },
+        {
+          "line": 165,
+          "name": "getTotalSum with empty array"
+        },
+        {
+          "line": 169,
+          "name": "getTotalSum with single element"
+        },
+        {
+          "line": 177,
+          "name": "getPrefixSum with typical values"
+        },
+        {
+          "line": 188,
+          "name": "getPrefixSum with all zeroes"
+        },
+        {
+          "line": 197,
+          "name": "getPrefixSum with single element"
+        },
+        {
+          "line": 204,
+          "name": "getPrefixSum with empty array"
+        },
+        {
+          "line": 210,
+          "name": "getPrefixSum with leading/trailing zeroes"
+        },
+        {
+          "line": 223,
+          "name": "getIndexOf with typical values"
+        },
+        {
+          "line": 237,
+          "name": "getIndexOf with all zeroes"
+        },
+        {
+          "line": 243,
+          "name": "getIndexOf with single zero"
+        },
+        {
+          "line": 249,
+          "name": "getIndexOf with single element"
+        },
+        {
+          "line": 257,
+          "name": "getIndexOf with leading zeroes"
+        },
+        {
+          "line": 265,
+          "name": "getIndexOf with trailing zeroes"
+        },
+        {
+          "line": 273,
+          "name": "getIndexOf with interleaved zeroes"
+        },
+        {
+          "line": 281,
+          "name": "getIndexOf with all ones"
+        },
+        {
+          "line": 289,
+          "name": "getIndexOf with large value in single element"
+        },
+        {
+          "line": 299,
+          "name": "setValue no-op when value unchanged"
+        },
+        {
+          "line": 307,
+          "name": "setValue increase"
+        },
+        {
+          "line": 320,
+          "name": "setValue decrease"
+        },
+        {
+          "line": 330,
+          "name": "setValue to zero"
+        },
+        {
+          "line": 340,
+          "name": "setValue from zero"
+        },
+        {
+          "line": 349,
+          "name": "setValue on first element"
+        },
+        {
+          "line": 360,
+          "name": "setValue on last element"
+        },
+        {
+          "line": 369,
+          "name": "set all values to zero then restore"
+        },
+        {
+          "line": 384,
+          "name": "setValue multiple times on same index"
+        },
+        {
+          "line": 399,
+          "name": "insertValues at beginning"
+        },
+        {
+          "line": 413,
+          "name": "insertValues at end"
+        },
+        {
+          "line": 422,
+          "name": "insertValues in the middle"
+        },
+        {
+          "line": 433,
+          "name": "insertValues with zeroes"
+        },
+        {
+          "line": 444,
+          "name": "insertValues into all-zeroes"
+        },
+        {
+          "line": 457,
+          "name": "insertValues into empty computer"
+        },
+        {
+          "line": 469,
+          "name": "removeValues from beginning"
+        },
+        {
+          "line": 480,
+          "name": "removeValues from end"
+        },
+        {
+          "line": 489,
+          "name": "removeValues from the middle"
+        },
+        {
+          "line": 501,
+          "name": "removeValues all"
+        },
+        {
+          "line": 508,
+          "name": "removeValues single element"
+        },
+        {
+          "line": 518,
+          "name": "removeValues zero-valued elements"
+        },
+        {
+          "line": 529,
+          "name": "insert then remove"
+        },
+        {
+          "line": 541,
+          "name": "remove then insert at same position"
+        },
+        {
+          "line": 552,
+          "name": "setValue then insert then remove"
+        },
+        {
+          "line": 567,
+          "name": "multiple queries between mutations are consistent"
+        },
+        {
+          "line": 584,
+          "name": "large values"
+        },
+        {
+          "line": 599,
+          "name": "many elements"
+        },
+        {
+          "line": 610,
+          "name": "many elements all zeroes"
+        },
+        {
+          "line": 620,
+          "name": "setValue between queries re-validates correctly"
+        }
+      ]
+    },
+    {
+      "suite": "MinimapCharRenderer",
+      "source": "src/vs/editor/test/browser/view/minimapCharRenderer.test.ts",
+      "consumer": "src/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.ts",
+      "related_contract": null,
+      "passed": [
+        {
+          "line": 71,
+          "name": "letter d @ 2x"
+        },
+        {
+          "line": 100,
+          "name": "letter d @ 1x"
+        }
+      ]
+    }
+  ]
+}
