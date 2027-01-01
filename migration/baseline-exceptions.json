@@ -1,0 +1,1407 @@
+{
+  "schema": 1,
+  "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "platform": "linux-x64",
+  "observed_on": "2027-01-02",
+  "timezone": "Asia/Tokyo",
+  "scope": "Unmodified upstream Node suite in a partially provisioned workspace. Every row is open. No suppression, exception approval, flakiness determination or regression waiver.",
+  "evidence": "reports/upstream.md",
+  "environment": "environment.json",
+  "owner": "bootstrap",
+  "reproduce": [
+    "pnpm run transpile-client",
+    "pnpm run test-node --workers 1"
+  ],
+  "result": {
+    "passing": 34685,
+    "pending": 244,
+    "failing": 134,
+    "total": 35063,
+    "exit": 1,
+    "duration_reported": "12m"
+  },
+  "identity": "NODE- plus the first 16 lowercase hexadecimal characters of SHA-256 over the UTF-8 baseline commit, file, suite and test joined with LF and no trailing newline. Line and ordinal are advisory.",
+  "source_validation": "Each reported name and location matched exactly one TypeScript test registration within the stated suite on the pinned revision.",
+  "classification_policy": {
+    "ENVIRONMENT": "Observed failure at a host operation with a direct permission or system interface error. Retry on a compatible host before attribution.",
+    "UNRESOLVED": "Cause not established. Earlier network, IPC and installation errors do not establish causality.",
+    "RESOURCE_CONTENTION": "Needs measured evidence of resource pressure causing the failure.",
+    "VERIFIED_UPSTREAM_DEFECT": "Requires reproduction on a fully provisioned baseline with isolated cause.",
+    "CONFIRMED_NONDETERMINISM": "Requires repeated controlled runs and evidence of variable outcomes.",
+    "MIGRATION_REGRESSION": "New or worsened failure on the candidate or integrated revision relative to comparable baseline runs."
+  },
+  "by_class": {
+    "ENVIRONMENT": 26,
+    "UNRESOLVED": 108
+  },
+  "by_signal": {
+    "ARCHIVE_HASH_EXPECTATION": 1,
+    "ARCHIVE_STRUCTURE_EXPECTATION": 1,
+    "DEEP_EQUAL": 14,
+    "DOWNLOAD_502": 16,
+    "INTERFACE_ERROR": 6,
+    "LISTEN_DENIED": 20,
+    "LOCK_RESULT": 3,
+    "MODEL_START_LOCK": 25,
+    "SOCKET_ARGUMENTS": 3,
+    "TIMEOUT_5000": 42,
+    "UNDEFINED_DESTROYED": 1,
+    "UNDEFINED_HEADERS": 2
+  },
+  "signals": {
+    "LISTEN_DENIED": "Node reported listen EPERM while binding a socket.",
+    "INTERFACE_ERROR": "Node returned ERR_SYSTEM_ERROR from uv_interface_addresses, system error 1.",
+    "SOCKET_ARGUMENTS": "Socket.connect raised ERR_MISSING_ARGS for missing options, port or path.",
+    "DOWNLOAD_502": "SDK downloader reported HTTP 502.",
+    "ARCHIVE_HASH_EXPECTATION": "Expected archive checksum error did not match the observed HTTP 502 download failure.",
+    "ARCHIVE_STRUCTURE_EXPECTATION": "Expected missing node_modules error did not match the observed HTTP 502 download failure.",
+    "TIMEOUT_5000": "Mocha exceeded the 5000 ms test timeout.",
+    "DEEP_EQUAL": "ERR_ASSERTION on deep equality.",
+    "LOCK_RESULT": "Deep equality failed with actual result filesInUse.",
+    "UNDEFINED_HEADERS": "TypeError reading headers from undefined.",
+    "UNDEFINED_DESTROYED": "TypeError reading destroyed from undefined.",
+    "MODEL_START_LOCK": "LocalModelServingError during ServerSupervisor._acquireLock."
+  },
+  "failures": [
+    {
+      "id": "NODE-3b7be96a4496ee0f",
+      "ordinal": 1,
+      "file": "src/vs/base/parts/ipc/test/node/ipc.net.test.ts",
+      "line": 646,
+      "suite": "IPC, create handle",
+      "test": "createRandomIPCHandle",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-6492a90fd66fa7b1",
+      "ordinal": 2,
+      "file": "src/vs/base/parts/ipc/test/node/ipc.net.test.ts",
+      "line": 650,
+      "suite": "IPC, create handle",
+      "test": "createStaticIPCHandle",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-b4a3edc4d396b55e",
+      "ordinal": 3,
+      "file": "src/vs/base/parts/ipc/test/node/ipc.net.test.ts",
+      "line": 676,
+      "suite": "IPC, create handle",
+      "test": "portable copies sharing a runtime directory route clients to their own servers",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-907f3527a3bc14fb",
+      "ordinal": 4,
+      "file": "src/vs/base/test/node/id.test.ts",
+      "line": 36,
+      "suite": "ID",
+      "test": "getMac",
+      "classification": "ENVIRONMENT",
+      "signal": "INTERFACE_ERROR"
+    },
+    {
+      "id": "NODE-7f1b5e807f8feaab",
+      "ordinal": 5,
+      "file": "src/vs/platform/agentHost/test/node/agentHostClientForwarding.test.ts",
+      "line": 292,
+      "suite": "AgentHostClientForwarding",
+      "test": "forwards what clients offer to the processes the agent host starts, which get the environment before a client connects",
+      "classification": "UNRESOLVED",
+      "signal": "SOCKET_ARGUMENTS"
+    },
+    {
+      "id": "NODE-83b5b61731dfbfca",
+      "ordinal": 6,
+      "file": "src/vs/platform/agentHost/test/node/agentHostClientForwarding.test.ts",
+      "line": 473,
+      "suite": "AgentHostClientForwarding",
+      "test": "reports a connection that sandboxing closed while the client was connecting to its agent as sandboxed",
+      "classification": "UNRESOLVED",
+      "signal": "SOCKET_ARGUMENTS"
+    },
+    {
+      "id": "NODE-911095b102ba2b74",
+      "ordinal": 7,
+      "file": "src/vs/platform/agentHost/test/node/agentHostClientForwarding.test.ts",
+      "line": 531,
+      "suite": "AgentHostClientForwarding",
+      "test": "reports why the client could not connect to its agent or answer a Git credential request, with fixed values only",
+      "classification": "UNRESOLVED",
+      "signal": "SOCKET_ARGUMENTS"
+    },
+    {
+      "id": "NODE-e542e770a8ef90ff",
+      "ordinal": 8,
+      "file": "src/vs/platform/agentHost/test/node/agentHostExtensionApi.test.ts",
+      "line": 86,
+      "suite": "AgentHostExtensionApiServer",
+      "test": "runs arbitrary commands in the window that owns each launch's session",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-7ee8ab14600bee5a",
+      "ordinal": 9,
+      "file": "src/vs/platform/agentHost/test/node/agentHostExtensionApi.test.ts",
+      "line": 125,
+      "suite": "AgentHostExtensionApiServer",
+      "test": "rejects unauthenticated, forged, replayed and stale callers and preserves connections across window reconnects",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-47dd904083c4f76a",
+      "ordinal": 10,
+      "file": "src/vs/platform/agentHost/test/node/agentHostExtensionApi.test.ts",
+      "line": 191,
+      "suite": "AgentHostExtensionApiServer",
+      "test": "enforces frame validation, size limits, handshake deadlines, socket cleanup and Unix permissions",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-aaee28945b26e0d1",
+      "ordinal": 11,
+      "file": "src/vs/platform/agentHost/test/node/agentHostExtensionApi.test.ts",
+      "line": 251,
+      "suite": "AgentHostExtensionApiServer",
+      "test": "cancels the channel wait token when its extension process disconnects",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-067fd99bd4bd8aa5",
+      "ordinal": 12,
+      "file": "src/vs/platform/agentHost/test/node/agentHostExtensionApi.test.ts",
+      "line": 268,
+      "suite": "AgentHostExtensionApiServer",
+      "test": "serves the @vscode/agent-host module to a launched extension process",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-ab44a65a227d8b5b",
+      "ordinal": 13,
+      "file": "src/vs/platform/agentHost/test/node/agentHostRequestService.test.ts",
+      "line": 734,
+      "suite": "AgentHostProxyResolver",
+      "test": "resolves proxies through a client sharing the network only while it is registered",
+      "classification": "ENVIRONMENT",
+      "signal": "INTERFACE_ERROR"
+    },
+    {
+      "id": "NODE-39c2cba2728e2754",
+      "ordinal": 14,
+      "file": "src/vs/platform/agentHost/test/node/agentHostRequestService.test.ts",
+      "line": 763,
+      "suite": "AgentHostProxyResolver",
+      "test": "re-resolves proxies when a client sharing the network reports a change",
+      "classification": "ENVIRONMENT",
+      "signal": "INTERFACE_ERROR"
+    },
+    {
+      "id": "NODE-251029ca55631b38",
+      "ordinal": 15,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 326,
+      "suite": "AgentSdkDownloader",
+      "test": "resolveInstalledSdkRoot never downloads on a cold or removed cache",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-94a0a605414ecd3c",
+      "ordinal": 16,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 347,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: substitutes {sdkTarget} into urlTemplate",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-28878ccf416f4837",
+      "ordinal": 17,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 352,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: cache miss → downloads, extracts, writes sentinel",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-fc8bf5924f09e728",
+      "ordinal": 18,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 360,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: reports monotonic download progress ending at totalBytes",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-492ba8a49f783c35",
+      "ordinal": 19,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 386,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: counts only the endpoints of a download, with the time it took",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-9b645d9a22e2dfbe",
+      "ordinal": 20,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 419,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: marks progress explicitly requested by a user-initiated flow",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-98f2711dbfbf90b8",
+      "ordinal": 21,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 435,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: a user asking by hand retries through the negative cache",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-d45ae96a599c1d67",
+      "ordinal": 22,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 456,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: cache hit returns immediately without re-downloading",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-fc9395f5003a4f1f",
+      "ordinal": 23,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 471,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: replaces a legacy cache without an archive receipt",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-ec2de76e054e851b",
+      "ordinal": 24,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 492,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: a changed pin does not reuse a cache verified against another archive",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-1d0d64d53300d8a1",
+      "ordinal": 25,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 509,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: rejects a substituted archive before extraction",
+      "classification": "UNRESOLVED",
+      "signal": "ARCHIVE_HASH_EXPECTATION"
+    },
+    {
+      "id": "NODE-fdc1cce52b176916",
+      "ordinal": 26,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 526,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: a completed cache does not rehash files on reuse",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-1c47f16db7eae9c8",
+      "ordinal": 27,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 541,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: repairs a cache missing node_modules despite its completion marker",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-c02a97f384f07c32",
+      "ordinal": 28,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 561,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: repairs an SDK directory replaced by a file",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-594c3325197049e3",
+      "ordinal": 29,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 582,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: concurrent repair restores a missing SDK directory",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-e8894211c9459ddc",
+      "ordinal": 30,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 600,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: rejects a pinned archive without node_modules",
+      "classification": "UNRESOLVED",
+      "signal": "ARCHIVE_STRUCTURE_EXPECTATION"
+    },
+    {
+      "id": "NODE-fada95728349bffa",
+      "ordinal": 31,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 641,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: cache dir includes sdkTarget so Universal launches stay separate",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-8b5f91b35c68bcfe",
+      "ordinal": 32,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 714,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot: concurrent calls in same process share one download",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-7325078ac0263bdd",
+      "ordinal": 33,
+      "file": "src/vs/platform/agentHost/test/node/agentSdkDownloader.test.ts",
+      "line": 744,
+      "suite": "AgentSdkDownloader",
+      "test": "loadSdkRoot records its use so that other processes keep the version",
+      "classification": "UNRESOLVED",
+      "signal": "DOWNLOAD_502"
+    },
+    {
+      "id": "NODE-7b980d258e92b9b2",
+      "ordinal": 34,
+      "file": "src/vs/platform/agentHost/test/node/copilotAgent.test.ts",
+      "line": 7977,
+      "suite": "CopilotAgent",
+      "test": "injects @vscode/agent-host into extension launches only when windows are reachable, and rejects callers without a live session",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-e44dd2b4e5ebff48",
+      "ordinal": 35,
+      "file": "src/vs/platform/agentHost/test/node/copilotAgent.test.ts",
+      "line": 8010,
+      "suite": "CopilotAgent",
+      "test": "requires explicit chat membership for @vscode/agent-host commands and never falls back to another peer chat window",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-1a403944d3ec2110",
+      "ordinal": 36,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 179,
+      "suite": "localModel downloader",
+      "test": "fresh download: sequential, verified, placed; sidecars and lock removed; progress phases; telemetry",
+      "classification": "UNRESOLVED",
+      "signal": "LOCK_RESULT"
+    },
+    {
+      "id": "NODE-a23a1664a9d13ee6",
+      "ordinal": 37,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 205,
+      "suite": "localModel downloader",
+      "test": "a file without a published checksum (a regional replica) needs a strong ETag, which binds it; its SHA-256 is computed, and its placed copy, which nothing verifies, downloads again",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-df2fbb3e7c4741a4",
+      "ordinal": 38,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 228,
+      "suite": "localModel downloader",
+      "test": "a retry after a later file failed replaces a placed copy it can't reuse instead of downloading a second copy beside it",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-79839e4b27a4974c",
+      "ordinal": 39,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 251,
+      "suite": "localModel downloader",
+      "test": "resumes with Range + If-Match against a matching sidecar (206)",
+      "classification": "UNRESOLVED",
+      "signal": "UNDEFINED_HEADERS"
+    },
+    {
+      "id": "NODE-4276f280f1c961c7",
+      "ordinal": 40,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 268,
+      "suite": "localModel downloader",
+      "test": "a changed ETag resets the partial file (identityChanged); a mismatched sidecar restarts from zero",
+      "classification": "UNRESOLVED",
+      "signal": "UNDEFINED_HEADERS"
+    },
+    {
+      "id": "NODE-cb84eb378f194635",
+      "ordinal": 41,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 286,
+      "suite": "localModel downloader",
+      "test": "SAS 403 re-resolves (at most twice) with unchanged identity",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-3a2a98688c55c958",
+      "ordinal": 42,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 306,
+      "suite": "localModel downloader",
+      "test": "transient failures retry from the partial file with backoff (a stall, a dropped connection, HTTP 503, a connect timeout); progress resets the count; a weak ETag is never sent as If-Match",
+      "classification": "UNRESOLVED",
+      "signal": "LOCK_RESULT"
+    },
+    {
+      "id": "NODE-6990529b689b74f6",
+      "ordinal": 43,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 347,
+      "suite": "localModel downloader",
+      "test": "after 8 consecutive transient failures without progress the download pauses with network and keeps the partial for Retry; a strong ETag is sent as If-Match",
+      "classification": "UNRESOLVED",
+      "signal": "LOCK_RESULT"
+    },
+    {
+      "id": "NODE-c0bc73194419d255",
+      "ordinal": 44,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 361,
+      "suite": "localModel downloader",
+      "test": "a stalled or cancelled transfer closes its connection before the retry or the cancellation completes (RequestServiceHttpClient over nodeRequest, a real local server)",
+      "classification": "UNRESOLVED",
+      "signal": "UNDEFINED_DESTROYED"
+    },
+    {
+      "id": "NODE-12fe9064ade2af83",
+      "ordinal": 45,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 432,
+      "suite": "localModel downloader",
+      "test": "an error buffered before the body is consumed (a reset right after the headers) reaches the consumer: readResponseText rejects, the download retries at once",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-0912b93d32913013",
+      "ordinal": 46,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 488,
+      "suite": "localModel downloader",
+      "test": "SHA-256 mismatch discards the file (integrity); missing checksum and URL policy are rejected",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-5ae9d725372e4396",
+      "ordinal": 47,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 540,
+      "suite": "localModel downloader",
+      "test": "cancel is immediate in every phase and keeps the partial file for resume",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-2e7efee25cd9fea1",
+      "ordinal": 48,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 572,
+      "suite": "localModel downloader",
+      "test": "download diagnostics: the request service logs only hosts and statuses (logUrl: false), the downloader only byte counts and codes",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-b165beb788eb64eb",
+      "ordinal": 49,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 610,
+      "suite": "localModel downloader",
+      "test": "rename retries for antivirus locks; verified final copies are reused",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-cd747b67cd72e21a",
+      "ordinal": 50,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/downloader.test.ts",
+      "line": 634,
+      "suite": "localModel downloader",
+      "test": "a lock held elsewhere fails with lockedElsewhere and touches nothing",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-11fbda383df3037d",
+      "ordinal": 51,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/processLock.test.ts",
+      "line": 60,
+      "suite": "localModel process lock",
+      "test": "one holder per handle, in this process too; released locks can be taken again",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-bfbd60655163070f",
+      "ordinal": 52,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 148,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "spawns the §5.8 command line, waits for /health, reads /props and passes the Auto gate after warm-up",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-3cdf11c87569819c",
+      "ordinal": 53,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 178,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a slow warm-up still serves direct selection but is not declared to Auto",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-bb608115175c298e",
+      "ordinal": 54,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 185,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "admission rejection reports memoryBusy, spawns nothing and releases the lock",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-1746c15858d7171c",
+      "ordinal": 55,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 195,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "one server owner per machine: a second supervisor is ownedElsewhere while the first holds the lock, and starts once it is released",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-1ca187cd68c49a71",
+      "ordinal": 56,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 216,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "orphan recovery stops a recorded server only when pid, start time and image all match; a gone or reused pid only deletes the record",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-113db972410fbe46",
+      "ordinal": 57,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 240,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "an orphan that is not confirmed stopped, or cannot be verified, blocks the start with Stop Previous Server and keeps its record",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-1da3d5d4a322197f",
+      "ordinal": 58,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 263,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a garbled record blocks with the orphan error; only Stop Previous Server deletes it",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-6613bd73fe6b7d1e",
+      "ordinal": 59,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 318,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a start time the OS cannot report is recorded as the spawn time, which recovery later matches; after a slow spawn nothing is recorded or kept running",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-3db565cadb2485c2",
+      "ordinal": 60,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 356,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "idle unload stops the server after IDLE_UNLOAD_MS only when nothing is in flight",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-54b035ec1c57802b",
+      "ordinal": 61,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 372,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "crashes restart after 5 s and 30 s with new generations, then report crashed with Retry",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-e014e97e335d4e30",
+      "ordinal": 62,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 399,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "the crashed error names Copilot Fusion while Auto is presented as Fusion",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-e4cb4ee8495416c4",
+      "ordinal": 63,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 418,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a user stop drains with no timeout; Stop Now ends the drain and terminates the server",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-507322f8d3f2569d",
+      "ordinal": 64,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 440,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a cancelled user stop leaves the server serving: queued, nothing happens; while it drains, new work is admitted again and holds still apply; not once a system stop escalated it",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-1911f71b3e9bd6ac",
+      "ordinal": 65,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 480,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a user stop completes when the last running response ends; a system stop waits at most 10 s",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-130d0c3337890fe8",
+      "ordinal": 66,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 505,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "start failures walk the downgrade sequence once per step, then report insufficientMemory",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-d903976017a125a7",
+      "ordinal": 67,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 534,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "load time: a build that doesn't know the model's architecture fails with runtimeUnsupportedModel at once, without downgrade retries, with directions to get one that can, naming the first llama.cpp release that runs MAI's architecture (maion-coder, b11658)",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-c66cfc4a6c17b84d",
+      "ordinal": 68,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 557,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "an address already in use retries with another ephemeral port",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-145ddf481cd1eaa8",
+      "ordinal": 69,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 569,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "concurrent starts of the same plan share one start",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-93637ca09fe0af1a",
+      "ordinal": 70,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 577,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a child that exits during the warm-up is a failed start: never ready, no lease, lock released",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-a0b8b1be7926822d",
+      "ordinal": 71,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 603,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a crash on the first completion without speculative decoding is a generic crash: no second downgrade, no loop",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-a471fcf0f1401dc2",
+      "ordinal": 72,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 616,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "an assertion on the first request after ready, with DFlash on, restarts without speculative decoding; a later crash restarts unchanged",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-7d73fbe7f25af579",
+      "ordinal": 73,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 640,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "marks the load of the retry without speculative decoding after it crashed this build (in the warm-up or on the first request); later starts that skip it are normal loads",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-3bf84f7fd9bde54e",
+      "ordinal": 74,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 721,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a start never replaces a server that has running responses; once drained it does",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-49998fccb55236d2",
+      "ordinal": 75,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 738,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a plan whose activation was superseded is never spawned",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-83342f2872ed2dea",
+      "ordinal": 76,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 751,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "the server record is written right after the spawn (transient refusals retried) and deleted once the exit is observed",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-d3cab48625ca2121",
+      "ordinal": 77,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 775,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a server whose record cannot be written is stopped and the start fails: nothing runs unrecorded",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-13c6f0431d74c8be",
+      "ordinal": 78,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 790,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "exits must be confirmed: a server that survives termination keeps its record and the lock until its exit is observed, and Stop Previous Server retries it",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-d66510ece90ab5d0",
+      "ordinal": 79,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 812,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "publishes the step and spawn time of the attempt being loaded, and how long the attempt that became ready took",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-ae5d76d731048db7",
+      "ordinal": 80,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 835,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a turn hold counts as one running response: a user drain waits for it and still admits its requests, an idle unload waits, a system drain does not, and Stop Now or a crash ends it",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-50698e6275d4c657",
+      "ordinal": 81,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 907,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a crash while a user drain waits for a turn ends its hold and the drain: the stop completes, with no restart",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-77a34355829faae8",
+      "ordinal": 82,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 939,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "disabling (a system stop) turns a user drain that waits for a turn into a bounded system drain: held requests are refused, in-flight ones get the system timeout",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-7e907e643722f84b",
+      "ordinal": 83,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 969,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "Stop Now issued right after a user stop is queued forces it: a turn's hold is not waited for; a later stop drains as usual",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-aea31ff69b001fec",
+      "ordinal": 84,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 997,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a start that is stopped or superseded publishes stopping at once, before its process is gone",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-c8148ecc4deed4cb",
+      "ordinal": 85,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 1024,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "Windows: a server that taskkill terminated but that is slow to exit (a large model releasing memory) is waited for, never sent SIGKILL",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-8fce4883b4b45824",
+      "ordinal": 86,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 1035,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a start that replaces a loaded model admits it only once the previous server has exited, so its memory counts as free",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-612499f842db02b4",
+      "ordinal": 87,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 1049,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "dispose never deletes the record or releases the lock before the child's exit is observed",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-5d93f45cff6fc8a1",
+      "ordinal": 88,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 1081,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a build that ignores LLAMA_API_KEY is replaced by one that takes the key on its command line, and later starts keep it there",
+      "classification": "UNRESOLVED",
+      "signal": "MODEL_START_LOCK"
+    },
+    {
+      "id": "NODE-2a6e46fb041c12c7",
+      "ordinal": 89,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 1114,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "an inconclusive check that the server requires the key is retried; a build that then turns out to ignore LLAMA_API_KEY is replaced by one with --api-key",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-d23fedf385e051f1",
+      "ordinal": 90,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts",
+      "line": 1136,
+      "suite": "localModel server supervisor (§5.8)",
+      "test": "a server that never confirms it requires the key is never published: after the --api-key restart is also inconclusive, the start fails with nothing running",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    },
+    {
+      "id": "NODE-7e146e15af2b4f2c",
+      "ordinal": 91,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 621,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "setUp checks the device, downloads, places, makes the first install active and loads it with a ready offer",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-04034494a2f7ac5f",
+      "ordinal": 92,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 669,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "with Use in Auto off (the default), an Auto session never loads the stopped model; turning it on loads it",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-16d264ebff4ecb98",
+      "ordinal": 93,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 686,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "model A keeps serving while B downloads; Cancel and Resume target B only",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-3a7e509e0bce22c5",
+      "ordinal": 94,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 719,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a download interrupted by a quit resumes on the next start; an explicit cancel does not",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-b890b470c060d595",
+      "ordinal": 95,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 774,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "content changed while paused asks again instead of resuming",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-1f94847f7f8d17c4",
+      "ordinal": 96,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 875,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a DFlash build that crashes on the first completion serves without speculative decoding, persisted per llama-server build and content: later starts skip DFlash; another build tries it again",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-d4dec83001612388",
+      "ordinal": 97,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 940,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "concurrent swap requests share one operation; the drain has no timeout and Stop Now ends it",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-d0dd34b0cff27212",
+      "ordinal": 98,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 979,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "context size: 64K/128K/256K up to the trained context, 128K by default; a change on the loaded model reloads it once running responses finish, and is remembered",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-1048bd6d4048408f",
+      "ordinal": 99,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1061,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a model with recurrent layers keeps context checkpoints its preset turns off, so later turns reuse the cache, as many as free system memory holds; other models keep the preset's value",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-d1745058f856e319",
+      "ordinal": 100,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1085,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "Stop Now ends the drain of a context size reload; the model then loads at the new size",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-85b516e54e032c05",
+      "ordinal": 101,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1105,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a context size chosen while an update loads the previous size reloads once the update settles, exactly once",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-63cc0985525474d8",
+      "ordinal": 102,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1143,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a context size chosen for a model that is not loaded applies at its next load",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-8d0c1da679a8a0f3",
+      "ordinal": 103,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1163,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "publishes the load step while the model loads, with the duration of the last comparable load once one completed",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-35d3b20fb4692e33",
+      "ordinal": 104,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1197,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a swap with no running responses never reports waiting for them: the old server unloading is part of loading; once its model is active, it isn't named as the one loaded next",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-6a93f7e2580a7c21",
+      "ordinal": 105,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1225,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "Cancel of a load is reflected at once (the operation ends, the server shows stopping before its process is gone); repeated Cancels do nothing more",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-f86a0c2a77228e29",
+      "ordinal": 106,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1260,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "the memory warning depends only on the device's total GPU memory and the estimate at the selected context: never on the catalog or a model of ours being loaded",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-806a52736a5950ec",
+      "ordinal": 107,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1312,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a UMA GPU next to a smaller discrete GPU: the UMA GPU is selected and pinned with --device",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-4ba63efc8251581f",
+      "ordinal": 108,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1360,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "serving compatibility: a model this llama.cpp can't run is still downloaded (resuming its partial), but not loaded or made active; with a llama.cpp that can, selecting it loads it",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-7af3baec73f19b6b",
+      "ordinal": 109,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1404,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "without a usable llama.cpp (none, or too old), a model is downloaded but not loaded; loading it gives directions (Get llama.cpp, Open Settings, Retry); once one is found, Retry or selecting the model again loads it and the failed change no longer reports its error",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-aa5521e281cd64da",
+      "ordinal": 110,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1452,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "every load resolves the setting's llama-server again: once an upgrade retargets its link (the old target gone), Start runs the new target; while the link dangles the load fails with directions, and Retry runs the build it points at next",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-3b200249c69835a5",
+      "ordinal": 111,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1507,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a setup agreed to only for model files already on this device never downloads: when the files are gone, the automatic resume and Resume ask again (consentChanged)",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-5f000193856a40f9",
+      "ordinal": 112,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1543,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a device that stops being an NVIDIA GPU while a swap waits for running responses: the incoming model never loads, the server stops, and neither a start nor a direct request loads one",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-3ba0aef597e3f716",
+      "ordinal": 113,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1575,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "serving compatibility: a supported architecture, an inconclusive probe or an unknown architecture continue to the download",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-1c5e8005e2773d46",
+      "ordinal": 114,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1632,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "load time: a model whose architecture llama.cpp does not know fails with runtimeUnsupportedModel once, without downgrade retries, naming the first release that runs it when only recent releases do (maion-coder)",
+      "classification": "UNRESOLVED",
+      "signal": "DEEP_EQUAL"
+    },
+    {
+      "id": "NODE-c522263c5bfdf2b4",
+      "ordinal": 115,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1706,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a foreign install found on disk is set up by verifying it (adopted, not owned) and then loads",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-0109cb618f0515d5",
+      "ordinal": 116,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1744,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "memory pressure at admission reports memoryBusy with Retry; Retry loads once memory is free",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-c23ed5b51e654730",
+      "ordinal": 117,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1763,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a second install does not become active: it gets a ready offer and an inactive row; direct turns route through the sentinel row to the active model and fail closed for the inactive one",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-287f5459b8a0394a",
+      "ordinal": 118,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1796,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a turn that used the model keeps it through a swap until the turn ends: the drain counts it as one response, its next request is still served, other sessions are refused",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-81c8b9040d18c307",
+      "ordinal": 119,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1832,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a turn that used the model keeps it through a context size reload until the turn ends; its next request is still served at the old size",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-467e7e9e9db386bc",
+      "ordinal": 120,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1869,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "Stop Now ends a drain that waits for a turn: the swap completes and the turn no longer holds the old model",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-7722f32d5d414d0d",
+      "ordinal": 121,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1896,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "cancelling a swap while it waits for running responses keeps the previous model loaded and active: it serves the turn and other sessions again, and nothing else loads",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-26f81510af4c6517",
+      "ordinal": 122,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1944,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a hold ends with its turn however the turn ends: replaced by the session's next turn (a cancelled turn), ended, or the provider disposed",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-262317cf81a8036c",
+      "ordinal": 123,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 1988,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "update: a newer build downloads into a new version, switches active.json, reloads once idle on a new generation, prunes the old version; Auto routes bound to the old content fall back as staleModel",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-d8a7326f1c8bda39",
+      "ordinal": 124,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 2057,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "model files VS Code recorded identical to a production build, in another registry folder, are used as that build without a download; unrecorded files there are neither listed nor touched",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-33d446dd71e24288",
+      "ordinal": 125,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 2116,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a load still being prepared never overtakes a swap: the newly active model and its running response are untouched",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-0088893fd8ad2dc2",
+      "ordinal": 126,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 2153,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "cancel during the first load stops that load and keeps a resumable paused record; Resume loads it",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-a54956b5d0e24c1f",
+      "ordinal": 127,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 2176,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a setup whose files were placed before its first load was interrupted only loads, even when its consent was recorded in an earlier format: no consent is asked again and nothing downloads",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-c4282dab07775094",
+      "ordinal": 128,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 2255,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "cancelling a swap while its load is still being prepared never starts that model",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-ac8ac1dc05a37ae2",
+      "ordinal": 129,
+      "file": "src/vs/platform/agentHost/test/node/localModelBridge/shimLocalModelProvider.test.ts",
+      "line": 2278,
+      "suite": "localModel shim provider (§5.11, §5.12, §5.8.1)",
+      "test": "a download locked by another window, or by a holder that died, is published with Retry; the Retry clears a stale lock once, then downloads",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-18ab43d8043af856",
+      "ordinal": 130,
+      "file": "src/vs/platform/agentHost/test/node/protocolServerHandler.test.ts",
+      "line": 1078,
+      "suite": "ProtocolServerHandler",
+      "test": "serves proxy lookups through clients advertising the client proxy and stops after disconnect",
+      "classification": "UNRESOLVED",
+      "signal": "TIMEOUT_5000"
+    },
+    {
+      "id": "NODE-596767d7082c8099",
+      "ordinal": 131,
+      "file": "src/vs/platform/agentHost/test/node/serverUrls.test.ts",
+      "line": 13,
+      "suite": "serverUrls",
+      "test": "uses localhost for default local-only binding",
+      "classification": "ENVIRONMENT",
+      "signal": "INTERFACE_ERROR"
+    },
+    {
+      "id": "NODE-340fd64d93b3f9c4",
+      "ordinal": 132,
+      "file": "src/vs/platform/agentHost/test/node/serverUrls.test.ts",
+      "line": 20,
+      "suite": "serverUrls",
+      "test": "formats IPv6 websocket URLs with brackets",
+      "classification": "ENVIRONMENT",
+      "signal": "INTERFACE_ERROR"
+    },
+    {
+      "id": "NODE-0e900d995227b3de",
+      "ordinal": 133,
+      "file": "src/vs/platform/agentHost/test/node/serverUrls.test.ts",
+      "line": 59,
+      "suite": "serverUrls",
+      "test": "treats explicit non-loopback host as a network url",
+      "classification": "ENVIRONMENT",
+      "signal": "INTERFACE_ERROR"
+    },
+    {
+      "id": "NODE-b37385ae66751add",
+      "ordinal": 134,
+      "file": "src/vs/workbench/contrib/debug/test/node/streamDebugAdapter.test.ts",
+      "line": 51,
+      "suite": "Debug - StreamDebugAdapter",
+      "test": "StreamDebugAdapter (NamedPipeDebugAdapter) can initialize a connection",
+      "classification": "ENVIRONMENT",
+      "signal": "LISTEN_DENIED"
+    }
+  ]
+}
