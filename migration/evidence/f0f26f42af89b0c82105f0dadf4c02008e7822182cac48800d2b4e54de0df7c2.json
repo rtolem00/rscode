@@ -1,0 +1,82 @@
+{
+  "id": "MIG-000005",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "sourceBlob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "candidate": {
+    "rank": 2,
+    "id": "src/vs/base/common/numbers.ts#Counter",
+    "lines": [
+      32,
+      38
+    ],
+    "score": 8,
+    "runtime_application_dependencies": [],
+    "internal_edge": [
+      "src/vs/base/common/numbers.ts#Counter.getNext",
+      "src/vs/base/common/numbers.ts#Counter._next"
+    ],
+    "contract": "Initialize each instance at positive zero. Return the old number then increment in binary64. Preserve rounding at 2^53.",
+    "direct_file": "src/vs/workbench/api/common/extHostWorkspace.ts",
+    "direct_sites": {
+      "type": 215,
+      "construct": 248,
+      "findTextInFilesBase_getNext": 869
+    },
+    "additional_one_hop_modules": 26,
+    "indirect": "extHost.api.impl.ts:1231,1236 forwards workspace searches via findTextInFiles or findTextInFiles2 to findTextInFilesBase at extHostWorkspace.ts:967,824. The ID indexes callbacks and correlates search progress. It is allocated before the early cancellation return.",
+    "related_tests": "src/vs/workbench/api/test/browser/extHostWorkspace.test.ts:1067,1172 defines two suites with 11 search and cancellation cases. They do not demonstrate ID sequence parity.",
+    "probes": [
+      {
+        "fresh_instances": [
+          "A",
+          "B"
+        ],
+        "call_order": [
+          "A",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "observed": [
+          0,
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "diagnostic_private_field_seed": 9007199254740991,
+        "observed": [
+          9007199254740991,
+          9007199254740992,
+          9007199254740992
+        ]
+      }
+    ],
+    "probes_passed": 2,
+    "verdict": "Eligible for isolated characterization independently. Queue behind clamp for the shared file. Preserve per-instance ownership and separately verify callback routing and cancellation before replacing callers."
+  },
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    }
+  }
+}

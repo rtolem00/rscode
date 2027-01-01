@@ -218,5 +218,25 @@
     "id": "MIG-000004",
     "to": "BLOCKED",
     "evidence": "e7584b7d94c6a0df4737bd042310c3cfc3b08c7c639bfc84d707f321fbd3baa4"
+  },
+  {
+    "id": "MIG-000005",
+    "to": "DISCOVERED",
+    "source": "src/vs/base/common/numbers.ts"
+  },
+  {
+    "id": "MIG-000005",
+    "to": "ANALYZED",
+    "evidence": "f0f26f42af89b0c82105f0dadf4c02008e7822182cac48800d2b4e54de0df7c2"
+  },
+  {
+    "id": "MIG-000005",
+    "to": "ELIGIBLE",
+    "evidence": "6ccfd40e7feefd7e756a4af54656dfa7a5617459291225b570844fea2ff3cad2"
+  },
+  {
+    "id": "MIG-000005",
+    "to": "PLANNED",
+    "evidence": "67975692b69dc89db634c0f91fa0310c4bde40903ce313a4dce5b28331d7e655"
   }
 ]
