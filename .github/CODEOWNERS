@@ -28,3 +28,15 @@ src/vs/platform/quickinput/common/quickInput.ts @TylerLeonhardt
 # Adding entries here permits bracket notation for identifier properties;
 # review is required to make sure dot notation cannot be used instead.
 .eslint-allowed-bracket-notation-files @alexdima @dmitrivMS
+
+# RS Code fork stewardship
+/.codex/ @rtolem00
+/crates/ @rtolem00
+/migration/ @rtolem00
+/docs/ @rtolem00
+/.github/ISSUE_TEMPLATE/rscode-migration.md @rtolem00
+/.github/pull_request_template.md @rtolem00
+/AGENTS.md @rtolem00
+/MIGRATION.md @rtolem00
+/Cargo.* @rtolem00
+/rust-toolchain.toml @rtolem00
