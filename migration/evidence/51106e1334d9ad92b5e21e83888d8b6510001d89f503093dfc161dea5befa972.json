@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000001",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "target": "crates/base/common/src/uint.rs",
+  "semantics": "Preserve bitwise signed words and strict upper saturation.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "docs/modules/uint.md"
+    }
+  }
+}

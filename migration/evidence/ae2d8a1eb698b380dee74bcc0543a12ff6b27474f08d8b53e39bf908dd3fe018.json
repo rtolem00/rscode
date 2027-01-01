@@ -1,0 +1,22 @@
+{
+  "id": "MIG-000002",
+  "to": "ELIGIBLE",
+  "attempt": 0,
+  "unresolved": [],
+  "externalEquivalents": [],
+  "scope": "Isolated native implementation only. No external application-owned runtime prerequisites. No production replacement authorized.",
+  "checks": {
+    "resolvedRuntime": {
+      "result": "pass",
+      "artifact": "src/vs/base/common/numbers.ts"
+    },
+    "approvedEquivalents": {
+      "result": "pass",
+      "artifact": "docs/modules/rot.md"
+    },
+    "phase": {
+      "result": "pass",
+      "artifact": "migration/source-mapping.json"
+    }
+  }
+}

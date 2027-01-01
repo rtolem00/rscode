@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000002",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "artifact": "migration/tools/graph/evidence/focus.json",
+  "reason": "Seven grid and SCM call sites still use TypeScript rot. Library and grid contract tests do not replace those callers.",
+  "recovery": "Reanalyze the original consumers and integrate verified native replacements. Rerun coverage, differential, regression, application, platform, independent QA and GitHub checks on the candidate revision.",
+  "issue": "https://github.com/rtolem00/rscode/issues/5",
+  "legacyRetained": true,
+  "shippingSource": "src/vs/base/common/numbers.ts",
+  "integrated": false
+}

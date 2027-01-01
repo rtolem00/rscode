@@ -1,0 +1,42 @@
+{
+  "id": "MIG-000002",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "sourceBlob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "scope": "rot only",
+  "candidates": [
+    {
+      "symbol": "src/vs/base/common/numbers.ts#rot",
+      "line": 28,
+      "score": 1,
+      "complexity": 1,
+      "internalRuntime": [],
+      "staticCalls": 7
+    }
+  ],
+  "focusFingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+  "graphSHA256": "27729b35a7cfc03044dc45d99cd63aba8bea281622fdab303de7f5ee1518eb47",
+  "analysisScope": "Focused static analysis, limited to the selected symbols. Computed repository-wide references remain unresolved.",
+  "review": "Seven direct rot calls. The numbers module imports assert for other code. No such dependency occurs in the rot body.",
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "docs/modules/rot.md"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    }
+  }
+}

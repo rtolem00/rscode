@@ -1,0 +1,22 @@
+{
+  "id": "MIG-000002",
+  "to": "IMPLEMENTED",
+  "attempt": 0,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "localTaskCommit": "a6819813fa5550257c95c6bed84437415a0f849d",
+  "publishedTaskCommit": "7b304fcd2b1efa5b3e3b59b3fc67b73988493da5",
+  "testedBranch": "verification/native",
+  "targetBlob": "107dd14bb5fe6b450347510511aa684d152ee027",
+  "testsBlob": "aca1131e1f5761c0fb18f7248ac72202e319e284",
+  "scope": "Revision identifies the local verification tree. All task files other than the combined module declaration match it byte for byte. No GitHub check is inferred for the published commit.",
+  "checks": {
+    "rustBuild": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64.json"
+    },
+    "implementationCommit": {
+      "result": "pass",
+      "artifact": "a6819813fa5550257c95c6bed84437415a0f849d"
+    }
+  }
+}
