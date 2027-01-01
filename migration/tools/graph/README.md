@@ -154,3 +154,13 @@ the generated-repository fixtures, unit/integration suites and instrumentation
 tests. The earlier V8-only check missed a branch in reverse edge accumulation
 and fixture classification. The added tests verify both outcomes against
 real repository inputs. Independent QA and platform checks remain separate.
+
+### Next nonvisual candidates
+
+Run `node --test migration/tools/graph/test/range-characterization.cjs` to
+check the pinned source directly. This separate test lane reads three verified
+Git blobs, transpiles the two original modules and executes two original
+RangeMap test bodies with Node assertions. Additional checks exercise special
+floating-point values, boundary cases and input immutability. It isolates the
+behavior from the browser runner. [Candidate evidence](evidence/range.json)
+links the exact tests and explains the shared `IRange` dependency.
