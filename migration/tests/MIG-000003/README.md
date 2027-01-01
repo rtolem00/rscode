@@ -16,9 +16,10 @@ cargo test --workspace --locked --doc
 | Behavior | Verification |
 | --- | --- |
 | RangeMap / intersection at rangeMap.test.ts line 15 | Unit test range_map_intersection_preserves_the_upstream_cases preserves all fourteen upstream comparisons. Additional cases cover touching bounds, reversed intervals, signed zeros, infinities and NaN. |
-| RangeMap / multiIntersect at line 32 | Native clipping compares group boundaries, order and sizes with the actual groupIntersect export for the seven original examples and seven additional inputs. |
+| RangeMap / multiIntersect at line 32 | Native clipping compares group boundaries, order and sizes with the actual groupIntersect export for the seven original examples and nine additional inputs. A finite disjoint endpoint still rejects a group when its opposite endpoint is NaN. |
 | Anchor placement | The original layout2d export supplies four placements. Native overlap checks distinguish touching vertical intervals from placements that must shift horizontally. |
 | ListView.render row differences | Six transitions compare removal and reversed insertion fragments with the TypeScript operations and replay updates on native row storage. Browser DOM effects remain pending. |
+| Unbounded cuts | The native API and the original TypeScript export return both fragments in the same order, including a pair of equal infinities. These two cases compare bounds only. |
 | Every original method | The differential target compares the sixteen saved examples, 6,561 Cartesian boundary cases and 4,096 deterministic random tuples to live original behavior, including fragment order and signs of zero. |
 
 The original RangeMap and Layout suites run unchanged under Node's test runner with the original leak checks. The layout suite tests the one-dimensional function. The separate integration harness exercises the two-dimensional caller. No original test has been retired. The loader transpiles pinned TypeScript code in memory for tests only.

@@ -70,7 +70,7 @@ fn list_group_clipping_anchor_avoidance_and_visible_row_updates() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    let mut counts = [0; 3];
+    let mut counts = [0; 4];
     for row in String::from_utf8(output.stdout).unwrap().lines() {
         let (kind, data) = row.split_once(' ').unwrap();
         let cols: Vec<f64> = data
@@ -99,8 +99,17 @@ fn list_group_clipping_anchor_avoidance_and_visible_row_updates() {
                 rows(range(0), range(2), &cols[4..]);
                 counts[2] += 1;
             }
+            "fragments" => {
+                let boundaries: Vec<_> = range(0)
+                    .relative_complement(range(2))
+                    .into_iter()
+                    .flat_map(|part| [part.start, part.end])
+                    .collect();
+                check_numbers(&boundaries, &cols[4..]);
+                counts[3] += 1;
+            }
             other => panic!("unexpected upstream output: {other}"),
         }
     }
-    assert_eq!(counts, [14, 4, 6]);
+    assert_eq!(counts, [16, 4, 6, 2]);
 }
