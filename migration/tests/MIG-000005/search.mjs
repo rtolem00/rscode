@@ -6,7 +6,8 @@ const { NullLogService } = await import('../../../src/vs/platform/log/common/log
 const { URI } = await import('../../../src/vs/base/common/uri.ts');
 const { ExtensionIdentifier } = await import('../../../src/vs/platform/extensions/common/extensions.ts');
 
-const ids = process.argv.slice(2).map(Number);
+const highIds = process.argv[2] === '--precision';
+const ids = process.argv.slice(highIds ? 3 : 2).map(Number);
 assert.equal(ids.length, 7);
 const [early, live, multiple, cancelled, failed, next, other] = ids;
 const pending = [];
@@ -38,9 +39,13 @@ function deliver(ws, id, text) {
 
 const first = workspace();
 const second = workspace();
+// Warm the original service's own Counter by calling its ordinary method.
+// Avoid the cost and unrelated side effects of millions of search requests.
+const prior = highIds ? 2 ** 24 - 2 : 0;
+for (let i = 0; i < prior; i++) first._requestIdProvider.getNext();
 assert.deepEqual(await start(first, 'early', CancellationToken.Cancelled), {});
 assert.equal(pending.length, 0);
-assert.equal(early, 0);
+assert.equal(early, prior);
 const a = start(first, 'live');
 const b = first.findTextInFiles2({ pattern: 'multiple' }, { include: ['**/a', '**/b'] }, extension);
 const source = new CancellationTokenSource();

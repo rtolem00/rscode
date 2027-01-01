@@ -2,13 +2,9 @@
 use rscode_base_common::numbers::Counter;
 use std::process::Command;
 
-#[test]
-fn counter_matches_live_typescript_across_interleaved_replacements() {
+fn oracle(mode: &str) -> String {
     let output = Command::new("node")
-        .args([
-            "../../../migration/tests/MIG-000005/oracle.mjs",
-            "--differential",
-        ])
+        .args(["../../../migration/tests/MIG-000005/oracle.mjs", mode])
         .output()
         .expect("Node 24 and the pinned TypeScript compiler are required");
     assert!(
@@ -16,7 +12,30 @@ fn counter_matches_live_typescript_across_interleaved_replacements() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    let rows = String::from_utf8(output.stdout).unwrap();
+    String::from_utf8(output.stdout).unwrap()
+}
+
+#[test]
+fn counter_matches_live_typescript_across_binary32_precision_limit() {
+    let rows = oracle("--precision");
+    let mut counter = Counter::new();
+    for _ in 0..(1 << 24) - 2 {
+        counter.get_next();
+    }
+    assert_eq!(rows.lines().count(), 6);
+    for row in rows.lines() {
+        let bits = row.strip_prefix("0 ").unwrap();
+        assert_eq!(
+            counter.get_next().to_bits(),
+            u64::from_str_radix(bits, 16).unwrap(),
+            "{row}"
+        );
+    }
+}
+
+#[test]
+fn counter_matches_live_typescript_across_interleaved_replacements() {
+    let rows = oracle("--differential");
     let captured = include_str!("../../../../migration/tests/MIG-000005/boundaries.txt");
     assert!(
         rows.lines().take(5).eq(captured.lines().take(5)),

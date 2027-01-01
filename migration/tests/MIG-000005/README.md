@@ -9,7 +9,9 @@ From the repository root, make the locked TypeScript package available locally o
 ```sh
 node migration/tests/MIG-000005/oracle.mjs --characterize
 node migration/tests/MIG-000005/oracle.mjs --differential
+node migration/tests/MIG-000005/oracle.mjs --precision
 node migration/tests/MIG-000005/search.mjs 0 1 2 3 4 5 0
+node migration/tests/MIG-000005/search.mjs --precision 16777214 16777215 16777216 16777217 16777218 16777219 0
 cargo test --locked --lib numbers::tests::counter
 cargo test --locked --test counter
 cargo test --locked --test counter_differential
@@ -17,9 +19,13 @@ cargo test --locked --test counter_differential
 
 The ten lines in boundaries.txt encode instance and returned binary64 bits. Two fresh counters returned positive zero independently. The private diagnostic started at 2⁵³ − 2 and repeated 2⁵³ after the last exact increment. Only the original oracle and the Rust unit test seed private state. The public differential test replays the five captured ordinary calls and 8,192 more increments with 32 instance replacements. It compares every returned bit pattern.
 
+A second differential test advances fresh counters through 16,777,214 ordinary calls, then compares six results against live TypeScript through 16,777,219. Both tests together compare 8,203 results. The warmup calls do not count as comparisons.
+
 ## Search contracts
 
 The Rust integration test passes two independent ID sequences to the original ExtHostWorkspace. The test controls the main-thread search transport, leaving allocation, cancellation, result revival and callback dispatch in the original methods. An already-cancelled operation consumes ID 0 without starting a search. The first live request starts at 1. Two includes share ID 2. A cancelled request drops subsequent results. Rejection and successful completion both remove the relevant callback, and out-of-order progress reaches the matching live search. Another workspace starts at 0. The original callbacks returned five expected messages. Swapping IDs 1 and 2 failed the oracle.
+
+A second search test repeats the lifecycle across 2²⁴. The test advances the original workspace's request provider and the independent native instance by ordinary increments before dispatch. The multi-include search uses 16,777,216. The cancelled, failed and subsequent requests must have distinct IDs while the other workspace starts at zero. An isolated mutation using binary32 addition repeated 16,777,216. Both the high-ID search test and the differential test detected that defect independently.
 
 The pinned source allocates a callback before its early cancellation return. This test verifies the ID gap and absence of a transport request. It makes no claim that this path releases the callback. No search implementation or extension API is replaced.
 
