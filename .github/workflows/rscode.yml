@@ -34,7 +34,7 @@ jobs:
       - name: Verify the tested revision and all upstream oracle inputs
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          # Pinned src/ tree includes gridview, numeric dependencies, callers and regressions.
+          # Pinned src/ tree includes numeric and range inputs, all callers and regressions.
           test "$(git rev-parse HEAD:src)" = 4dc61ab812a5bec3b4668056ecc800be7ce2acb7
           test "$(git rev-parse HEAD:package.json)" = 46ec6b9ec6152e8225507fe65fd166920f02b15f
           git diff --exit-code HEAD -- src package.json
@@ -73,14 +73,17 @@ jobs:
       - name: Unit, integration and live differential tests
         run: |
           cargo test --workspace --locked --lib
-          cargo test --workspace --locked --test uint --test rot
-          cargo test --workspace --locked --test uint_differential --test rot_differential
+          cargo test --workspace --locked --test uint --test rot --test range
+          cargo test --workspace --locked --test uint_differential --test rot_differential --test range_differential
 
       - name: Check the original consumer regressions
         run: |
           node --test --test-reporter=tap migration/tests/MIG-000001/upstream.test.mjs | tee "$RUNNER_TEMP/regression.tap"
           grep -Fx '# pass 51' "$RUNNER_TEMP/regression.tap"
           grep -Fx '# tests 51' "$RUNNER_TEMP/regression.tap"
+          node --test --test-reporter=tap migration/tests/MIG-000003/upstream.test.mjs | tee "$RUNNER_TEMP/range.tap"
+          grep -Fx '# pass 29' "$RUNNER_TEMP/range.tap"
+          grep -Fx '# tests 29' "$RUNNER_TEMP/range.tap"
 
       - name: Install the coverage toolchain
         run: |
@@ -91,11 +94,11 @@ jobs:
         run: |
           mkdir -p target/rscode
           report=(--remap-path-prefix --include-build-script --no-default-ignore-filename-regex
-            --ignore-filename-regex '(^|[/\\])crates[/\\]base[/\\]common[/\\](src[/\\](uint|numbers)[/\\]tests|tests[/\\](rot|uint)(_differential)?)\.rs$')
+            --ignore-filename-regex '(^|[/\\])crates[/\\]base[/\\]common[/\\](src[/\\](uint|numbers|range)[/\\]tests|tests[/\\](rot|uint|range)(_differential)?)\.rs$')
           for suite in ut it combined; do
             case "$suite" in
               ut) set -- --lib ;;
-              it) set -- --test uint --test rot ;;
+              it) set -- --test uint --test rot --test range ;;
               combined) set -- --lib --tests ;;
             esac
             dest="target/rscode/$suite"
@@ -115,6 +118,7 @@ jobs:
           const fs = require('node:fs');
           const expected = {
             'crates/base/common/src/numbers.rs': [3, 1, 0],
+            'crates/base/common/src/range.rs': [45, 6, 14],
             'crates/base/common/src/uint.rs': [9, 2, 2]
           };
           const metrics = ['lines', 'functions', 'branches'];
@@ -122,10 +126,11 @@ jobs:
             'byte_results_fit_the_real_classifier_and_preserve_active_values',
             'prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage',
             'insertion_slots_match_the_pinned_grid_validator',
-            'selection_wraps_but_an_empty_collection_has_no_position'
+            'selection_wraps_but_an_empty_collection_has_no_position',
+            'list_group_clipping_anchor_avoidance_and_visible_row_updates'
           ];
           const evidence = { revision: process.env.GITHUB_SHA, platform: process.platform, contracts };
-          for (const [suite, size] of Object.entries({ut: 6, it: 4, combined: 12})) {
+          for (const [suite, size] of Object.entries({ut: 10, it: 5, combined: 18})) {
             const prefix = './target/rscode/' + suite;
             const log = fs.readFileSync(prefix + '.tests.txt', 'utf8');
             const passed = [...log.matchAll(/^test (\S+) \.\.\. ok\r?$/gm)].map(m => m[1]);
