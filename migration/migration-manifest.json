@@ -12,7 +12,6 @@
       "source_blob": "347af57eec20d0dbaf6380784408a32dca65a327",
       "scope": "constants and both conversions",
       "target": "crates/base/common/src/uint.rs",
-      "target_blob": "09f0742eb45295aa5402aededc21b6a52984920b",
       "owner": "base/common",
       "assigned_role": "rust_engineer",
       "branch": "migration/MIG-000001-uint",
@@ -102,7 +101,10 @@
         "tree": "814850baa005a59afdc6562f8ab829416d0bb16b",
         "merged": "324eeac0d43659315925ad91461a9f4513278fd5",
         "verified_after_merge": true
-      }
+      },
+      "target_blob_at_review": "09f0742eb45295aa5402aededc21b6a52984920b",
+      "target_blob": "09f0742eb45295aa5402aededc21b6a52984920b",
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
     },
     {
       "id": "MIG-000002",
@@ -112,7 +114,6 @@
       "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
       "scope": "rot only",
       "target": "crates/base/common/src/numbers.rs",
-      "target_blob": "107dd14bb5fe6b450347510511aa684d152ee027",
       "owner": "base/common",
       "assigned_role": "supervisor acting as Rust engineer",
       "branch": "migration/MIG-000002-rot",
@@ -198,7 +199,10 @@
         "tree": "a0d6ac253cd04917b4d42e747569879b0e868327",
         "merged": "3f0213dab25a28dc4965e488bd3837af7031a3e2",
         "verified_after_merge": true
-      }
+      },
+      "target_blob_at_review": "107dd14bb5fe6b450347510511aa684d152ee027",
+      "target_blob": "c60971ec4bb9f173aacc32dfe47688fab0be655a",
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
     },
     {
       "id": "MIG-000003",
@@ -208,7 +212,6 @@
       "source_blob": "93a1a26914daca5593a02d12bc2bacf3f97cac77",
       "scope": "IRange, IRangedGroup and four range operations",
       "target": "crates/base/common/src/range.rs",
-      "target_blob": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96",
       "owner": "base/common",
       "assigned_role": "rust_engineer",
       "branch": "migration/MIG-000003-range",
@@ -301,11 +304,69 @@
         "tree": "a3d687a259d7871027c256c957797522a4053a21",
         "merged": "990fcc0d80cb8bd5edae76ee311dc6b66ab42a45",
         "verified_after_merge": true
-      }
+      },
+      "target_blob_at_review": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96",
+      "target_blob": "8ed11448b4024e851462aa7ffc7fd027afb481ac",
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
+    },
+    {
+      "id": "MIG-000004",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/numbers.ts",
+      "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+      "scope": "clamp and shared binary64 min and max",
+      "target": "crates/base/common/src/numbers.rs",
+      "target_blob": "c60971ec4bb9f173aacc32dfe47688fab0be655a",
+      "owner": "base/common",
+      "assigned_role": "rust_engineer",
+      "branch": "migration/MIG-000004-numeric-bounds",
+      "local_work_branch": "migration/MIG-000004-clamp",
+      "issue": 20,
+      "pr": 22,
+      "remote_commit": "ae52abc41a9957e7a8933f07a89926403eb0db07",
+      "local_commit": "9286680eac293215986d6d4ca86ba6de76075b34",
+      "graph": {
+        "fingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+        "direct_module_importers": 60,
+        "call_sites": 116,
+        "direct_caller_files": 42,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/numbers.ts#clamp",
+            "score": 6
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/clamp.md",
+      "test_mapping": "migration/tests/MIG-000004/README.md",
+      "unit_test": "crates/base/common/src/numbers/tests.rs",
+      "integration_test": "crates/base/common/tests/clamp.rs",
+      "differential_test": "crates/base/common/tests/clamp_differential.rs",
+      "linux": {
+        "unit_passed": 3,
+        "integration_passed": 2,
+        "differential_cases_passed": 5444,
+        "docs_passed": 1,
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "Module contract, regression mapping and tested example",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "All 116 static clamp call sites across 42 files still use TypeScript. Native library tests cover selected consumer behavior. Production integration is unverified.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": []
     }
   ],
   "production_migrations": 0,
-  "merged_prs": 8,
+  "merged_prs": 9,
   "runtime_bridges": 0,
-  "active_reservations": {}
+  "active_reservations": {},
+  "merges_verified_through": "684a80b520b749014894482900ad48755fe31a78"
 }

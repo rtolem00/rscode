@@ -1,0 +1,19 @@
+{
+  "id": "MIG-000004",
+  "to": "CHARACTERIZED",
+  "attempt": 0,
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "fixtureBlob": "a04a0c42e459aeb6ac200d14e5064978a173b037",
+  "rows": 17,
+  "recheck": "Fresh Node execution matched the 17 captured rows. The original debounce and notebook probes emitted 24 and 7 numeric results respectively, and the differential oracle emitted 5,444 rows.",
+  "checks": {
+    "upstreamOracle": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000004/oracle.mjs"
+    },
+    "boundaryCases": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000004/boundaries.txt"
+    }
+  }
+}

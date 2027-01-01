@@ -1,0 +1,25 @@
+{
+  "id": "MIG-000004",
+  "to": "ELIGIBLE",
+  "attempt": 0,
+  "unresolved": [],
+  "scope": "No application-owned runtime prerequisite. The assert import is used by randomChance. Private binary64 helpers move from range.rs within this unit, so the affected range tests are required.",
+  "nativeEquivalents": {
+    "Math.max": "numbers::js_max",
+    "Math.min": "numbers::js_min"
+  },
+  "checks": {
+    "resolvedRuntime": {
+      "result": "pass",
+      "artifact": "src/vs/base/common/numbers.ts"
+    },
+    "approvedEquivalents": {
+      "result": "pass",
+      "artifact": "docs/modules/clamp.md"
+    },
+    "phase": {
+      "result": "pass",
+      "artifact": "7f5f5cdc7bee589191632c2a9c3feddac0bad2ad:migration/reports/next-leaves.json"
+    }
+  }
+}

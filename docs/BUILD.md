@@ -36,13 +36,14 @@ cargo build --workspace --locked
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked --lib
-cargo test --workspace --locked --test uint --test rot --test range
-cargo test --workspace --locked --test uint_differential --test rot_differential --test range_differential
+cargo test --workspace --locked --test uint --test rot --test range --test clamp
+cargo test --workspace --locked --test uint_differential --test rot_differential --test range_differential --test clamp_differential
 cargo test --workspace --locked --doc
 cargo test --workspace --locked --release
 RUSTDOCFLAGS='-D warnings' cargo doc --workspace --locked --no-deps
 node --test migration/tests/MIG-000001/upstream.test.mjs
 node --test migration/tests/MIG-000003/upstream.test.mjs
+node --test migration/tests/MIG-000004/upstream.test.mjs
 ```
 
-The named test targets assume all three initial units are present. Use the corresponding targets on each separate task branch. Measure unit and integration coverage on clean, independent profiles. A passing library build cannot certify production callers.
+The named test targets assume all four initial units are present. Use the corresponding targets on each separate task branch. Measure unit and integration coverage on clean, independent profiles. A passing library build cannot certify production callers.

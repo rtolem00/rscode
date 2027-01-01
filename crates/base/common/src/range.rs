@@ -4,6 +4,8 @@
 //! Bounds retain the original binary64 values, including inverted intervals,
 //! fractional offsets, signed zeros, infinities and NaN.
 
+use crate::numbers::{js_max, js_min};
+
 /// Start and end offsets corresponding to `IRange`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Range {
@@ -20,19 +22,6 @@ pub struct RangedGroup {
     pub range: Range,
     /// Size per item in the interval.
     pub size: f64,
-}
-
-// Math.max propagates NaN and prefers +0 over -0 for a tie.
-fn js_max(a: f64, b: f64) -> f64 {
-    if a.is_nan() || b.is_nan() {
-        return f64::NAN;
-    }
-    std::cmp::max_by(a, b, f64::total_cmp)
-}
-
-// Reversing signs also reverses the signed-zero preference for Math.min.
-fn js_min(a: f64, b: f64) -> f64 {
-    -js_max(-a, -b)
 }
 
 impl Range {

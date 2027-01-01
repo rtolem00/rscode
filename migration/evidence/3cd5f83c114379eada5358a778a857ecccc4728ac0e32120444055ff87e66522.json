@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000004",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "target": "crates/base/common/src/numbers.rs",
+  "semantics": "Evaluate Math.max(value,min) first and Math.min(result,max) second. Propagate any NaN, respect signed zero ties and return max for reversed finite bounds.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "docs/modules/clamp.md"
+    }
+  }
+}

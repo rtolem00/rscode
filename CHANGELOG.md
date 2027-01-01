@@ -5,4 +5,5 @@
 * Pinned Code - OSS 1.151.1 and preserved the development head separately.
 * Added file inventory, a partial dependency graph, supervisor evidence replay, Linux reference reporting and independent local verification.
 * Exercised binary64 index rotation, integer coercion and numeric ranges against original TypeScript inputs. The editor continues to use the original code.
-* Added integration cases that caught two previously undetected range mutations. Eight development pull requests are on main. Production callers are unchanged. No editor release has been made.
+* Added integration cases that caught two previously undetected range mutations. The initial eight development pull requests landed on main. Production callers are unchanged. No editor release has been made.
+* Added numeric bounds with shared signed-zero handling, cache and notebook checks, and 5,444 differential cases. All ten deliberate defects were caught by each new test suite.
