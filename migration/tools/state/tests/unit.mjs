@@ -119,3 +119,19 @@ test('a deferred graphic cannot reuse an old analysis or start before nonvisual 
 	rows.at(-2).attempt = 0;
 	assert.throws(() => run(rows), /stale attempt/);
 });
+
+test('a containing directory reserves the shared infrastructure writer in either order', () => {
+	const cargo = track(unit, 'PLANNED');
+	cargo.at(-1).assignment.paths = ['Cargo.toml'];
+	const second = track(other, 'PLANNED');
+	for (const scope of ['docs', 'MIGRATION', '.GitHub', '.github/workflows', '.github/workflows/nested/check.yml',
+		'docs/ARCHITECTURE.md', 'migration/migration-manifest.json', 'rust-toolchain.toml']) {
+		second.at(-1).assignment.paths = ['src/extra', scope];
+		assert.throws(() => run([...cargo, ...second]), /reservation conflict/, scope);
+		assert.throws(() => run([...second, ...cargo]), /reservation conflict/, scope);
+	}
+	second.at(-1).assignment.paths = ['docs/modules', 'migration/tests/example.json', '.github/workflows-archive'];
+	const result = run([...cargo, ...second]);
+	assert.deepEqual(Object.keys(result.reservations), [unit, other]);
+	assert.ok(!result.reservations[other].resources.includes('shared/infrastructure'));
+});

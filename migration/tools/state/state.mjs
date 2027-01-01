@@ -22,6 +22,19 @@ function key(path) {
 	return path.toLowerCase();
 }
 
+function overlaps(a, b) {
+	return a === b || a.startsWith(b + '/') || b.startsWith(a + '/');
+}
+
+const sharedPaths = ['file/cargo.toml', 'file/cargo.lock', 'file/rust-toolchain.toml',
+	'file/docs/architecture.md', 'file/.github/workflows'];
+
+function coversInfrastructure(resource) {
+	// Direct migration/*.json manifests share a lock with their containing directory.
+	return sharedPaths.some(path => overlaps(resource, path))
+		|| /^file\/migration(?:\/[^/]+\.json(?:\/.*)?)?$/.test(resource);
+}
+
 function reserve(reservations, id, assignment) {
 	const { agent, branch, worktree, paths, interfaces } = assignment;
 	assert(Array.isArray(paths) && paths.length && Array.isArray(interfaces), 'missing scopes');
@@ -29,12 +42,12 @@ function reserve(reservations, id, assignment) {
 	assert.notEqual(key(branch), 'main', 'task branch required');
 	const keys = ['agent/' + key(agent), 'branch/' + key(branch), 'worktree/' + key(worktree),
 		...paths.map(path => 'file/' + key(path)), ...interfaces.map(name => 'api/' + key(name))];
-	if (keys.some(name => /^file\/(?:cargo\.(?:toml|lock)|rust-toolchain\.toml|migration\/[^/]+\.json|\.github\/workflows(?:\/.*)?|docs\/architecture\.md)$/.test(name))) {
+	if (keys.some(coversInfrastructure)) {
 		keys.push('shared/infrastructure');
 	}
 	for (const { resources } of Object.values(reservations)) {
 		for (const a of resources) {
-			assert(!keys.some(b => a === b || a.startsWith(b + '/') || b.startsWith(a + '/')), 'reservation conflict');
+			assert(!keys.some(b => overlaps(a, b)), 'reservation conflict');
 		}
 	}
 	reservations[id] = { agent, branch, worktree, resources: keys };

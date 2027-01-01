@@ -32,11 +32,15 @@ Subsequent events contain `id`, `to` and `evidence`. Evidence is the lowercase S
 
 ## Reservations and recovery
 
-The initial capacity is three active writers. Worktree and resource keys use slash-separated portable identifiers. Reserve a containing directory if a path needs a wider character set. Agent, branch, worktree, path and interface overlaps are checked case-insensitively, including parent/child paths. The root Cargo manifests, Rust toolchain, migration JSON manifests, architecture document and workflows share an additional exclusive reservation. Declare other shared APIs, build coordination and timing-sensitive tests as explicit interface resources.
+The initial capacity is three active writers. Worktree and resource keys use slash-separated portable identifiers. Reserve a containing directory if a path needs a wider character set. Agent, branch, worktree, path and interface overlaps are checked case-insensitively, including parent/child paths. The root Cargo manifests, Rust toolchain, direct `migration/*.json` manifests, `docs/ARCHITECTURE.md` and the entire `.github/workflows` subtree share an additional exclusive reservation. A writer taking any containing directory also takes that reservation. For example, `docs`, `migration` and `.github` each conflict with a simultaneous `Cargo.toml` assignment. The narrower scopes `docs/modules`, `migration/tests` and `.github/workflows-archive` remain independent of the Cargo writer. Declare other shared APIs, build coordination and timing-sensitive tests as explicit interface resources.
 
 Each interruption in the policy specifies its earliest valid pre-merge stage and recovery owner. Its evidence report needs `reason` and `artifact`. Pause the writer before committing the interruption, which releases its reservation. Re-enter through REANALYSIS_REQUIRED with `cause` and `artifact` after diagnosing the failure. Invalidation may also begin directly before a merge. Replay retains failure history and advances the attempt number. Resume at ANALYZED with fresh evidence. A merged unit can only advance to MIGRATED after every final check passes. Record a separate corrective unit for defects discovered after a merge.
 
-The digest detects altered reports. It cannot authenticate a reviewer, prove an external check ran, or validate claims about artifacts named in a report. Those responsibilities remain with independent QA, the supervisor and required CI. Replay does not import historical work automatically.
+The digest detects altered reports. It cannot authenticate a reviewer, prove an external check ran, or validate claims about artifacts named in a report. Independent QA and the supervisor must verify those claims. Replay does not import historical work automatically.
+
+## Merge verification
+
+The owner's manual review process supersedes GitHub-hosted Actions as the project verification mechanism. Independently verify the actual merge candidate, record the base, head, tested tree, commands, outputs and platform scope, then merge through GitHub in the browser only after approval. Keep the existing `CI_VERIFIED` stage and its full evidence requirements, including all applicable platform checks and separate unit and integration coverage thresholds. Never count an unexecuted hosted job as passing. Honor any additional checks and reviews enforced by GitHub. Revalidate if either branch changes and stop on an unmet requirement.
 
 ## Verification
 

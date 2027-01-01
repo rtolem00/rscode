@@ -119,3 +119,23 @@ test('GUI needs a new phase decision after invalidation and old evidence cannot 
 	assert.equal(load(rows).units[unit].surface, 'gui');
 	rejects(rows, /stale attempt/, events => events.at(-2).evidence = events[1].evidence);
 });
+
+test('CLI protects infrastructure inside directory scopes and releases it on interruption', () => {
+	const cargo = track(unit, 'PLANNED');
+	cargo.at(-1).assignment.paths = ['Cargo.toml'];
+	const second = track(other, 'PLANNED');
+	for (const directory of ['Docs', 'migration', '.github']) {
+		second.at(-1).assignment.paths = [directory];
+		rejects([...cargo, ...second], /reservation conflict/);
+		rejects([...second, ...cargo], /reservation conflict/);
+	}
+	second.at(-1).assignment.paths = ['migration/supervisor-events.json'];
+	rejects([...cargo, ...second], /reservation conflict/);
+	second.at(-1).assignment.paths = ['docs/ARCHITECTURE.md'];
+	rejects([...cargo, ...second], /reservation conflict/);
+	second.at(-1).assignment.paths = ['.github/workflows', 'migration', 'docs'];
+	const afterPause = load([...second, interrupt('BLOCKED', other), ...cargo]);
+	assert.deepEqual(Object.keys(afterPause.reservations), [unit]);
+	second.at(-1).assignment.paths = ['.github/workflows-archive', 'migration/tools/state/policy.json', 'docs/modules'];
+	assert.deepEqual(Object.keys(load([...cargo, ...second]).reservations), [unit, other]);
+});
