@@ -1,0 +1,135 @@
+{
+  "date": "2027-01-02",
+  "platform": "Linux x86_64",
+  "node": "24.24.0",
+  "sha256": {
+    "replay.mjs": "5a32426fe4bd0f0e4f8b10cb5b2f0d4e87010ae48f93be5c475bff921f915a88",
+    "state.mjs": "04396cdd73eda1e281e15a1c8d64c05a75ab603c906b1c6060ae995f4bd692f1",
+    "tests/fixtures.mjs": "d186db8e479cdd7225ce4e4e6aa617be009ea9440dd7dbf966b144b0998942f2",
+    "tests/integration.mjs": "b88011911111a952115bc564f3a834f9f7e710fab28c8614c45e48a073ea2dd4",
+    "tests/unit.mjs": "62a0e4670c179a2b4d7c719c39bfeb3f0ea2537493eb5a4e3b9e7e643f7e2c4f",
+    "policy.json": "8473d473dc76ea4127299283e887cf4666a954d2f827aabe2d5b6e079221119b"
+  },
+  "tool": "node:test --experimental-test-coverage (V8, LCOV)",
+  "branch_note": "V8 reports dynamic block ranges. Range counts vary across CLI process samples. Each independently measured suite must have zero uncovered ranges.",
+  "integration_contracts": {
+    "replay_and_restart": "pass",
+    "conflicts_and_capacity": "pass",
+    "interruption_and_retry": "pass",
+    "gate_rejections": "pass",
+    "phase_and_attempt": "pass"
+  },
+  "independent_qa": "pending",
+  "windows": "unverified",
+  "macos": "unverified",
+  "suites": {
+    "unit": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/tools/state/replay.mjs": {
+          "lines": {
+            "hit": 8,
+            "total": 8
+          },
+          "functions": {
+            "hit": 1,
+            "total": 1
+          },
+          "v8_branches": {
+            "hit": 2,
+            "total": 2
+          }
+        },
+        "migration/tools/state/state.mjs": {
+          "lines": {
+            "hit": 153,
+            "total": 153
+          },
+          "functions": {
+            "hit": 14,
+            "total": 14
+          },
+          "v8_branches": {
+            "hit": 74,
+            "total": 74
+          }
+        }
+      },
+      "uncovered": []
+    },
+    "integration": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/tools/state/replay.mjs": {
+          "lines": {
+            "hit": 8,
+            "total": 8
+          },
+          "functions": {
+            "hit": 1,
+            "total": 1
+          },
+          "v8_branches": {
+            "hit": 2,
+            "total": 2
+          }
+        },
+        "migration/tools/state/state.mjs": {
+          "lines": {
+            "hit": 153,
+            "total": 153
+          },
+          "functions": {
+            "hit": 14,
+            "total": 14
+          },
+          "v8_branches": {
+            "hit": 72,
+            "total": 72
+          }
+        }
+      },
+      "uncovered": []
+    },
+    "combined": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/tools/state/replay.mjs": {
+          "lines": {
+            "hit": 8,
+            "total": 8
+          },
+          "functions": {
+            "hit": 1,
+            "total": 1
+          },
+          "v8_branches": {
+            "hit": 2,
+            "total": 2
+          }
+        },
+        "migration/tools/state/state.mjs": {
+          "lines": {
+            "hit": 153,
+            "total": 153
+          },
+          "functions": {
+            "hit": 14,
+            "total": 14
+          },
+          "v8_branches": {
+            "hit": 82,
+            "total": 82
+          }
+        }
+      },
+      "uncovered": []
+    }
+  }
+}
