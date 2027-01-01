@@ -1,0 +1,10 @@
+# Resume an engineering session
+
+1. Read MIGRATION.md and AGENTS.md on the recorded checkpoint branch. Compare its GitHub tip, protected main, issue states, pull request base and head revisions, and current required checks. Stop on an unexpected branch owner or divergent history. Preserve every unrelated change.
+2. Follow [development](DEVELOPMENT.md) and [build](BUILD.md). Fetch the exact tag from upstream if absent. Check both the tag and the locked baseline branch against migration/upstream-baseline.json. Keep upstream read-only.
+3. Run `node migration/tools/state/replay.mjs migration/supervisor-events.json`. Check that each evidence digest, assignment and blocked reason still applies. Compare this snapshot to the [manifest](../migration/migration-manifest.json). Correct stale evidence before assigning work.
+4. Rebuild the [graph partitions](../migration/tools/graph/README.md) only where inputs have changed. Pick a nonvisual dependency closure and reserve its interface, files and worktree. The supervisor serializes changes to Cargo manifests, public module declarations, shared state and workflows. Preserve all existing branch history.
+5. Characterize the pinned source. Prepare tests, implement, verify, arrange an independent review and attach exact evidence. Follow [testing](TESTING.md) and [coverage](COVERAGE.md). Resolve failures with their owners. Leave changes on task branches until integration, review, platform and CI gates hold for the tested merge.
+6. Update the manifest, queue and reverse edges after a verified merge. Record the PR and merge commit. Preserve the evidence needed to reproduce a regression after the reference implementation is retired.
+
+The persisted project definitions live in .codex/agents. A trusted Codex installation can discover these files. This session used hosted agents with separate worktrees and explicit responsibilities. The local CLI could not initialize its app server in this environment. Project autoload and unattended execution have not been verified. No service is continuously scheduling work.

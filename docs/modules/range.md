@@ -15,4 +15,4 @@ The module has no imports, mutable globals or asynchronous behavior. The only ap
 
 The focused graph and caller review identified eight importers. IconLabel clips highlights, ListView computes row updates, RangeMap clips groups, and layout2d uses both axis checks. The other files are the RangeMap and ListView tests and two type consumers in InlayHintsController and NotebookCellListView. Rendering remains deferred. Keep the shipping module until native replacements cover all consumers and the integrated list, layout, highlighting, editor and notebook checks pass. No runtime adapter was added.
 
-See [test evidence](../../migration/tests/MIG-000003/README.md). Independent QA, CI and shipping integration remain open.
+See [test evidence](../../migration/tests/MIG-000003/README.md). [Independent isolated QA](../../migration/reports/qa.json) passed after additional integration cases. CI and shipping integration remain open.

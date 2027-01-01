@@ -1,0 +1,7 @@
+# Extension compatibility
+
+Begin with src/vscode-dts/vscode.d.ts and the proposed declarations, src/vs/workbench/api, src/vs/workbench/services/extensions and src/vs/platform/extensionManagement. Match activation events, dependencies, registration and teardown, RPC message schemas, error propagation, cancellation, workspace trust, URI schemes and configuration precedence. Verify local, web and remote behavior independently. Preserve existing protocol and extension IDs, workspace formats, LSP and DAP. Use built-in API tests and licensed sample extensions on each platform.
+
+Application-owned activation, policy, storage and host orchestration belong in Rust. A third-party extension can depend on JavaScript, Node APIs or native addons. An embedded JS engine alone cannot establish compatibility. Before selecting a runtime, collect an API and permission inventory, execute a representative extension corpus, and compare isolation, Node module resolution, native addon support, remote trust, licensing and resource limits. Escalate any unavoidable incompatible requirement with measured alternatives. No strategy has been adopted.
+
+Treat extensions as untrusted. Preserve authenticated IPC and capability checks, secret storage, workspace trust and origin separation. Do not grant privileged access to webviews. No entitlement to Microsoft Marketplace, Copilot, proprietary extensions or update infrastructure has been established. Keep distribution disabled until each provider and asset is cleared.

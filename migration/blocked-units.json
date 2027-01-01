@@ -1,0 +1,26 @@
+{
+  "units": {
+    "MIG-000001": [
+      "TypeScript still serves 32 importing files including tests. The Rust conversions are exercised in isolation. Native production consumers remain outstanding.",
+      "No verified GitHub CI, Windows, macOS or full application parity"
+    ],
+    "MIG-000002": [
+      "Seven grid and SCM call sites still use TypeScript rot. Library and grid contract tests do not replace those callers.",
+      "No verified GitHub CI, Windows, macOS or full application parity"
+    ],
+    "MIG-000003": [
+      "IconLabel, ListView, RangeMap and layout2d still use TypeScript. Two type consumers and two original test importers remain. Native production integration is unverified.",
+      "No verified GitHub CI, Windows, macOS or full application parity"
+    ]
+  },
+  "dependent": "Do not consider an isolated library an integrated prerequisite.",
+  "upstream": "migration/baseline-exceptions.json",
+  "blocking_stages": [
+    "application integration",
+    "per-platform coverage",
+    "hosted CI",
+    "end-to-end tests",
+    "performance comparison",
+    "security and license closure"
+  ]
+}

@@ -13,7 +13,7 @@ test "$(git rev-parse "$base^{tree}")" = 65972f23f64f43f0ae46115e326491030ebcf33
 git worktree add --detach ../rscode-reference "$base"
 ```
 
-The reference directory contains the [upstream](../migration/upstream-baseline.json) only. Run native commands on the assigned RS Code branch. Keep each package installation local to its own worktree. Never share or link a node_modules directory between worktrees.
+The reference directory contains the pinned upstream only. See the [baseline record](../migration/upstream-baseline.json). Run native commands on the assigned RS Code branch. Keep each package installation local to its own worktree. Never share or link a node_modules directory between worktrees.
 
 ## Prepare the host
 

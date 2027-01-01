@@ -1,0 +1,105 @@
+{
+  "repository": "rtolem00/rscode",
+  "upstream": "microsoft/vscode",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "default_branch": "main",
+  "baseline_lock": "baseline/1.151.1",
+  "inherited_head": {
+    "branch": "upstream-main-at-fork",
+    "commit": "7af0df64590cc779c130864c0bcc4383309dbd64"
+  },
+  "checkpoint": "verification/checkpoint",
+  "current_tip_source": "GitHub refs/heads/verification/checkpoint",
+  "milestone": 1,
+  "branches": [
+    {
+      "branch": "bootstrap/repository",
+      "local": "84aa53e8ae237c184817e1a792b51d4d9be747be",
+      "remote": "1c99acbefaf70551bed5fb37475f2be2a3626963",
+      "pr": 9,
+      "issue": 1,
+      "tree": "e0f9c9cc8f2ad8fb7f30d1a93fd990035823698a"
+    },
+    {
+      "branch": "infra/inventory",
+      "local": "5b22c2f4a68de00aac7da4acbb810ec178e1024a",
+      "remote": "fce668b210212b612c252276a3d4dd86d0f24e4b",
+      "pr": 10,
+      "issue": 2,
+      "tree": "a46e6c087a69f60c6cfa68b304a5cf919e9990a5"
+    },
+    {
+      "branch": "infra/dependency-analyzer",
+      "local": "d105684bf76fea22c578ac35171cb51e3412f782",
+      "remote": "79a1d7a3c6d50fdb962b84c1e077942385617c57",
+      "pr": 11,
+      "issue": 3,
+      "tree": "68c4adbe8de519a3cd61e8fc9e4c87e8c3347d44"
+    },
+    {
+      "branch": "infra/supervisor",
+      "local": "654960a50b8e866be29c8c585545a5e1c6433e0b",
+      "remote": "07ecfdda970d4f32f9b92cfacc73b19c8a1a4465",
+      "pr": 12,
+      "issue": 8,
+      "tree": "18fcdfb353a24405feb0b15f8cfc89458311cda5"
+    },
+    {
+      "branch": "migration/MIG-000001-uint",
+      "local": "90e29ff6d7077c70a5d423fe91884f86e0a96934",
+      "remote": "750f210a92704943d04a8f2e7209c09f4c9ee850",
+      "pr": 13,
+      "issue": 4,
+      "tree": "6ba858f7a51bb0a096dc3e8b21ff3f50eaf80714"
+    },
+    {
+      "branch": "migration/MIG-000002-rot",
+      "local": "a6819813fa5550257c95c6bed84437415a0f849d",
+      "remote": "7b304fcd2b1efa5b3e3b59b3fc67b73988493da5",
+      "pr": 14,
+      "issue": 5,
+      "tree": "26ce656259c6523db798011ad08c0867019bf2b8"
+    },
+    {
+      "branch": "infra/verification",
+      "local": "1df952ce1b55bc8e050cebe6a7fd9dda88b22f86",
+      "remote": "be9d8a1a181ac266a999d3c323f6266486d40e60",
+      "pr": 15,
+      "issue": 7,
+      "tree": "b63b77d33636951eedadab642f0297ce3e0c0e6d"
+    },
+    {
+      "branch": "docs/baseline",
+      "local": "209726a2e15783e05d54806c65fbd51ba3723f10",
+      "remote": "9d180bb2f71e73d61b98d7fbd358f55aee7fbcdd",
+      "pr": 16,
+      "issue": 1,
+      "tree": "166437daa5477f6257442031618d99c98e0672ab"
+    },
+    {
+      "branch": "migration/MIG-000003-range",
+      "local": "819ab6e821cd5dd594c3edba9c21fb16e6413cd0",
+      "remote": "1ec2c183ed1032ddb28d85934ea265d8d2b8409f",
+      "pr": 17,
+      "issue": 6,
+      "tree": "18df1399265121c34e22d2b1445ffc69b0990936"
+    },
+    {
+      "branch": "verification/range",
+      "local": "9ee22498324eaec7b0a3cca9ca57ad9413f09459",
+      "remote": "df4e54e39f4749464ca1d48e6b66f675bfc9b653",
+      "pr": 18,
+      "issue": 7,
+      "tree": "79595dfc12bdb738acdadf89d057f12aa64e56f3"
+    },
+    {
+      "branch": "verification/native",
+      "local": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+      "remote": "94aa686621b076686e965935565a5a29ccfcf7ef",
+      "pr": null,
+      "issue": 7,
+      "tree": "5f9063ba57c605b3dd2d410837918b1faf7408d9"
+    }
+  ],
+  "history": "GitHub commit author and timestamp differ from local assembly. Trees verified before publishing. A PR number denotes a draft in the fork, never an upstream merge. Historical local test preparation commit 2c151f1 was included in MIG-000001."
+}
