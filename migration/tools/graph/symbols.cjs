@@ -16,6 +16,11 @@ const branches = new Set([K.IfStatement, K.ConditionalExpression, K.CaseClause, 
 const named = n => kinds.has(n.kind) && (n.name || ts.isConstructorDeclaration(n));
 const boundary = n => ts.isFunctionLike(n) || ts.isVariableDeclaration(n);
 
+function mutableBinding(decl) {
+	return ts.isVariableDeclaration(decl) && ts.isVariableDeclarationList(decl.parent)
+		&& !(decl.parent.flags & ts.NodeFlags.Const);
+}
+
 function owner(n) {
 	const path = n.getSourceFile().fileName;
 	const names = [];
@@ -46,19 +51,22 @@ function partition(file, files) {
 			const kind = kinds.get(n.kind);
 			const data = { id, kind, at: site(sf, n), complexity: 1, effects: [] };
 			nodes.push(data);
-			current = { data, body: boundary(n) };
+			current = { data, body: boundary(n), declaration: n };
 		}
 		const data = current?.data;
 		if (data) {
 			if (branches.has(n.kind)) data.complexity++;
+			if (mutableBinding(n) && n === current.declaration) data.effects.push('mutable-binding');
+			if (ts.isFunctionDeclaration(n) && n !== current.declaration) data.effects.push('closure');
 			if (ts.isFunctionExpression(n) || ts.isArrowFunction(n)) data.effects.push('closure');
 			if (ts.isAwaitExpression(n) || n.kind === K.AsyncKeyword) data.effects.push('async');
 			if (ts.isNewExpression(n) || ts.isCallExpression(n)) data.effects.push('invoke');
 			if (ts.isElementAccessExpression(n)) data.effects.push('computed');
-			if (ts.isPostfixUnaryExpression(n) || ts.isBinaryExpression(n) && ts.isAssignmentOperator(n.operatorToken.kind)) data.effects.push('write');
+			if (ts.isPostfixUnaryExpression(n) || ts.isPrefixUnaryExpression(n) && [K.PlusPlusToken, K.MinusMinusToken].includes(n.operator)
+				|| ts.isBinaryExpression(n) && ts.isAssignmentOperator(n.operatorToken.kind)) data.effects.push('write');
 		}
-		if (ts.isIdentifier(n) && !ts.isDeclarationName(n)) {
-			let symbol = checker.getSymbolAtLocation(n);
+		if (ts.isIdentifier(n) && (!ts.isDeclarationName(n) || ts.isShorthandPropertyAssignment(n.parent))) {
+			let symbol = ts.isShorthandPropertyAssignment(n.parent) ? checker.getShorthandAssignmentValueSymbol(n.parent) : checker.getSymbolAtLocation(n);
 			if (symbol && (symbol.flags & ts.SymbolFlags.Alias)) symbol = checker.getAliasedSymbol(symbol);
 			const decl = symbol?.valueDeclaration || symbol?.declarations?.[0];
 			if (decl && (local || decl.getSourceFile() === source)) {
@@ -67,14 +75,18 @@ function partition(file, files) {
 				const expr = ts.isPropertyAccessExpression(n.parent) && n.parent.name === n ? n.parent : n;
 				const call = (ts.isCallExpression(expr.parent) || ts.isNewExpression(expr.parent)) && expr.parent.expression === expr;
 				const builtin = program.isSourceFileDefaultLibrary(decl.getSourceFile());
+				const structural = ts.isPropertySignature(decl) || ts.isMethodSignature(decl);
+				if (data && !builtin && !isType && mutableBinding(decl) && to !== from) data.effects.push('shared-mutable');
+				if (data && !builtin && call && (ts.isParameter(decl) || structural)) data.effects.push('indirect-call');
 				if (!builtin && !ts.isParameter(decl) && (to !== from || call)) {
-					edges.push({ from, to, kind: isType ? 'type' : call ? 'call' : 'read', at: site(sf, n) });
+					edges.push({ from, to, kind: isType || structural ? 'type' : call ? 'call' : 'read', at: site(sf, n) });
 				}
 			} else if (local && !decl) {
 				uncertain.push({ id: data?.id || owner(n), at: site(sf, n), reason: 'unresolved', name: n.text });
 			}
 		}
-		ts.forEachChild(n, child => inspect(child, current, isType || ts.isTypeNode(n)));
+		const runtimeBase = ts.isExpressionWithTypeArguments(n) && n.parent.token === K.ExtendsKeyword && ts.isClassLike(n.parent.parent);
+		ts.forEachChild(n, child => inspect(child, current, isType || ts.isTypeNode(n) && !runtimeBase));
 	}
 	for (const path of files) inspect(program.getSourceFile(path));
 	for (const node of nodes) {

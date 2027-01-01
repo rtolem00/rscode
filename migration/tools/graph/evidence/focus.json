@@ -1,23 +1,26 @@
 {
-  "compiler": "711d7020052cb08a3c766a8615ff621102cc22947ee57a77b2dbe5bc11a3458e",
+  "compiler": "38a01b7e415544dbc644c7f2c2745eb8794ed2803339bc182ddda62bf3757fb7",
   "tsVersion": "6.0.3",
   "scope": "partial-static",
   "stats": {
     "sources": 17179,
     "testCandidates": 77571,
     "parseFailures": 21,
-    "externalOrUnresolved": 14576
+    "fixtureParseFailures": 21,
+    "nonSource": 1229,
+    "externalOrUnresolved": 13364
   },
   "revision": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-  "reportSHA256": "92dd972ffa06134449caba405d1d0b91102fae21e076b885ea9532fbdc5d40fc",
+  "reportSHA256": "a3a4e0409bb8aefe59aad93ff7ec974a1758348861610cf5a1f5cf9017625612",
   "replayIdentical": true,
   "imports": {
     "node": 7617,
     "package-or-alias": 5117,
-    "resolved": 181758,
+    "resolved": 181741,
     "computed": 100,
     "electron": 80,
-    "missing": 1662
+    "nonSource": 1229,
+    "missing": 450
   },
   "syntaxErrors": {
     "extensions/copilot/src/extension/prompts/node/test/fixtures/5710.selection.ts": [
@@ -93,7 +96,7 @@
   "partitions": [
     {
       "file": "src/vs/base/common/normalization.ts",
-      "fingerprint": "d59f5fbf5ca0117581fc8ccd8d50014554e75a37cd736c4200520d51a71cf598",
+      "fingerprint": "c69ad3ff875ecb84129c7bbce3d34e9807f11c875334cd85a08bd3b90e7b1679",
       "nodes": 7,
       "edges": 82,
       "testCandidates": 1,
@@ -209,7 +212,7 @@
     },
     {
       "file": "src/vs/base/common/numbers.ts",
-      "fingerprint": "16237056d82d36264be4ee2cb5e88d47e540118662c94751014d083fffb93828",
+      "fingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
       "nodes": 22,
       "edges": 200,
       "testCandidates": 6,
@@ -345,8 +348,250 @@
       ]
     },
     {
+      "file": "src/vs/base/common/range.ts",
+      "fingerprint": "45bb53c847b6cd30a801a08dcd293da98ef28391a90bad633c3a01b67c5e5ac2",
+      "nodes": 7,
+      "edges": 172,
+      "testCandidates": 51,
+      "uncertain": [],
+      "syntaxFailures": [],
+      "importers": [
+        "src/vs/base/browser/ui/iconLabel/iconLabel.ts",
+        "src/vs/base/browser/ui/list/listView.ts",
+        "src/vs/base/browser/ui/list/rangeMap.ts",
+        "src/vs/base/common/layout.ts",
+        "src/vs/base/test/browser/ui/list/listView.test.ts",
+        "src/vs/base/test/browser/ui/list/rangeMap.test.ts",
+        "src/vs/editor/contrib/inlayHints/browser/inlayHintsController.ts",
+        "src/vs/workbench/contrib/notebook/browser/view/notebookCellListView.ts"
+      ],
+      "candidates": [
+        {
+          "id": "src/vs/base/common/range.ts#Range.intersect",
+          "kind": "function",
+          "at": [
+            22,
+            2
+          ],
+          "complexity": 4,
+          "effects": [
+            "invoke"
+          ],
+          "runtime": [],
+          "review": true,
+          "score": 9,
+          "calls": [
+            {
+              "from": "src/vs/base/browser/ui/iconLabel/iconLabel.ts#splitMatches",
+              "at": [
+                366,
+                24
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/listView.ts#ListView._splice",
+              "at": [
+                652,
+                29
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/listView.ts#ListView._splice",
+              "at": [
+                683,
+                43
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/listView.ts#ListView._splice",
+              "at": [
+                723,
+                29
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/listView.ts#ListView._splice",
+              "at": [
+                746,
+                80
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/listView.ts#ListView.render",
+              "at": [
+                970,
+                33
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/rangeMap.ts#groupIntersect",
+              "at": [
+                33,
+                30
+              ]
+            },
+            {
+              "from": "src/vs/base/common/range.ts#Range.intersects",
+              "at": [
+                42,
+                19
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                16,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                17,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                18,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                19,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                20,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                21,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                22,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                23,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                24,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                25,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                26,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                27,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                28,
+                32
+              ]
+            },
+            {
+              "from": "src/vs/base/test/browser/ui/list/rangeMap.test.ts#",
+              "at": [
+                29,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "id": "src/vs/base/common/range.ts#Range.isEmpty",
+          "kind": "function",
+          "at": [
+            37,
+            2
+          ],
+          "complexity": 1,
+          "effects": [],
+          "runtime": [],
+          "review": false,
+          "score": 1,
+          "calls": [
+            {
+              "from": "src/vs/base/browser/ui/iconLabel/iconLabel.ts#splitMatches",
+              "at": [
+                367,
+                28
+              ]
+            },
+            {
+              "from": "src/vs/base/browser/ui/list/rangeMap.ts#groupIntersect",
+              "at": [
+                35,
+                13
+              ]
+            },
+            {
+              "from": "src/vs/base/common/range.ts#Range.intersects",
+              "at": [
+                42,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/base/common/range.ts#Range.relativeComplement",
+              "at": [
+                50,
+                8
+              ]
+            },
+            {
+              "from": "src/vs/base/common/range.ts#Range.relativeComplement",
+              "at": [
+                54,
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "file": "src/vs/base/common/uint.ts",
-      "fingerprint": "47c007ace017cbd5d7f030d08b6ee97428aba8b353b11a751d4e428513692be8",
+      "fingerprint": "11653d5574ba9cd36f326088e68e62a0bb1339ad15cc52ed3c70fdb17a96dbd6",
       "nodes": 9,
       "edges": 153,
       "testCandidates": 110,
@@ -502,5 +747,21 @@
         }
       ]
     }
-  ]
+  ],
+  "missingBySuffix": {
+    ".ts": 15,
+    "(none)": 100,
+    ".js": 318,
+    ".css": 4,
+    ".json": 7,
+    ".compile": 2,
+    ".extensions": 2,
+    ".web": 2
+  },
+  "nonSourceBySuffix": {
+    ".json": 48,
+    ".css": 1179,
+    ".ps1": 1,
+    ".html": 1
+  }
 }

@@ -10,7 +10,7 @@ package manager for repository dependencies.
 ```sh
 node migration/tools/graph/analyze.cjs \
   src/vs/base/common/uint.ts src/vs/base/common/numbers.ts \
-  src/vs/base/common/normalization.ts > "$(git rev-parse --absolute-git-dir)/focus.json"
+  src/vs/base/common/normalization.ts src/vs/base/common/range.ts > "$(git rev-parse --absolute-git-dir)/focus.json"
 ```
 
 Omit the paths for a syntax index alone. JSON results are on stdout. Progress
@@ -31,7 +31,9 @@ working trees, rebuild from source.
   and a reverse index. Paths supply directory and package partitions. Relative
   module imports use TypeScript NodeNext resolution against the tracked files
   and manifests. Each run re-links cached syntax so adding a previously missing
-  file can create a new inbound edge. Dynamic targets, bare names, Electron,
+  file can create a new inbound edge. Exact tracked non-source paths such as
+  stylesheets are retained as `nonSource` edges outside JS/TS partitions.
+  Dynamic targets, bare names, Electron,
   Node and failed relative lookups remain explicit boundaries.
 * `tests.json` retains candidate registrations with path, one-based position,
   suite and title, explicit discovery status, and unverified behavior labels.
@@ -46,7 +48,10 @@ working trees, rebuild from source.
   name. Local declarations are attributed to the enclosing callable. An empty
   suffix denotes module scope. Duplicate declarations need review. Branches
   contribute to complexity, and effects flag invocation, writes, async behavior,
-  closures and computed access. Read, call and type edges remain distinct.
+  closures, shared mutable bindings, indirect calls and computed access. A
+  structural interface member contributes a type edge. Dynamic argument or
+  interface method dispatch still triggers review. Class inheritance retains
+  a runtime edge. Read, call and type edges remain distinct.
   Tarjan groups runtime SCCs within the target. For transitive queries, follow
   the requested runtime edges and analyze missing target files, with a visited
   set. Resolve any crossing SCC before planning a unit.
@@ -75,7 +80,10 @@ member selection, custom import loaders or complete closure across modules.
 Only the focused file reports unresolved identifiers. Caller coverage extends
 to statically resolved references in selected consumer files. Keep ambiguous
 paths under review even if the target's uncertainty list is empty. Syntax
-failure counts include incomplete fixtures and require classification.
+failure counts include incomplete fixtures. The separate fixture count is a
+path classification. Every parse failure in a focused partition remains a
+blocker. Mutation detection tracks mutable bindings and writes. Mutation of
+objects held in constants and variable aliases still needs review.
 
 ## Verification
 
@@ -99,25 +107,50 @@ for suite in unit integration combined; do
 done
 ```
 
-### Initial Linux run
+### Static branch inventory
 
-The three-file pass analyzed 38 named declarations. Of 17,179 syntax inputs,
-21 yielded parse errors. The test index found 77,571 candidate registrations
-in 4,364 files. The compiler linked 181,758 of 196,334 import sites to tracked
-modules. See [scope and call evidence](evidence/focus.json) for the remaining
-boundaries, exact static call sites, errors and the full report digest. The
-first syntax plus partition run took about 78 seconds during development.
-A final warm replay took about 9 seconds and matched the recomputed partitions
-byte for byte. These times describe analysis cost on a shared host only.
+Node V8 exposes different numbers of observed branches in each lane. Use
+Istanbul's static branch map as the independent gate. The test hook applies
+only to direct CJS files in this tool directory. The test checker starts from
+a zero-hit map of **every** production file before merging runner and CLI
+subprocess reports. Missing files remain uncovered and cause failure.
+Use the upstream locked `test/unit` packages `istanbul-lib-instrument` 6.0.3
+and `istanbul-lib-coverage` 3.2.2. In Bash, from the repository root:
 
-| Node 24.24.0 lane | Passed | Lines | Functions | V8 branches |
-| --- | ---: | ---: | ---: | ---: |
-| [Unit](evidence/unit.lcov) | 7 | 323/323 | 33/33 | 178/178 |
-| [Integration](evidence/integration.lcov) | 2 | 323/323 | 33/33 | 175/175 |
-| [Combined](evidence/combined.lcov) | 9 | 323/323 | 33/33 | 183/183 |
+```bash
+set -eu
+out=$(git rev-parse --absolute-git-dir)
+export NODE_PATH="$PWD/test/unit/node_modules${NODE_PATH:+:$NODE_PATH}"
+for suite in unit integration combined; do
+  files=(migration/tools/graph/test/"$suite".test.cjs)
+  if [ "$suite" = combined ]; then files=(migration/tools/graph/test/*.test.cjs); fi
+  export GRAPH_COVERAGE_DIR=$(mktemp -d "$out/${suite}XXXXXX")
+  NODE_OPTIONS="--require=\"$PWD/migration/tools/graph/test/istanbul.cjs\"" \
+    node --test --test-concurrency=1 "${files[@]}"
+  node migration/tools/graph/test/static-check.cjs > "$out/$suite.static.json"
+done
+```
 
-The four handwritten executable files are included. Test files are under
-`test/`. Node's experimental V8 coverage reports all observed ranges covered,
-but the branch denominators vary across runs. Treat consistent branch coverage
-as **unverified** until a static branch inventory independently checks both
-lanes. This is a tooling verification gap and blocks final acceptance.
+### Linux verification at 1.151.1
+
+The four partitions cover 45 named declarations. Of 17,179 syntax inputs,
+21 yielded parse errors, all under fixture directories and none in the
+focused neighborhoods. The test index found 77,571 potential registrations
+in 4,364 files. The resolver linked 181,741 of 196,334 imports to JS/TS and
+1,229 more to other tracked files. The remaining 13,364 include 450 unresolved
+relative targets. See [scope and call evidence](evidence/focus.json) for the
+full breakdown, errors and report digest. Recomputing four symbol partitions
+with cached syntax took about 22 seconds on a shared host. A warm replay took
+about 8 seconds and produced byte-identical output.
+
+| Node 24.24.0 lane | Passed | Istanbul lines | Functions | Statements | Branches | V8 branches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Unit](evidence/unit.static.json) | 8 | 236/236 | 34/34 | 290/290 | 233/233 | [211/211](evidence/unit.lcov) |
+| [Integration](evidence/integration.static.json) | 3 | 236/236 | 34/34 | 290/290 | 233/233 | [205/205](evidence/integration.lcov) |
+| [Combined](evidence/combined.static.json) | 11 | 236/236 | 34/34 | 290/290 | 233/233 | [216/216](evidence/combined.lcov) |
+
+The four handwritten analyzer files are included. The test directory holds
+the generated-repository fixtures, unit/integration suites and instrumentation
+tests. The earlier V8-only check missed a branch in reverse edge accumulation
+and fixture classification. The added tests verify both outcomes against
+real repository inputs. Independent QA and platform checks remain separate.

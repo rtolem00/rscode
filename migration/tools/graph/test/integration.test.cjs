@@ -94,3 +94,40 @@ test('reject untracked inputs and tracked symbolic links before consuming their 
 	assert.notEqual(linked.status, 0);
 	assert.match(linked.stderr, /Review symlink/);
 });
+
+test('track non-source imports, fixture diagnostics and mutable captures without inventing runtime interfaces', t => {
+	const { root, git } = repo(t, {
+		'entry.ts': `import './theme.css'; import '../entry.ts';
+			export let state = 0;
+			interface Config { value: number; load(): void }
+			export function pure(c: Config) { return c.value; }
+			export function use(c: Config, cb: () => void) {
+				function capture() { ++state; c.load(); cb(); }
+				return { state, capture };
+			}
+			class Service {}
+			export class Child extends Service {}
+			export interface Metadata extends Config { path: string }`,
+		'theme.css': 'body { color: red; }',
+		'broken.ts': 'let broken = ;'
+	});
+	mkdirSync(join(root, 'fixtures'));
+	writeFileSync(join(root, 'fixtures', 'sample.ts'), 'export const x = ;');
+	git('add', 'fixtures');
+	const { data } = query(root, 'entry.ts', 'fixtures/sample.ts');
+	assert.equal(data.stats.parseFailures, 2);
+	assert.equal(data.stats.fixtureParseFailures, 1);
+	assert.equal(data.stats.nonSource, 1);
+	assert.equal(data.stats.externalOrUnresolved, 1);
+	const [file, fixture] = data.partitions;
+	assert.equal(file.imports[0].nonSource, 'theme.css');
+	assert.equal(file.imports[1].boundary, 'missing');
+	assert.deepEqual(fixture.syntaxFailures, ['fixtures/sample.ts']);
+	const byName = name => file.nodes.find(n => n.id === 'entry.ts#' + name);
+	assert.deepEqual(byName('pure').runtime, []);
+	assert.deepEqual(byName('state').effects, ['mutable-binding']);
+	assert.deepEqual(byName('use').effects, ['closure','indirect-call','invoke','shared-mutable','write']);
+	assert.deepEqual(byName('use').runtime, ['entry.ts#state']);
+	assert.deepEqual(byName('Child').runtime, ['entry.ts#Service']);
+	assert.deepEqual(byName('Metadata').runtime, []);
+});

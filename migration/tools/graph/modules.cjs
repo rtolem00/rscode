@@ -1,5 +1,6 @@
 // MIT. Re-link cached syntax on each run so additions, deletions and new index files invalidate stale edges.
 const ts = require('typescript');
+const { posix } = require('node:path');
 const { isBuiltin } = require('node:module');
 
 const options = {
@@ -7,19 +8,25 @@ const options = {
 	target: ts.ScriptTarget.ES2024, experimentalDecorators: true, types: [], noResolve: true
 };
 
-function link(records, manifests) {
+function link(records, manifests, tracked) {
 	const reverse = new Map();
 	// Only Git-backed paths are visible. Directory imports may consult tracked package manifests.
 	const host = {
 		fileExists: f => records.has(f.slice(1)) || manifests.has(f),
 		readFile: f => manifests.get(f)
 	};
-	let unresolved = 0;
+	let unresolved = 0, nonSource = 0;
 	for (const [file, record] of records) {
 		for (const edge of record.imports) {
 			const spec = edge.name;
 			if (spec && spec.startsWith('.')) {
-				const resolved = ts.resolveModuleName(spec, '/' + file, options, host).resolvedModule;
+				const target = posix.join(posix.dirname(file), spec);
+				if (tracked.has(target) && !records.has(target)) {
+					edge.nonSource = target;
+					nonSource++;
+					continue;
+				}
+				const resolved = !target.startsWith('../') && ts.resolveModuleName(spec, '/' + file, options, host).resolvedModule;
 				if (resolved) {
 					edge.to = resolved.resolvedFileName.slice(1);
 					if (!reverse.has(edge.to)) reverse.set(edge.to, []);
@@ -32,7 +39,7 @@ function link(records, manifests) {
 			unresolved++;
 		}
 	}
-	return { reverse, unresolved };
+	return { reverse, unresolved, nonSource };
 }
 
 // Resolve direct consumers plus consumers of re-exports, including alias chains.
