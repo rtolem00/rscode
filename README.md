@@ -1,3 +1,13 @@
+# Rust Studio Code · RS Code
+
+Independent native Rust migration of Code - OSS 1.151.1 for Windows, Linux and macOS. The development branch contains the upstream reference, migration tools, three isolated Rust units and their evidence. The production editor remains Code - OSS. No native editor release is available.
+
+**[Current status and blockers](MIGRATION.md)** · [Resume the work](docs/ONBOARDING.md) · [Build](docs/BUILD.md) · [Native coverage](docs/COVERAGE.md) · [Architecture](docs/ARCHITECTURE.md)
+
+Microsoft's original documentation follows. Its product links, services, distribution terms and support channels describe the upstream project. RS Code is independent of Microsoft. Preserve [LICENSE.txt](LICENSE.txt) and [third-party notices](ThirdPartyNotices.txt).
+
+---
+
 # Visual Studio Code - Open Source ("Code - OSS")
 [![Feature Requests](https://img.shields.io/github/issues/microsoft/vscode/feature-request.svg)](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
 [![Bugs](https://img.shields.io/github/issues/microsoft/vscode/bug.svg)](https://github.com/microsoft/vscode/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Abug)

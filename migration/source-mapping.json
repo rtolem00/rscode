@@ -4,14 +4,81 @@
   "executable": "rscode",
   "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
   "mappings": [
-    {"source":"src/vs/base/common","target":"crates/base/common/src","crate":"rscode-base-common","status":"reserved","layer":"base","units":["MIG-000001","MIG-000002"]},
-    {"source":"cli","target":"cli","status":"retained independent upstream Rust package"},
-    {"source":"src/vs/editor/common","target":"crates/editor/common","status":"proposed","depends_on":["base","platform"]},
-    {"source":"src/vs/platform","target":"crates/platform","status":"proposed"},
-    {"source":"src/vs/workbench/api","target":"crates/workbench/api","status":"proposed"},
-    {"source":"src/vs/sessions","target":"crates/sessions","status":"proposed"},
-    {"source":"src/vs/code","target":"crates/code","status":"proposed"},
-    {"source":"src/vs/server","target":"crates/server","status":"proposed"},
-    {"source":"src/vs/base/browser","target":null,"status":"DEFERRED_GUI"}
+    {
+      "source": "src/vs/base/common",
+      "target": "crates/base/common/src",
+      "crate": "rscode-base-common",
+      "status": "isolated verification",
+      "layer": "base",
+      "units": [
+        "MIG-000001",
+        "MIG-000002",
+        "MIG-000003"
+      ]
+    },
+    {
+      "source": "cli",
+      "target": "cli",
+      "status": "retained independent upstream Rust package"
+    },
+    {
+      "source": "src/vs/editor/common",
+      "target": "crates/editor/common",
+      "status": "proposed",
+      "depends_on": [
+        "base",
+        "platform"
+      ]
+    },
+    {
+      "source": "src/vs/platform",
+      "target": "crates/platform",
+      "status": "proposed"
+    },
+    {
+      "source": "src/vs/workbench/api",
+      "target": "crates/workbench/api",
+      "status": "proposed"
+    },
+    {
+      "source": "src/vs/sessions",
+      "target": "crates/sessions",
+      "status": "proposed"
+    },
+    {
+      "source": "src/vs/code",
+      "target": "crates/code",
+      "status": "proposed"
+    },
+    {
+      "source": "src/vs/server",
+      "target": "crates/server",
+      "status": "proposed"
+    },
+    {
+      "source": "src/vs/base/browser",
+      "target": null,
+      "status": "DEFERRED_GUI"
+    }
+  ],
+  "units": [
+    {
+      "id": "MIG-000001",
+      "source": "src/vs/base/common/uint.ts",
+      "target": "crates/base/common/src/uint.rs",
+      "consumer_status": "TypeScript retained"
+    },
+    {
+      "id": "MIG-000002",
+      "source": "src/vs/base/common/numbers.ts#rot",
+      "target": "crates/base/common/src/numbers.rs",
+      "consumer_status": "TypeScript retained"
+    },
+    {
+      "id": "MIG-000003",
+      "source": "src/vs/base/common/range.ts",
+      "target": "crates/base/common/src/range.rs",
+      "consumer_status": "TypeScript retained"
+    }
   ]
 }

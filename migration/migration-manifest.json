@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "as_of": "2027-01-02",
+  "source": "migration/supervisor-events.json",
+  "units": [
+    {
+      "id": "MIG-000001",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/uint.ts",
+      "source_blob": "347af57eec20d0dbaf6380784408a32dca65a327",
+      "scope": "constants and both conversions",
+      "target": "crates/base/common/src/uint.rs",
+      "target_blob": "09f0742eb45295aa5402aededc21b6a52984920b",
+      "owner": "base/common",
+      "assigned_role": "rust_engineer",
+      "branch": "migration/MIG-000001-uint",
+      "issue": 4,
+      "pr": 13,
+      "remote_commit": "750f210a92704943d04a8f2e7209c09f4c9ee850",
+      "local_commit": "90e29ff6d7077c70a5d423fe91884f86e0a96934",
+      "graph": {
+        "fingerprint": "11653d5574ba9cd36f326088e68e62a0bb1339ad15cc52ed3c70fdb17a96dbd6",
+        "direct_module_importers": 32,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/uint.ts#toUint8",
+            "score": 43
+          },
+          {
+            "symbol": "src/vs/base/common/uint.ts#toUint32",
+            "score": 43
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/uint.md",
+      "test_mapping": "migration/tests/MIG-000001/upstream.json",
+      "unit_test": "crates/base/common/src/uint/tests.rs",
+      "integration_test": "crates/base/common/tests/uint.rs",
+      "differential_test": "crates/base/common/tests/uint_differential.rs",
+      "linux": {
+        "unit_passed": 4,
+        "integration_passed": 2,
+        "differential_cases_passed": 8227,
+        "docs_passed": 2,
+        "unit_coverage": {
+          "covered": {
+            "lines": 9,
+            "functions": 2,
+            "branch_outcomes": 2
+          },
+          "total": {
+            "lines": 9,
+            "functions": 2,
+            "branch_outcomes": 2
+          }
+        },
+        "integration_coverage": {
+          "covered": {
+            "lines": 9,
+            "functions": 2,
+            "branch_outcomes": 2
+          },
+          "total": {
+            "lines": 9,
+            "functions": 2,
+            "branch_outcomes": 2
+          }
+        },
+        "combined_coverage": {
+          "covered": {
+            "lines": 9,
+            "functions": 2,
+            "branch_outcomes": 2
+          },
+          "total": {
+            "lines": 9,
+            "functions": 2,
+            "branch_outcomes": 2
+          }
+        },
+        "branch_note": "No instrumented branches in rot. Explicit branches measured elsewhere.",
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "module notes and examples checked locally",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "TypeScript still serves 32 importing files including tests. The Rust conversions are exercised in isolation. Native production consumers remain outstanding.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": [],
+      "development_merge": {
+        "pr": 13,
+        "base": "4a545846f4cff9b54d02272b9b9993e0e92ab929",
+        "head": "750f210a92704943d04a8f2e7209c09f4c9ee850",
+        "tree": "814850baa005a59afdc6562f8ab829416d0bb16b",
+        "merged": "324eeac0d43659315925ad91461a9f4513278fd5",
+        "verified_after_merge": true
+      }
+    },
+    {
+      "id": "MIG-000002",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/numbers.ts",
+      "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+      "scope": "rot only",
+      "target": "crates/base/common/src/numbers.rs",
+      "target_blob": "107dd14bb5fe6b450347510511aa684d152ee027",
+      "owner": "base/common",
+      "assigned_role": "supervisor acting as Rust engineer",
+      "branch": "migration/MIG-000002-rot",
+      "issue": 5,
+      "pr": 14,
+      "remote_commit": "7b304fcd2b1efa5b3e3b59b3fc67b73988493da5",
+      "local_commit": "a6819813fa5550257c95c6bed84437415a0f849d",
+      "graph": {
+        "fingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+        "direct_module_importers": 60,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/numbers.ts#rot",
+            "score": 1
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/rot.md",
+      "test_mapping": "docs/modules/rot.md",
+      "unit_test": "crates/base/common/src/numbers/tests.rs",
+      "integration_test": "crates/base/common/tests/rot.rs",
+      "differential_test": "crates/base/common/tests/rot_differential.rs",
+      "linux": {
+        "unit_passed": 2,
+        "integration_passed": 2,
+        "differential_cases_passed": 4352,
+        "docs_passed": 1,
+        "unit_coverage": {
+          "covered": {
+            "lines": 3,
+            "functions": 1,
+            "branch_outcomes": 0
+          },
+          "total": {
+            "lines": 3,
+            "functions": 1,
+            "branch_outcomes": 0
+          }
+        },
+        "integration_coverage": {
+          "covered": {
+            "lines": 3,
+            "functions": 1,
+            "branch_outcomes": 0
+          },
+          "total": {
+            "lines": 3,
+            "functions": 1,
+            "branch_outcomes": 0
+          }
+        },
+        "combined_coverage": {
+          "covered": {
+            "lines": 3,
+            "functions": 1,
+            "branch_outcomes": 0
+          },
+          "total": {
+            "lines": 3,
+            "functions": 1,
+            "branch_outcomes": 0
+          }
+        },
+        "branch_note": "No instrumented branches in rot. Explicit branches measured elsewhere.",
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "module notes and examples checked locally",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "Seven grid and SCM call sites still use TypeScript rot. Library and grid contract tests do not replace those callers.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": [],
+      "development_merge": {
+        "pr": 14,
+        "base": "324eeac0d43659315925ad91461a9f4513278fd5",
+        "head": "6be2c67abf780964fe51fbfe206aa5ca57c13f71",
+        "tree": "a0d6ac253cd04917b4d42e747569879b0e868327",
+        "merged": "3f0213dab25a28dc4965e488bd3837af7031a3e2",
+        "verified_after_merge": true
+      }
+    },
+    {
+      "id": "MIG-000003",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/range.ts",
+      "source_blob": "93a1a26914daca5593a02d12bc2bacf3f97cac77",
+      "scope": "IRange, IRangedGroup and four range operations",
+      "target": "crates/base/common/src/range.rs",
+      "target_blob": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96",
+      "owner": "base/common",
+      "assigned_role": "rust_engineer",
+      "branch": "migration/MIG-000003-range",
+      "issue": 6,
+      "pr": 17,
+      "remote_commit": "1ec2c183ed1032ddb28d85934ea265d8d2b8409f",
+      "local_commit": "819ab6e821cd5dd594c3edba9c21fb16e6413cd0",
+      "graph": {
+        "fingerprint": "45bb53c847b6cd30a801a08dcd293da98ef28391a90bad633c3a01b67c5e5ac2",
+        "direct_module_importers": 8,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/range.ts#Range.intersect",
+            "score": 9
+          },
+          {
+            "symbol": "src/vs/base/common/range.ts#Range.isEmpty",
+            "score": 1
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/range.md",
+      "test_mapping": "migration/tests/MIG-000003/results.json",
+      "unit_test": "crates/base/common/src/range/tests.rs",
+      "integration_test": "crates/base/common/tests/range.rs",
+      "differential_test": "crates/base/common/tests/range_differential.rs",
+      "linux": {
+        "unit_passed": 4,
+        "integration_passed": 1,
+        "differential_cases_passed": 10673,
+        "docs_passed": 1,
+        "unit_coverage": {
+          "covered": {
+            "lines": 45,
+            "functions": 6,
+            "branch_outcomes": 14
+          },
+          "total": {
+            "lines": 45,
+            "functions": 6,
+            "branch_outcomes": 14
+          }
+        },
+        "integration_coverage": {
+          "covered": {
+            "lines": 45,
+            "functions": 6,
+            "branch_outcomes": 14
+          },
+          "total": {
+            "lines": 45,
+            "functions": 6,
+            "branch_outcomes": 14
+          }
+        },
+        "combined_coverage": {
+          "covered": {
+            "lines": 45,
+            "functions": 6,
+            "branch_outcomes": 14
+          },
+          "total": {
+            "lines": 45,
+            "functions": 6,
+            "branch_outcomes": 14
+          }
+        },
+        "branch_note": "No instrumented branches in rot. Explicit branches measured elsewhere.",
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "module notes and examples checked locally",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "IconLabel, ListView, RangeMap and layout2d still use TypeScript. Two type consumers and two original test importers remain. Native production integration is unverified.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": [
+        "QA found two surviving IT mutations",
+        "Additional boundary cases on 819ab6e. Independent recheck 6/6."
+      ],
+      "development_merge": {
+        "pr": 17,
+        "base": "3f0213dab25a28dc4965e488bd3837af7031a3e2",
+        "head": "486714069c28bbea33351f8e7da67277f357d575",
+        "tree": "a3d687a259d7871027c256c957797522a4053a21",
+        "merged": "990fcc0d80cb8bd5edae76ee311dc6b66ab42a45",
+        "verified_after_merge": true
+      }
+    }
+  ],
+  "production_migrations": 0,
+  "merged_prs": 0,
+  "runtime_bridges": 0,
+  "active_reservations": {}
+}

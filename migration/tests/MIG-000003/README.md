@@ -24,7 +24,7 @@ cargo test --workspace --locked --doc
 
 The original RangeMap and Layout suites run unchanged under Node's test runner with the original leak checks. The layout suite tests the one-dimensional function. The separate integration harness exercises the two-dimensional caller. No original test has been retired. The loader transpiles pinned TypeScript code in memory for tests only.
 
-The measured results in results.json apply to this isolated Linux worktree. The three cargo-llvm-cov invocations use nightly-2026-12-20 and the arguments below, with the indicated targets. Test sources are excluded from the production denominator. Differential testing is independent of both coverage gates.
+The initial results in results.json apply to the isolated range-only revision `366033d`. The [follow-up measurement](../../reports/coverage/2027-01-02-linux-x86_64-range-recheck.json) covers all three native modules with the four additional range scenarios. The three cargo-llvm-cov invocations use nightly-2026-12-20 and the arguments below, with the indicated targets. Test sources are excluded from the production denominator. Differential testing is independent of both coverage gates.
 
 ```sh
 cargo +nightly-2026-12-20 llvm-cov --locked --workspace --branch --lib --json --output-path target/ut.json --ignore-filename-regex '[/\\]tests([/\\]|\.rs$)'

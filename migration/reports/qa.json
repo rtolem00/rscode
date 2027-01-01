@@ -1,0 +1,126 @@
+{
+  "review": "Independent hosted QA in separate worktree. No GitHub approval represented.",
+  "platform": "Linux x86_64",
+  "outcome": "Independent Linux review approved the isolated development library. Production held.",
+  "prs": [
+    13,
+    14,
+    17,
+    18
+  ],
+  "evidence": [
+    {
+      "revision": "94aa686621b076686e965935565a5a29ccfcf7ef",
+      "local": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+      "ids": [
+        "MIG-000001",
+        "MIG-000002"
+      ],
+      "checks": [
+        "fmt",
+        "clippy -D warnings",
+        "rustdoc",
+        "debug and release tests",
+        "51 upstream tests",
+        "independent LLVM UT, IT and combined runs"
+      ],
+      "mutants": [
+        "round byte instead of truncating",
+        "use >= at word upper boundary",
+        "drop signed conversion",
+        "single remainder"
+      ],
+      "killed": {
+        "unit": 4,
+        "integration": 4,
+        "differential": 4
+      }
+    },
+    {
+      "revision": "cee5101d59353dfbf9785cfa3b6d78e5ed613fcd",
+      "local": "366033d6c9b822e83268538c456884821337a0c5",
+      "ids": [
+        "MIG-000003"
+      ],
+      "checks": [
+        "fmt",
+        "clippy -D warnings",
+        "rustdoc",
+        "debug and release tests",
+        "29 upstream tests",
+        "independent LLVM UT, IT and combined runs"
+      ],
+      "mutants": [
+        "remove disjoint guard",
+        "direct endpoint comparison",
+        "lose NaN propagation",
+        "wrong signed-zero tie",
+        "reverse fragments",
+        "strict emptiness"
+      ],
+      "killed": {
+        "unit": 6,
+        "integration": 4,
+        "differential": 6
+      }
+    },
+    {
+      "revision": "4e28e0c42dd6cfe5c1d9b9c72c1d94548d51f4f3",
+      "local": "aedc0336535cb9571b6939eb9bb218d7e6bfcce7",
+      "ids": [
+        "MIG-000003"
+      ],
+      "checks": [
+        "repeated fmt, clippy, integration, differential and all six integration mutations",
+        "16 clip cases, four placements, six row changes and two unbounded fragment cases"
+      ],
+      "killed": {
+        "integration": 6
+      },
+      "production_unchanged": true
+    }
+  ],
+  "unverified": [
+    "Full caller integration",
+    "Windows and macOS validation",
+    "Security and license closure",
+    "Performance parity",
+    "Product E2E",
+    "Production packaging"
+  ],
+  "development_recheck": {
+    "tree": "a3d687a259d7871027c256c957797522a4053a21",
+    "crate_tree": "7dfee77dd1d918cc23cdad205de792a0209d5440",
+    "verified": [
+      "stable debug and release",
+      "formatting",
+      "warnings-as-errors clippy and rustdoc",
+      "80 reference tests",
+      "23252 differential cases",
+      "4 doctests"
+    ],
+    "coverage_per_lane": {
+      "lines": [
+        57,
+        57
+      ],
+      "functions": [
+        9,
+        9
+      ],
+      "branch_outcomes": [
+        16,
+        16
+      ],
+      "regions": [
+        61,
+        61
+      ]
+    },
+    "supervisor": {
+      "first_review": "Broad path reservations could bypass shared locks",
+      "corrective_commit": "6d1d1d0ab33ab4a28f738424176108712179099d",
+      "verification": "8 unit, 6 integration, 48 extra overlap permutations and 33 journal prefixes reviewed independently"
+    }
+  }
+}

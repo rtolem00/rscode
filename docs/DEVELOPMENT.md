@@ -33,7 +33,7 @@ cargo --version
 cargo llvm-cov --version
 ```
 
-Stable Rust is the build target. The separate nightly toolchain measures branches. Keep the existing upstream cli crate and its lockfile independent. See [Build and verification](BUILD.md) for the reference and first two modules, then [local testing](TESTING.md) for the complete three-module check. The [baseline report](../migration/reports/upstream.md) identifies which commands succeeded.
+Stable Rust is the build target. The separate nightly toolchain measures branches. Keep the existing upstream cli crate and its lockfile independent. See [Build and verification](BUILD.md) for the reference and initial modules, then [local testing](TESTING.md) for the complete three-module check. The [baseline report](../migration/reports/upstream.md) identifies which commands succeeded.
 
 ## Reproduce or debug a failure
 

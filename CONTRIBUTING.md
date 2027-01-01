@@ -1,3 +1,11 @@
+# Contributing to RS Code
+
+Start with [onboarding](docs/ONBOARDING.md), [agent responsibilities](AGENTS.md) and the [verification policy](docs/TESTING.md). Work in an isolated checkout from the current approved base. Target rtolem00/rscode, keep the upstream remote read-only, and attach test evidence and blocker status to the linked issue and PR. Never send a migration PR to the parent repository.
+
+The upstream contribution guide follows for reference. Its issue routing and project-specific governance apply to the upstream project.
+
+---
+
 # Contributing to VS Code
 
 Welcome, and thank you for your interest in contributing to VS Code!

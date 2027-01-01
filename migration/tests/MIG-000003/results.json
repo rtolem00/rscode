@@ -249,5 +249,11 @@
   "productionIntegrated": false,
   "independentQA": null,
   "ci": null,
-  "target_blob": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96"
+  "target_blob": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96",
+  "measurement_revision": "366033d6c9b822e83268538c456884821337a0c5",
+  "measurement_scope": "Initial range-only worktree. See follow_up for expanded integration scenarios.",
+  "follow_up": {
+    "revision": "aedc0336535cb9571b6939eb9bb218d7e6bfcce7",
+    "report": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
+  }
 }
