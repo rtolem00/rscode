@@ -1,0 +1,11 @@
+[package]
+name = "rscode-base-common"
+description = "Platform-independent primitives from Code - OSS src/vs/base/common"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
