@@ -1,0 +1,145 @@
+{
+  "date": "2027-01-02",
+  "platform": "Linux x86_64",
+  "node": "24.24.0",
+  "sha256": {
+    "replay.mjs": "5a32426fe4bd0f0e4f8b10cb5b2f0d4e87010ae48f93be5c475bff921f915a88",
+    "state.mjs": "04f9c8ec2f639b53a9319a4f1e8e10b4b1b66e46c3dc7820a2b042653f452718",
+    "tests/fixtures.mjs": "d186db8e479cdd7225ce4e4e6aa617be009ea9440dd7dbf966b144b0998942f2",
+    "tests/integration.mjs": "c7a20e336d8008feaf9271920fe81c2e76b410b23e4b43917914fe7fb5d5f0d1",
+    "tests/unit.mjs": "7c8e46b1086aa478ce4f10fe0125f47df48ae4e287455b00314eab8c98b674c7",
+    "policy.json": "8473d473dc76ea4127299283e887cf4666a954d2f827aabe2d5b6e079221119b"
+  },
+  "tool": "node:test --experimental-test-coverage (V8, LCOV)",
+  "branch_note": "V8 reports dynamic block ranges. Range counts vary across CLI process samples. Each independently measured suite must have zero uncovered ranges.",
+  "integration_contracts": {
+    "replay_and_restart": "pass",
+    "conflicts_and_capacity": "pass",
+    "interruption_and_retry": "pass",
+    "gate_rejections": "pass",
+    "phase_and_attempt": "pass",
+    "containing_directories_and_release": "pass"
+  },
+  "independent_qa": "pending",
+  "windows": "unverified",
+  "macos": "unverified",
+  "suites": {
+    "unit": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/tools/state/replay.mjs": {
+          "lines": {
+            "hit": 8,
+            "total": 8
+          },
+          "functions": {
+            "hit": 1,
+            "total": 1
+          },
+          "v8_branches": {
+            "hit": 2,
+            "total": 2
+          }
+        },
+        "migration/tools/state/state.mjs": {
+          "lines": {
+            "hit": 166,
+            "total": 166
+          },
+          "functions": {
+            "hit": 16,
+            "total": 16
+          },
+          "v8_branches": {
+            "hit": 77,
+            "total": 77
+          }
+        }
+      },
+      "uncovered": []
+    },
+    "integration": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/tools/state/replay.mjs": {
+          "lines": {
+            "hit": 8,
+            "total": 8
+          },
+          "functions": {
+            "hit": 1,
+            "total": 1
+          },
+          "v8_branches": {
+            "hit": 2,
+            "total": 2
+          }
+        },
+        "migration/tools/state/state.mjs": {
+          "lines": {
+            "hit": 166,
+            "total": 166
+          },
+          "functions": {
+            "hit": 16,
+            "total": 16
+          },
+          "v8_branches": {
+            "hit": 76,
+            "total": 76
+          }
+        }
+      },
+      "uncovered": []
+    },
+    "combined": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/tools/state/replay.mjs": {
+          "lines": {
+            "hit": 8,
+            "total": 8
+          },
+          "functions": {
+            "hit": 1,
+            "total": 1
+          },
+          "v8_branches": {
+            "hit": 2,
+            "total": 2
+          }
+        },
+        "migration/tools/state/state.mjs": {
+          "lines": {
+            "hit": 166,
+            "total": 166
+          },
+          "functions": {
+            "hit": 16,
+            "total": 16
+          },
+          "v8_branches": {
+            "hit": 85,
+            "total": 85
+          }
+        }
+      },
+      "uncovered": []
+    }
+  },
+  "regression": {
+    "pr": 12,
+    "before": "654960a50b8e866be29c8c585545a5e1c6433e0b",
+    "reproduction": "Both added tests failed before the fix. The real CLI accepted docs and Cargo.toml simultaneously.",
+    "replayed_prefixes": 33,
+    "peak_writers": 1,
+    "active_writers": 0,
+    "units_blocked": 3
+  }
+}

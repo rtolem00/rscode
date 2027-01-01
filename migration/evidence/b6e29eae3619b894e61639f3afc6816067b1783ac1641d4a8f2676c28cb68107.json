@@ -1,0 +1,46 @@
+{
+  "id": "MIG-000003",
+  "to": "PLANNED",
+  "attempt": 0,
+  "assignment": {
+    "agent": "rust_engineer-range",
+    "branch": "migration/MIG-000003-range",
+    "worktree": "range",
+    "paths": [
+      "crates/base/common/src/lib.rs",
+      "crates/base/common/src/range.rs",
+      "crates/base/common/src/range/tests.rs",
+      "crates/base/common/tests/range.rs",
+      "crates/base/common/tests/range_differential.rs",
+      "docs/modules/range.md",
+      "migration/tests/MIG-000003/README.md",
+      "migration/tests/MIG-000003/boundaries.txt",
+      "migration/tests/MIG-000003/consumers.mjs",
+      "migration/tests/MIG-000003/loader.mjs",
+      "migration/tests/MIG-000003/oracle.mjs",
+      "migration/tests/MIG-000003/results.json",
+      "migration/tests/MIG-000003/upstream.test.mjs"
+    ],
+    "interfaces": [
+      "rscode-base-common/range",
+      "rscode-base-common/lib"
+    ]
+  },
+  "checkoutBase": "84aa53e8ae237c184817e1a792b51d4d9be747be",
+  "issue": 6,
+  "historical": "Retrospective reservation from the isolated branch and changed files. Shared module declarations are serialized in this replay.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "docs/modules/range.md"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/6"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "366033d6c9b822e83268538c456884821337a0c5"
+    }
+  }
+}

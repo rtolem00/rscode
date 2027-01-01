@@ -1,0 +1,19 @@
+{
+  "id": "MIG-000001",
+  "to": "CHARACTERIZED",
+  "attempt": 0,
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "fixtureBlob": "213bcb1a195aa7f4d6dda8d5b0d5bcde2234dd49",
+  "rows": 28,
+  "recheck": "Fixture matches fresh output against the unchanged pinned source in verification/native under Node 24.24.0.",
+  "checks": {
+    "upstreamOracle": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000001/oracle.mjs"
+    },
+    "boundaryCases": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000001/characterization.txt"
+    }
+  }
+}

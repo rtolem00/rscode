@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000002",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "target": "crates/base/common/src/numbers.rs",
+  "semantics": "Preserve binary64 remainder order, nonfinite values, rounding and signed zero.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "docs/modules/rot.md"
+    }
+  }
+}

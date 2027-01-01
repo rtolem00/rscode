@@ -1,0 +1,36 @@
+{
+  "maxWriters": 3,
+  "pipeline": {
+    "DISCOVERED": [],
+    "ANALYZED": ["closure", "callers", "testMapping", "ranking"],
+    "ELIGIBLE": ["resolvedRuntime", "approvedEquivalents", "phase"],
+    "PLANNED": ["scope", "issueStatus", "isolatedCheckout"],
+    "CHARACTERIZED": ["upstreamOracle", "boundaryCases"],
+    "TESTS_PREPARED": ["unitCases", "integrationContracts", "differentialInputs"],
+    "IMPLEMENTING": ["contractsReviewed"],
+    "IMPLEMENTED": ["rustBuild", "implementationCommit"],
+    "UNIT_VERIFIED": ["unitTests", "unitCoverage"],
+    "INTEGRATING": ["integrationPlan"],
+    "INTEGRATION_VERIFIED": ["integrationTests", "integrationCoverage", "contracts", "productionConsumers"],
+    "DIFFERENTIAL_VERIFIED": ["differentialTests", "regressions", "applicableEndToEnd"],
+    "QA_REVIEW": ["independentApproval", "testQuality", "security", "licenses", "lint", "format", "performance"],
+    "DOCUMENTED": ["docs", "docTests", "sourceMap"],
+    "PR_READY": ["issue", "branchPublished", "pullRequest", "legacyDisposition"],
+    "CI_VERIFIED": ["requiredChecks", "platformMatrix", "allCoverageGates", "reviewClear", "testedMerge"],
+    "MERGED": ["mergeReceipt", "unchangedBase", "unchangedHead", "supervisorApproval"],
+    "MIGRATED": ["integratedBehavior", "inventoryUpdated", "manifestUpdated", "dependentsInvalidated", "legacyAccounted"]
+  },
+  "interruptions": {
+    "BLOCKED": ["DISCOVERED", "supervisor"],
+    "DEFERRED_GUI": ["DISCOVERED", "migration_planner"],
+    "IMPLEMENTATION_FIX_REQUIRED": ["IMPLEMENTING", "rust_engineer"],
+    "TEST_FIX_REQUIRED": ["CHARACTERIZED", "test_engineer"],
+    "COVERAGE_FIX_REQUIRED": ["IMPLEMENTED", "test_engineer + rust_engineer"],
+    "INTEGRATION_FIX_REQUIRED": ["INTEGRATING", "integration_engineer"],
+    "QA_FIX_REQUIRED": ["DIFFERENTIAL_VERIFIED", "rust_engineer"],
+    "DOCUMENTATION_FIX_REQUIRED": ["QA_REVIEW", "documentation_engineer"],
+    "CI_FIX_REQUIRED": ["PR_READY", "github_engineer"],
+    "MERGE_CONFLICT": ["PR_READY", "github_engineer"],
+    "LEGACY_REMOVAL_REQUIRED": ["INTEGRATING", "integration_engineer"]
+  }
+}

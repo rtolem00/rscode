@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000003",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "target": "crates/base/common/src/range.rs",
+  "semantics": "Preserve signed zeros, NaN propagation, disjointness, touching endpoints, inverted intervals, equal infinities and the order of complement fragments.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "docs/modules/range.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "MIG-000001",
+  "to": "ELIGIBLE",
+  "attempt": 0,
+  "unresolved": [],
+  "externalEquivalents": [],
+  "scope": "Isolated native implementation only. No external application-owned runtime prerequisites. No production replacement authorized.",
+  "checks": {
+    "resolvedRuntime": {
+      "result": "pass",
+      "artifact": "src/vs/base/common/uint.ts"
+    },
+    "approvedEquivalents": {
+      "result": "pass",
+      "artifact": "docs/modules/uint.md"
+    },
+    "phase": {
+      "result": "pass",
+      "artifact": "migration/source-mapping.json"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "MIG-000003",
+  "to": "IMPLEMENTED",
+  "attempt": 0,
+  "revision": "aedc0336535cb9571b6939eb9bb218d7e6bfcce7",
+  "localTaskCommit": "366033d6c9b822e83268538c456884821337a0c5",
+  "publishedTaskCommit": "cee5101d59353dfbf9785cfa3b6d78e5ed613fcd",
+  "localTestExpansion": "819ab6e821cd5dd594c3edba9c21fb16e6413cd0",
+  "taskPR": "https://github.com/rtolem00/rscode/pull/17",
+  "testedBranch": "verification/range",
+  "targetBlob": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96",
+  "testsBlob": "179a4d9485fffa2551e6f0b057f37406d63dd7fe",
+  "scope": "The measured revision is the local combined verification tree. Individual files on the expanded task branch except the shared module declaration match this revision exactly. The published implementation reference predates that expansion. No hosted CI success or merge is inferred.",
+  "checks": {
+    "rustBuild": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
+    },
+    "implementationCommit": {
+      "result": "pass",
+      "artifact": "366033d6c9b822e83268538c456884821337a0c5"
+    }
+  }
+}

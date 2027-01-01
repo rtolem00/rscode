@@ -1,0 +1,40 @@
+{
+  "id": "MIG-000001",
+  "to": "UNIT_VERIFIED",
+  "attempt": 0,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "suite": "UNIT",
+  "target": "x86_64-unknown-linux-gnu",
+  "file": "crates/base/common/src/uint.rs",
+  "coverage": {
+    "lines": {
+      "covered": 9,
+      "total": 9
+    },
+    "functions": {
+      "covered": 2,
+      "total": 2
+    },
+    "branches": {
+      "covered": 2,
+      "total": 2
+    }
+  },
+  "reportSHA256": "89c62ba80d873d8e2fcaac93c4c5a75c4fe1986c5caed8e302f00c6f64386264",
+  "branchScope": "LLVM instrumented both outcomes.",
+  "unitTestsInModule": 4,
+  "platformsPending": [
+    "Windows",
+    "macOS"
+  ],
+  "checks": {
+    "unitTests": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/uint/tests.rs"
+    },
+    "unitCoverage": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64.json"
+    }
+  }
+}

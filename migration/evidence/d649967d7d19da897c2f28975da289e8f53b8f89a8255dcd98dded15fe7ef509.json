@@ -1,0 +1,14 @@
+{
+  "id": "MIG-000003",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "aedc0336535cb9571b6939eb9bb218d7e6bfcce7",
+  "artifact": "migration/tools/graph/evidence/focus.json",
+  "reason": "IconLabel, ListView, RangeMap and layout2d still use TypeScript. Two type consumers and two original test importers remain. Native production integration is unverified.",
+  "recovery": "Recheck the eight importers, preserve the original range contracts and integrate verified native consumers. Repeat QA, coverage, differential, browser, platform and CI checks on the proposed integration revision.",
+  "issue": "https://github.com/rtolem00/rscode/issues/6",
+  "taskPR": "https://github.com/rtolem00/rscode/pull/17",
+  "legacyRetained": true,
+  "shippingSource": "src/vs/base/common/range.ts",
+  "integrated": false
+}

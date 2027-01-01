@@ -1,0 +1,19 @@
+{
+  "id": "MIG-000003",
+  "to": "CHARACTERIZED",
+  "attempt": 0,
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "fixtureBlob": "225057b08ef5af4660f858cd18e21727dc5c72e9",
+  "rows": 16,
+  "recheck": "Fresh Node 24.24.0 execution matched all saved boundary rows. The five original RangeMap and Layout suites passed 29 tests with zero skipped.",
+  "checks": {
+    "upstreamOracle": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000003/oracle.mjs"
+    },
+    "boundaryCases": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000003/boundaries.txt"
+    }
+  }
+}
