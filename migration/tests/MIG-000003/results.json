@@ -1,0 +1,253 @@
+{
+  "id": "MIG-000003",
+  "original": "93a1a26914daca5593a02d12bc2bacf3f97cac77",
+  "target": "crates/base/common/src/range.rs",
+  "platform": "x86_64-unknown-linux-gnu",
+  "unit": 4,
+  "integration": 1,
+  "differentialTuples": 10673,
+  "doctests": 1,
+  "originalTests": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:15",
+        "title": "intersection",
+        "status": "original passed",
+        "rustCounterpart": "crates/base/common/src/range/tests.rs"
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:32",
+        "title": "multiIntersect",
+        "status": "original passed",
+        "rustCounterpart": "crates/base/common/tests/range.rs"
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:90",
+        "title": "consolidate",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:141",
+        "title": "empty",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:153",
+        "title": "length & count",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:160",
+        "title": "length & count #2",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:167",
+        "title": "length & count #3",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:174",
+        "title": "length & count #4",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:181",
+        "title": "insert",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:200",
+        "title": "delete",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:226",
+        "title": "insert & delete",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:240",
+        "title": "insert & delete #2",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:249",
+        "title": "insert & delete #3",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:260",
+        "title": "insert & delete #4",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:276",
+        "title": "empty",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:286",
+        "title": "simple",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:295",
+        "title": "simple #2",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:306",
+        "title": "insert",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:327",
+        "title": "delete",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:343",
+        "title": "delete #2",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:366",
+        "title": "empty",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:376",
+        "title": "length & count",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:383",
+        "title": "length & count #2",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:390",
+        "title": "length & count #3",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:397",
+        "title": "length & count #4",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:404",
+        "title": "insert",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:424",
+        "title": "empty",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:434",
+        "title": "simple",
+        "status": "original passed",
+        "rustCounterpart": null
+      },
+      {
+        "id": "src/vs/base/test/common/layout.test.ts:12",
+        "title": "layout",
+        "status": "original passed",
+        "rustCounterpart": null
+      }
+    ]
+  },
+  "contracts": {
+    "groupIntersect": 14,
+    "layout2d": 4,
+    "rowTransitions": 6
+  },
+  "coverage": {
+    "ut": {
+      "lines": {
+        "count": 45,
+        "covered": 45,
+        "percent": 100
+      },
+      "functions": {
+        "count": 6,
+        "covered": 6,
+        "percent": 100
+      },
+      "branches": {
+        "count": 14,
+        "covered": 14,
+        "percent": 100
+      }
+    },
+    "it": {
+      "lines": {
+        "count": 45,
+        "covered": 45,
+        "percent": 100
+      },
+      "functions": {
+        "count": 6,
+        "covered": 6,
+        "percent": 100
+      },
+      "branches": {
+        "count": 14,
+        "covered": 14,
+        "percent": 100
+      }
+    },
+    "combined": {
+      "lines": {
+        "count": 45,
+        "covered": 45,
+        "percent": 100
+      },
+      "functions": {
+        "count": 6,
+        "covered": 6,
+        "percent": 100
+      },
+      "branches": {
+        "count": 14,
+        "covered": 14,
+        "percent": 100
+      }
+    }
+  },
+  "productionIntegrated": false,
+  "independentQA": null,
+  "ci": null,
+  "target_blob": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96"
+}
