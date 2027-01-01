@@ -1,0 +1,26 @@
+{
+  "id": "MIG-000003",
+  "to": "ELIGIBLE",
+  "attempt": 0,
+  "unresolved": [],
+  "scope": "Nonvisual value operations only. Rendering and TypeScript consumers remain outside this isolated candidate.",
+  "nativeEquivalents": {
+    "Math.max": "js_max",
+    "Math.min": "js_min",
+    "Array.push": "Vec::push"
+  },
+  "checks": {
+    "resolvedRuntime": {
+      "result": "pass",
+      "artifact": "src/vs/base/common/range.ts"
+    },
+    "approvedEquivalents": {
+      "result": "pass",
+      "artifact": "docs/modules/range.md"
+    },
+    "phase": {
+      "result": "pass",
+      "artifact": "docs/modules/range.md"
+    }
+  }
+}
