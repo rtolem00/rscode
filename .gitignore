@@ -64,3 +64,4 @@ dist
 /target/
 /migration/.cache/
 __pycache__/
+!/migration/reports/coverage/

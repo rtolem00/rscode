@@ -1,0 +1,79 @@
+{
+  "as_of": "2027-01-02",
+  "scope": "Isolated nonvisual candidates after local Linux rehearsal. No production or remote merge inferred.",
+  "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "local_base": "1cac1190689dff0b6d39066ffcbb580621301cd2",
+  "source": "src/vs/base/common/numbers.ts",
+  "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "source_sha256": "2598d701b60fe02af4e6c9b44c2d71cd084ebcf3a2097b4ce7e30b56daef7fe7",
+  "target": "crates/base/common/src/numbers.rs",
+  "graph": {
+    "replay": "node migration/tools/graph/analyze.cjs src/vs/base/common/numbers.ts",
+    "stdout_sha256": "df0811af7dd4e363ff78628b13faabf74fefd8f16fc3cf188992b4488dab348e",
+    "partition": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+    "typescript_api": "6.0.3",
+    "verified_input_hashes": 62,
+    "direct_importers": 60,
+    "syntax_failures": 0,
+    "unresolved_target_identifiers": 0,
+    "cycles_in_candidates": 0,
+    "limits": "Static named imports and checked references only. No alias or barrel among the 60 imports. Indirect counts are unique additional modules importing direct consumers, including type-only paths. Dynamic dispatch and executable test coverage cannot be inferred from imports."
+  },
+  "closure": "Neither candidate calls rot, uint, range or the module's imported assert. Only randomChance uses assert. Retain the module initialization path and all callers. Serialize edits to the shared Rust module and its tests.",
+  "ranking": "Within these two candidates, sum cyclomatic complexity plus 5 per effect class and 20 per runtime dependency outside the unit. Preserve the Counter class, field and method as a single unit. Favor the pure operation over mutable state.",
+  "upstream_tests": {
+    "file": "src/vs/base/test/common/numbers.test.ts",
+    "scope": "All six registrations cover isPointWithinTriangle or formatTokenCount. No direct tests of either proposed leaf were found in this partition.",
+    "probe_method": "Extract the named declarations from the verified blob with the TypeScript AST. Transpile to ES2024 CommonJS and assert exact results with Node 24.24.0 strict equality. String tokens below denote special binary64 values.",
+    "rust_unit_coverage": null,
+    "rust_integration_coverage": null,
+    "status": "No Rust counterpart at this revision. No parity, production integration or coverage credit."
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "id": "src/vs/base/common/numbers.ts#clamp",
+      "lines": [8, 10],
+      "score": 6,
+      "runtime_application_dependencies": [],
+      "contract": "Evaluate Math.max(value,min) first and Math.min(result,max) second. Propagate any NaN, respect signed zero ties and return max for reversed finite bounds.",
+      "call_sites": 116,
+      "direct_files": 42,
+      "additional_one_hop_modules": 319,
+      "example_path": [
+        "src/vs/platform/request/node/requestService.ts:96 RequestService.request",
+        "src/vs/platform/shell/node/shellEnv.ts:76 getResolvedShellEnv, configured timeout from 1 to 120 seconds",
+        "src/vs/base/common/numbers.ts:8 clamp"
+      ],
+      "other_direct_calls": "src/vs/editor/common/services/languageFeatureDebounce.ts:82,93,110",
+      "vectors_value_min_max_result": [
+        [-3,1,5,1], [0.125,-1,1,0.125], [7,1,5,5], [1,1,5,1], [5,1,5,5],
+        [2,4,4,4], [2,8,3,3], [100,8,3,3], ["+Infinity",-1,1,1], ["-Infinity",-1,1,-1],
+        ["NaN",1,2,"NaN"], [1,"NaN",2,"NaN"], [1,0,"NaN","NaN"],
+        ["-0",0,1,0], [0,-1,"-0","-0"], ["-0",-1,0,"-0"], [5e-324,0,1,5e-324]
+      ],
+      "probes_passed": 17,
+      "verdict": "First choice for isolated Rust implementation after preserving these probes as tests. Rust f64::clamp rejects some upstream inputs. Review private js_min and js_max in range.rs for shared use and rerun affected gates if moved."
+    },
+    {
+      "rank": 2,
+      "id": "src/vs/base/common/numbers.ts#Counter",
+      "lines": [32, 38],
+      "score": 8,
+      "runtime_application_dependencies": [],
+      "internal_edge": ["src/vs/base/common/numbers.ts#Counter.getNext", "src/vs/base/common/numbers.ts#Counter._next"],
+      "contract": "Initialize each instance at positive zero. Return the old number then increment in binary64. Preserve rounding at 2^53.",
+      "direct_file": "src/vs/workbench/api/common/extHostWorkspace.ts",
+      "direct_sites": {"type": 215, "construct": 248, "findTextInFilesBase_getNext": 869},
+      "additional_one_hop_modules": 26,
+      "indirect": "extHost.api.impl.ts:1231,1236 forwards workspace searches via findTextInFiles or findTextInFiles2 to findTextInFilesBase at extHostWorkspace.ts:967,824. The ID indexes callbacks and correlates search progress. It is allocated before the early cancellation return.",
+      "related_tests": "src/vs/workbench/api/test/browser/extHostWorkspace.test.ts:1067,1172 defines two suites with 11 search and cancellation cases. They do not demonstrate ID sequence parity.",
+      "probes": [
+        {"fresh_instances": ["A","B"], "call_order": ["A","A","B","A","B"], "observed": [0,1,0,2,1]},
+        {"diagnostic_private_field_seed": 9007199254740991, "observed": [9007199254740991,9007199254740992,9007199254740992]}
+      ],
+      "probes_passed": 2,
+      "verdict": "Eligible for isolated characterization independently. Queue behind clamp for the shared file. Preserve per-instance ownership and separately verify callback routing and cancellation before replacing callers."
+    }
+  ]
+}

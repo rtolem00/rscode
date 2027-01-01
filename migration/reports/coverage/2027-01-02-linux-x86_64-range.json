@@ -1,0 +1,292 @@
+{
+  "date": "2027-01-02",
+  "source": "Local execution of workflow run steps",
+  "github_run": null,
+  "revision": "2fe4e498672b4add372008d6020a3e20d9228a14",
+  "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "tree_ids": {
+    "crates": "166195628b098352830d04c5169e8efa2cfa38ea",
+    "migration/tests": "65915f9cfe38d4955a2db64892606d42ad725b4a",
+    "src": "4dc61ab812a5bec3b4668056ecc800be7ce2acb7"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "rust": "1.101.0",
+  "node": "24.22.3",
+  "typescript_api": "6.0.3",
+  "coverage_toolchain": "nightly-2026-12-20",
+  "llvm": "23.1.8",
+  "cargo_llvm_cov": "0.9.4",
+  "workflow_sha256": "789c16a3fd2e404971fbe57c1a5afeaae2ce4af92dc2fcd6a3091ceba5f4a98d",
+  "status": {
+    "actionlint_1.7.9": "pass",
+    "stable_fmt_check_clippy_rustdoc": "pass",
+    "doctests_passed": 4,
+    "upstream_tests_passed": 80,
+    "upstream_suites": 8,
+    "differential_inputs": {
+      "uint": 8227,
+      "rot": 4352,
+      "range": 10673
+    },
+    "grid_positions": 4225,
+    "gates_rejected": [
+      "lines",
+      "functions",
+      "branches",
+      "absent",
+      "unknown",
+      "changed denominator",
+      "missing contract",
+      "empty tests",
+      "total"
+    ],
+    "range_scenarios": {
+      "groupIntersect": 14,
+      "layout2d": 4,
+      "rowTransitions": 6
+    }
+  },
+  "crate": "rscode-base-common",
+  "modules": {
+    "uint": "MIG-000001",
+    "numbers": "MIG-000002",
+    "range": "MIG-000003"
+  },
+  "contract_scope": "Named isolated native tests only. Legacy production integration remains pending.",
+  "integration_contracts": {
+    "byte_results_fit_the_real_classifier_and_preserve_active_values": "MIG-000001",
+    "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage": "MIG-000001",
+    "insertion_slots_match_the_pinned_grid_validator": "MIG-000002",
+    "selection_wraps_but_an_empty_collection_has_no_position": "MIG-000002",
+    "list_group_clipping_anchor_avoidance_and_visible_row_updates": "MIG-000003"
+  },
+  "metrics": "covered, count. Zero denominator means no instrumented branch.",
+  "runs": {
+    "ut": {
+      "passed": 10,
+      "cases": [
+        "numbers::tests::preserves_binary64_exceptions_sign_and_rounding",
+        "numbers::tests::wraps_in_both_directions_and_across_repeated_cycles",
+        "range::tests::complement_preserves_fragment_order_even_for_inverted_input",
+        "range::tests::emptiness_depends_on_the_difference_including_non_finite_inputs",
+        "range::tests::range_map_intersection_preserves_the_upstream_cases",
+        "range::tests::signed_zero_ties_and_nan_endpoints_preserve_javascript_ordering",
+        "uint::tests::byte_truncates_before_storage_and_saturates_above_max",
+        "uint::tests::negative_and_non_numeric_inputs_become_zero",
+        "uint::tests::small_integer_and_unicode_limits_match_code_oss",
+        "uint::tests::word_keeps_the_signed_bitwise_result_until_the_strict_upper_bound"
+      ],
+      "crate": {
+        "lines": [
+          57,
+          57
+        ],
+        "functions": [
+          9,
+          9
+        ],
+        "branches": [
+          16,
+          16
+        ]
+      },
+      "files": {
+        "crates/base/common/src/numbers.rs": {
+          "lines": [
+            3,
+            3
+          ],
+          "functions": [
+            1,
+            1
+          ],
+          "branches": [
+            0,
+            0
+          ]
+        },
+        "crates/base/common/src/range.rs": {
+          "lines": [
+            45,
+            45
+          ],
+          "functions": [
+            6,
+            6
+          ],
+          "branches": [
+            14,
+            14
+          ]
+        },
+        "crates/base/common/src/uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ]
+        }
+      },
+      "uncovered": []
+    },
+    "it": {
+      "passed": 5,
+      "cases": [
+        "byte_results_fit_the_real_classifier_and_preserve_active_values",
+        "insertion_slots_match_the_pinned_grid_validator",
+        "list_group_clipping_anchor_avoidance_and_visible_row_updates",
+        "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage",
+        "selection_wraps_but_an_empty_collection_has_no_position"
+      ],
+      "crate": {
+        "lines": [
+          57,
+          57
+        ],
+        "functions": [
+          9,
+          9
+        ],
+        "branches": [
+          16,
+          16
+        ]
+      },
+      "files": {
+        "crates/base/common/src/numbers.rs": {
+          "lines": [
+            3,
+            3
+          ],
+          "functions": [
+            1,
+            1
+          ],
+          "branches": [
+            0,
+            0
+          ]
+        },
+        "crates/base/common/src/range.rs": {
+          "lines": [
+            45,
+            45
+          ],
+          "functions": [
+            6,
+            6
+          ],
+          "branches": [
+            14,
+            14
+          ]
+        },
+        "crates/base/common/src/uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ]
+        }
+      },
+      "uncovered": []
+    },
+    "combined": {
+      "passed": 18,
+      "cases": [
+        "all_exports_match_live_upstream",
+        "binary64_parity_with_legacy_rotation",
+        "byte_results_fit_the_real_classifier_and_preserve_active_values",
+        "compare_with_live_code_oss",
+        "insertion_slots_match_the_pinned_grid_validator",
+        "list_group_clipping_anchor_avoidance_and_visible_row_updates",
+        "numbers::tests::preserves_binary64_exceptions_sign_and_rounding",
+        "numbers::tests::wraps_in_both_directions_and_across_repeated_cycles",
+        "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage",
+        "range::tests::complement_preserves_fragment_order_even_for_inverted_input",
+        "range::tests::emptiness_depends_on_the_difference_including_non_finite_inputs",
+        "range::tests::range_map_intersection_preserves_the_upstream_cases",
+        "range::tests::signed_zero_ties_and_nan_endpoints_preserve_javascript_ordering",
+        "selection_wraps_but_an_empty_collection_has_no_position",
+        "uint::tests::byte_truncates_before_storage_and_saturates_above_max",
+        "uint::tests::negative_and_non_numeric_inputs_become_zero",
+        "uint::tests::small_integer_and_unicode_limits_match_code_oss",
+        "uint::tests::word_keeps_the_signed_bitwise_result_until_the_strict_upper_bound"
+      ],
+      "crate": {
+        "lines": [
+          57,
+          57
+        ],
+        "functions": [
+          9,
+          9
+        ],
+        "branches": [
+          16,
+          16
+        ]
+      },
+      "files": {
+        "crates/base/common/src/numbers.rs": {
+          "lines": [
+            3,
+            3
+          ],
+          "functions": [
+            1,
+            1
+          ],
+          "branches": [
+            0,
+            0
+          ]
+        },
+        "crates/base/common/src/range.rs": {
+          "lines": [
+            45,
+            45
+          ],
+          "functions": [
+            6,
+            6
+          ],
+          "branches": [
+            14,
+            14
+          ]
+        },
+        "crates/base/common/src/uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ]
+        }
+      },
+      "uncovered": []
+    }
+  },
+  "range_input": "366033d6c9b822e83268538c456884821337a0c5"
+}

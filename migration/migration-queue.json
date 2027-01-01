@@ -1,0 +1,55 @@
+{
+  "as_of": "2027-01-02",
+  "algorithm": "Eligibility before score. For triage add cyclomatic complexity, 20 per runtime target, 5 per effect class. Re-evaluate internal edges for inseparable units. Inspect external, platform, security, test and integration costs before assigning. Break ties by downstream units unlocked. Full ranking calibration pending.",
+  "completed": [],
+  "active": [],
+  "blocked": [
+    "MIG-000001",
+    "MIG-000002",
+    "MIG-000003"
+  ],
+  "next": [
+    {
+      "task": "MIG-000004",
+      "issue": 20,
+      "owner": "rust_engineer",
+      "source": "src/vs/base/common/numbers.ts#clamp",
+      "requires": "Review current branch and #20. Confirm the current source hash, oracle and tests before integration.",
+      "action": "Verify shared numeric primitives and all range and rotation contracts. Keep downstream TypeScript users active.",
+      "analysis": "migration/reports/next-leaves.json"
+    },
+    {
+      "task": "Repeat original baseline on a compatible host",
+      "owner": "bootstrap",
+      "requires": "sufficient RAM, local socket permissions and browser provisioning",
+      "action": "Run docs/BUILD.md and compare all 134 failure IDs before considering integration."
+    },
+    {
+      "task": "Resolve next nonvisual leaf closures",
+      "owner": "dependency_analyzer",
+      "inputs": [
+        "src/vs/base/common/numbers.ts#Counter",
+        "src/vs/base/common/map.ts#LRUCache",
+        "src/vs/editor/common/core/characterClassifier.ts",
+        "src/vs/editor/common/model/prefixSumComputer.ts"
+      ],
+      "state": "REANALYSIS_REQUIRED",
+      "action": "Review Counter after clamp to serialize the numbers module. Verify remaining edges before assignment. A development merge cannot satisfy a production dependency."
+    },
+    {
+      "task": "Normalization",
+      "source": "src/vs/base/common/normalization.ts",
+      "state": "BLOCKED",
+      "requires": [
+        "LRUCache",
+        "Unicode and cache contracts"
+      ]
+    },
+    {
+      "task": "Visual rendering and interaction",
+      "state": "DEFERRED_GUI",
+      "inventory": "migration/inventory/files.ndjson.gz",
+      "requires": "Verified nonvisual subsystems and framework ADR"
+    }
+  ]
+}

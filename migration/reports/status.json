@@ -1,0 +1,199 @@
+{
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "as_of": "2027-01-02",
+  "files": 22589,
+  "file_dispositions": "provisional",
+  "gui_files_deferred": 2402,
+  "source_graph": {
+    "sources": 17179,
+    "testCandidates": 77571,
+    "parseFailures": 21,
+    "fixtureParseFailures": 21,
+    "nonSource": 1229,
+    "externalOrUnresolved": 13364
+  },
+  "static_imports": {
+    "node": 7617,
+    "package-or-alias": 5117,
+    "resolved": 181741,
+    "computed": 100,
+    "electron": 80,
+    "nonSource": 1229,
+    "missing": 450
+  },
+  "focused_named_declarations": 45,
+  "symbol_partitions": 4,
+  "graph_complete": false,
+  "original_tests_total": null,
+  "original_tests_fully_migrated": 0,
+  "isolated_units": 3,
+  "platforms": {
+    "linux": "local library passed",
+    "windows": "unverified",
+    "macos": "unverified"
+  },
+  "open_issues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    20
+  ],
+  "topic_and_review_prs": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "completed_units": 0,
+  "migrated_crates": 0,
+  "migrated_modules": 0,
+  "removed_legacy_files": 0,
+  "runtime_adapters": 0,
+  "active_writers": null,
+  "merged_prs": 8,
+  "documentation": "Initial guides, contracts and ADRs present. Full product documentation pending.",
+  "native_linux": {
+    "ut": {
+      "passed": 10,
+      "crate": {
+        "lines": [
+          57,
+          57
+        ],
+        "functions": [
+          9,
+          9
+        ],
+        "branches": [
+          16,
+          16
+        ]
+      },
+      "range": {
+        "lines": [
+          45,
+          45
+        ],
+        "functions": [
+          6,
+          6
+        ],
+        "branches": [
+          14,
+          14
+        ]
+      },
+      "uncovered": []
+    },
+    "it": {
+      "passed": 5,
+      "crate": {
+        "lines": [
+          57,
+          57
+        ],
+        "functions": [
+          9,
+          9
+        ],
+        "branches": [
+          16,
+          16
+        ]
+      },
+      "range": {
+        "lines": [
+          45,
+          45
+        ],
+        "functions": [
+          6,
+          6
+        ],
+        "branches": [
+          14,
+          14
+        ]
+      },
+      "uncovered": []
+    },
+    "combined": {
+      "passed": 18,
+      "crate": {
+        "lines": [
+          57,
+          57
+        ],
+        "functions": [
+          9,
+          9
+        ],
+        "branches": [
+          16,
+          16
+        ]
+      },
+      "range": {
+        "lines": [
+          45,
+          45
+        ],
+        "functions": [
+          6,
+          6
+        ],
+        "branches": [
+          14,
+          14
+        ]
+      },
+      "uncovered": []
+    }
+  },
+  "upstream": {
+    "passing": 34685,
+    "pending": 244,
+    "failing": 134,
+    "total": 35063,
+    "exit": 1,
+    "duration_reported": "12m"
+  },
+  "next": "migration/migration-queue.json",
+  "as_of_revision": "2a5ab9ce07104217f179bfb8f1e6c459f7a79656",
+  "review_archives": [
+    15,
+    18,
+    19
+  ],
+  "development_merges": [
+    9,
+    10,
+    11,
+    16,
+    13,
+    14,
+    17,
+    12
+  ],
+  "verification": "Manual PR review with independent local evidence. GitHub Actions is optional.",
+  "next_assignment": {
+    "id": "MIG-000004",
+    "issue": 20,
+    "role": "rust_engineer",
+    "branch": "migration/MIG-000004-clamp",
+    "source": "src/vs/base/common/numbers.ts#clamp",
+    "production_integrated": false
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "date": "2027-01-02",
+  "source": "Local execution of workflow run steps",
+  "github_run": null,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "tree_ids": {
+    "crates": "29e5ac30a50cfd0ed223e16087fbab4e45c4370a",
+    "migration/tests": "8a27ba2871961ff99591b68cd9c1b99f9695a13e",
+    "src": "4dc61ab812a5bec3b4668056ecc800be7ce2acb7"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "rust": "1.101.0",
+  "node": "24.22.3",
+  "typescript_api": "6.0.3",
+  "coverage_toolchain": "nightly-2026-12-20",
+  "llvm": "23.1.8",
+  "cargo_llvm_cov": "0.9.4",
+  "workflow_sha256": "09f8c1ff74db320a3bc1b09f57e9e7d992e2fa8d23d4610bdbfc91d9a6694d03",
+  "status": {
+    "actionlint_1.7.9": "pass",
+    "stable_fmt_check_clippy_rustdoc": "pass",
+    "doctests_passed": 3,
+    "upstream_tests_passed": 51,
+    "upstream_suites": 3,
+    "differential_inputs": {
+      "uint": 8227,
+      "rot": 4352
+    },
+    "grid_positions": 4225,
+    "qa_metrics_reproduced": true,
+    "gates_rejected": [
+      "missing line",
+      "missing function",
+      "missing branch",
+      "absent module",
+      "unexpected module",
+      "zeroed branch denominator",
+      "renamed contract",
+      "empty unit test output",
+      "incomplete total"
+    ]
+  },
+  "crate": "rscode-base-common",
+  "modules": {
+    "uint": "MIG-000001",
+    "numbers": "MIG-000002"
+  },
+  "contract_scope": "Named isolated native tests only. Legacy production integration remains pending.",
+  "integration_contracts": {
+    "byte_results_fit_the_real_classifier_and_preserve_active_values": "MIG-000001",
+    "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage": "MIG-000001",
+    "insertion_slots_match_the_pinned_grid_validator": "MIG-000002",
+    "selection_wraps_but_an_empty_collection_has_no_position": "MIG-000002"
+  },
+  "metrics": "covered, count. Zero denominator means no instrumented branch.",
+  "runs": {
+    "ut": {
+      "passed": 6,
+      "crate": {
+        "lines": [
+          12,
+          12
+        ],
+        "functions": [
+          3,
+          3
+        ],
+        "branches": [
+          2,
+          2
+        ]
+      },
+      "files": {
+        "crates/base/common/src/numbers.rs": {
+          "lines": [
+            3,
+            3
+          ],
+          "functions": [
+            1,
+            1
+          ],
+          "branches": [
+            0,
+            0
+          ]
+        },
+        "crates/base/common/src/uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ]
+        }
+      },
+      "uncovered": []
+    },
+    "it": {
+      "passed": 4,
+      "crate": {
+        "lines": [
+          12,
+          12
+        ],
+        "functions": [
+          3,
+          3
+        ],
+        "branches": [
+          2,
+          2
+        ]
+      },
+      "files": {
+        "crates/base/common/src/numbers.rs": {
+          "lines": [
+            3,
+            3
+          ],
+          "functions": [
+            1,
+            1
+          ],
+          "branches": [
+            0,
+            0
+          ]
+        },
+        "crates/base/common/src/uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ]
+        }
+      },
+      "uncovered": []
+    },
+    "combined": {
+      "passed": 12,
+      "crate": {
+        "lines": [
+          12,
+          12
+        ],
+        "functions": [
+          3,
+          3
+        ],
+        "branches": [
+          2,
+          2
+        ]
+      },
+      "files": {
+        "crates/base/common/src/numbers.rs": {
+          "lines": [
+            3,
+            3
+          ],
+          "functions": [
+            1,
+            1
+          ],
+          "branches": [
+            0,
+            0
+          ]
+        },
+        "crates/base/common/src/uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ]
+        }
+      },
+      "uncovered": []
+    }
+  }
+}
