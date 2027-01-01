@@ -413,8 +413,8 @@
       "differential_test": "crates/base/common/tests/counter_differential.rs",
       "linux": {
         "unit_passed": 2,
-        "integration_passed": 1,
-        "differential_cases_passed": 8197,
+        "integration_passed": 2,
+        "differential_cases_passed": 8203,
         "docs_passed": 1,
         "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
       },
@@ -426,7 +426,9 @@
         "The original ExtHostWorkspace still assigns search IDs and routes callbacks in TypeScript. The isolated test controls the search transport. Production handoff is unverified.",
         "Windows, macOS and full application parity unverified"
       ],
-      "retry_history": []
+      "retry_history": [
+        "Initial IT and differential comparisons did not detect binary32 rounding or premature wrapping at the safe integer limit. Added consumer and differential checks across 2^24. Private seed remains necessary for 2^53."
+      ]
     }
   ],
   "production_migrations": 0,

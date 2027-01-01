@@ -123,6 +123,15 @@
       "pr": 24,
       "issue": 23,
       "tree": "5b31d8e03c6efde764865d931b6e1750ae585fd6"
+    },
+    {
+      "branch": "migration/MIG-000005-counter",
+      "local": "52b0935492e008311cf59661eaaddbbd6934f6e6",
+      "remote": "0452dcbeb5353cd47c442c324e0a5756a31d6fc8",
+      "pr": 24,
+      "issue": 23,
+      "tree": "29aab64ec6edd8120fb2882db9920cabff5f4030",
+      "scope": "Public precision tests before final evidence commit"
     }
   ],
   "history": "Branch data records the original review revisions. Development merge receipts record the actual base and final heads, including reservation fixes and module declaration reconciliation. The verified tree is the object tested locally. Review archives are closed without merge and retained. No production replacement.",

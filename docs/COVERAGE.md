@@ -5,8 +5,8 @@ The Linux x86-64 development check covers three modules in `rscode-base-common`.
 | Suite | Tests | Lines | Functions | Branch outcomes | Regions |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Unit | 15 | 68/68 | 12/12 | 16/16 | 74/74 |
-| Integration | 8 | 68/68 | 12/12 | 16/16 | 74/74 |
-| Combined including differential | 28 | 68/68 | 12/12 | 16/16 | 74/74 |
+| Integration | 9 | 68/68 | 12/12 | 16/16 | 74/74 |
+| Combined including differential | 30 | 68/68 | 12/12 | 16/16 | 74/74 |
 
 | Module | Lines | Functions | Branch outcomes | Regions |
 | --- | ---: | ---: | ---: | ---: |
@@ -69,12 +69,12 @@ The source filter covers the current dedicated test paths under tests/ and the m
 | MIG-000003 | Two unbounded cuts checked against the original complement function | Equal infinities retain each fragment and its position |
 | MIG-000004 | 24 debounce sessions against the original service | Negative durations, reversed bounds and nonfinite inputs |
 | MIG-000004 | Notebook selection on a native slice compared with seven numeric ranges | Inverted or clipped ranges, plus two upstream nullish checks |
-| MIG-000005 | Native IDs route progress through the original workspace search handlers | Early cancellation, failure, shared include IDs, out-of-order completion and workspace isolation |
+| MIG-000005 | Native IDs route progress through workspace search handlers both from zero and across 2^24 | Early cancellation, failure, shared include IDs, out-of-order completion and workspace isolation |
 
 [Counter](modules/counter.md) adds two measured functions to numbers.rs. The signed-zero and NaN helpers contribute the four measurable outcomes in that module. The independent [workspace reference run](../migration/reports/counter-contracts.json) covers 51 workspace tests including all eleven search cases.
 
 The shared minimum and maximum helpers moved to numbers.rs with the same branch logic. Rotation itself still has no instrumented branch. The changed denominators reflect this move and the added clamp function. See [the numeric contract](modules/clamp.md).
 
-The independent integration run requires all eight test names. The range integration test exercises four boundaries through 28 scenarios. Its row checks exercise the ordering of list operations. Browser DOM behavior remains unverified. The 36,893 differential comparisons, 86 original regression tests and six doctests are additional evidence. Production callers still execute TypeScript. A passing coverage gate cannot establish production integration, performance parity or final migration status.
+The independent integration run requires all nine test names. The range integration test exercises four boundaries through 28 scenarios. Its row checks exercise the ordering of list operations. Browser DOM behavior remains unverified. The 36,899 differential comparisons, 86 original regression tests and six doctests are additional evidence. Production callers still execute TypeScript. A passing coverage gate cannot establish production integration, performance parity or final migration status.
 
 For each reviewed revision, record the platform, exact tree, test counts, denominators, missing lines and contract evidence alongside earlier results. Review material changes per module. The measurements above refer only to the isolated development library on Linux.

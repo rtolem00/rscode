@@ -17,7 +17,15 @@
       "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
       "requires": "Revalidate the graph and resolve the status of #24 before assigning shared files.",
       "action": "Review the three original tests and SafeTriangle boundary. Characterize floating-point edge behavior in isolation. Keep all visual presentation deferred.",
-      "analysis": "migration/reports/after-counter.json"
+      "analysis": "migration/reports/after-counter.json",
+      "issue": 25,
+      "id": "MIG-000006",
+      "related_tests": {
+        "direct": "src/vs/base/test/common/numbers.test.ts:13,18,23",
+        "indirect": "src/vs/base/test/browser/dom.test.ts:505,521",
+        "assertions_in_indirect_cases": 12,
+        "scope": "SafeTriangle fake element with four adjacent corner pairs including wraparound. Preserve all indirect assertions."
+      }
     },
     {
       "task": "Repeat original baseline on a compatible host",

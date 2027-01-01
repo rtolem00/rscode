@@ -10,7 +10,7 @@
   "crate": "rscode-base-common",
   "implementation": "016122dedc817d68c56af2b4b06e7296a77952e0",
   "local_source": "04ee26d147f11ddf7a00e7f15b307b74094af948",
-  "crates": "fabe09046200104f15cdecfc4b774af4d318a8d5",
+  "crates": "0b505edf38582f9fe88a1c7ac08b54b83fb29aa7",
   "scope": "Isolated library only. Paired values are covered and instrumented counts. The combined lane includes differential tests. Unit and integration profiles are independent and exclude differential runs.",
   "suites": {
     "ut": {
@@ -93,7 +93,7 @@
       "profile_sha256": "a7ad6d189fd9aab03fde3cf37a59510913d5a32faf1e2731e879b63ad7d7c826"
     },
     "it": {
-      "passed": 8,
+      "passed": 9,
       "crate": {
         "lines": [
           68,
@@ -169,10 +169,10 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "66fc091df6c1577953b9ff9e5e12ce58d404922048952a73f426ba8054f737d5"
+      "profile_sha256": "a2aabb509e4b498209de975e26b6ce077583c8d959266fa4cde8510befd6197c"
     },
     "combined": {
-      "passed": 28,
+      "passed": 30,
       "crate": {
         "lines": [
           68,
@@ -248,18 +248,21 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "8f3611606f343091ab298917aace89bbef26c05a4b8695a74264f22946a9e7fb"
+      "profile_sha256": "541a7c0ddd4c0357af615e9820690234626a591ed7128df3dc9760b57c79c444"
     }
   },
   "contracts": [
     "Native IDs with original ExtHostWorkspace search callbacks in two workspaces, early cancellation, overlap, fan-out, mid-flight cancellation, rejection and completion",
     "24 debounce sessions and 7 numeric notebook selections",
-    "28 range scenarios, grid insertion and integer conversion contracts"
+    "28 range scenarios, grid insertion and integer conversion contracts",
+    "Workspace requests spanning the binary32 precision boundary using public counter increments. No public test seed."
   ],
   "unverified": [
     "non-Linux hosts",
     "live search provider",
     "application execution",
     "complete production integration"
-  ]
+  ],
+  "tests_revision": "0452dcbeb5353cd47c442c324e0a5756a31d6fc8",
+  "tests_local": "52b0935492e008311cf59661eaaddbbd6934f6e6"
 }

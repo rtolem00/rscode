@@ -42,7 +42,8 @@
     7,
     8,
     20,
-    23
+    23,
+    25
   ],
   "topic_and_review_prs": [
     9,
@@ -149,7 +150,7 @@
       "profile_sha256": "a7ad6d189fd9aab03fde3cf37a59510913d5a32faf1e2731e879b63ad7d7c826"
     },
     "it": {
-      "passed": 8,
+      "passed": 9,
       "crate": {
         "lines": [
           68,
@@ -225,10 +226,10 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "66fc091df6c1577953b9ff9e5e12ce58d404922048952a73f426ba8054f737d5"
+      "profile_sha256": "a2aabb509e4b498209de975e26b6ce077583c8d959266fa4cde8510befd6197c"
     },
     "combined": {
-      "passed": 28,
+      "passed": 30,
       "crate": {
         "lines": [
           68,
@@ -304,7 +305,7 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "8f3611606f343091ab298917aace89bbef26c05a4b8695a74264f22946a9e7fb"
+      "profile_sha256": "541a7c0ddd4c0357af615e9820690234626a591ed7128df3dc9760b57c79c444"
     }
   },
   "upstream": {
@@ -339,12 +340,15 @@
     "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
     "role": "dependency_analyzer",
     "state": "REANALYSIS_REQUIRED",
-    "production_integrated": false
+    "production_integrated": false,
+    "issue": 25,
+    "id": "MIG-000006"
   },
   "library_revision": "016122dedc817d68c56af2b4b06e7296a77952e0",
-  "differential_cases": 36893,
+  "differential_cases": 36899,
   "focused_original_regressions": 86,
   "doctests": 6,
   "snapshot": "Merge receipts through as_of_revision, with isolated library checks for PR 24. Fetch subsequent PR results from GitHub before assignment.",
-  "separate_workspace_regressions": 51
+  "separate_workspace_regressions": 51,
+  "tests_revision": "0452dcbeb5353cd47c442c324e0a5756a31d6fc8"
 }

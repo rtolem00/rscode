@@ -18,4 +18,6 @@ The test channel is isolated from the application. Do not retire the TypeScript 
 
 Independent review injected eight faults in disposable checkouts. Unit tests detected all eight. The first integration and differential runs each caught six. They caught an incorrect starting value, negative zero, preincrement, a missing increment, a double increment and a shared global sequence. The short public sequences could not distinguish addition in binary32 or premature wrapping at the safe-integer limit. The private unit fixture catches both.
 
+Two additional tests advance real counters through public calls and compare IDs across 2^24. They exercise the original workspace handlers and a separate live numeric oracle. Both detect the binary32 defect at ID 16,777,217. The warmup increments are excluded from reported comparison counts. The six extra comparisons bring Counter to 8,203.
+
 An exhaustive public run to 2^53 is impractical. Keep private boundary coverage paired with the original seeded observation. The library deliberately provides no seed or setter. The production handoff remains blocked on the downstream contract, and no exception is granted.

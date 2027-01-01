@@ -16,7 +16,7 @@
 | [Upstream reference](migration/reports/upstream.md) | Client transpiled. Node suite had 34,685 passes, 244 pending and 134 failures. Five focused suites passed 107 tests. | No waivers. Reproduce the [26 environment errors and 108 unresolved cases](migration/baseline-exceptions.json), complete install, type checking, application and platform checks. |
 | [Rust coverage](docs/COVERAGE.md) | Separate unit, integration and combined profiles each covered 68/68 lines, 12/12 functions and 16/16 branch outcomes | Coverage is scoped to one Linux library. Production contracts, full application checks, Windows and macOS are open. |
 
-## Development library on main
+## Development library verification
 
 | Unit | Issue and PR | Linux results | Production boundary |
 | --- | --- | --- | --- |
@@ -24,9 +24,9 @@
 | [MIG-000002 · index rotation](docs/modules/rot.md) | [#5](https://github.com/rtolem00/rscode/issues/5) · [#14](https://github.com/rtolem00/rscode/pull/14) | 2 unit, 2 integration, 4,352 live inputs, 4,225 grid positions | Seven static callers, including grid and source control. Other number exports retained. |
 | [MIG-000003 · numeric ranges](docs/modules/range.md) | [#6](https://github.com/rtolem00/rscode/issues/6) · [#17](https://github.com/rtolem00/rscode/pull/17) | 4 unit, 1 integration test with 28 scenarios, 10,673 live tuples | Eight importers including layout, lists and tests. |
 | [MIG-000004 · clamp](docs/modules/clamp.md) | [#20](https://github.com/rtolem00/rscode/issues/20) · [#22](https://github.com/rtolem00/rscode/pull/22) | 3 unit, 2 integration, 5,444 inputs | 116 calls in 42 files remain in TypeScript. |
-| [MIG-000005 · request IDs](docs/modules/counter.md) | [#23](https://github.com/rtolem00/rscode/issues/23) · [#24](https://github.com/rtolem00/rscode/pull/24) | 2 unit, 1 integration, 8,197 calls | ExtHostWorkspace still manages live searches. |
+| [MIG-000005 · request IDs](docs/modules/counter.md) | [#23](https://github.com/rtolem00/rscode/issues/23) · [#24](https://github.com/rtolem00/rscode/pull/24) | 2 unit, 2 integration, 8,203 comparisons | ExtHostWorkspace still manages live searches. |
 
-All five differential tests (36,893 comparisons) and six documentation tests passed. The [workspace suite](migration/reports/counter-contracts.json) passed 51 tests, including 11 search cases. The three original harnesses passed 51, 29 and 6 tests. The focused runs overlap with upstream suites. Do not add them to the Node baseline count. [Independent QA](migration/reports/qa.json) discovered two surviving integration mutations even with full measured coverage. Disjoint NaN and infinite-bound tests now detect both. All ten deliberate defects were detected individually on the final integration recheck in the initial three units. The new clamp suites each caught ten further mutations.
+All six differential tests (36,899 comparisons) and six documentation tests passed. The [workspace suite](migration/reports/counter-contracts.json) passed 51 tests, including 11 search cases. The three original harnesses passed 51, 29 and 6 tests. The focused runs overlap with upstream suites. Do not add them to the Node baseline count. [Independent QA](migration/reports/qa.json) discovered two surviving integration mutations even with full measured coverage. Disjoint NaN and infinite-bound tests now detect both. All ten deliberate defects were detected individually on the final integration recheck in the initial three units. The new clamp suites each caught ten further mutations.
 
 ## Manual verification and next work
 
@@ -34,6 +34,6 @@ Use [the local gates](docs/TESTING.md) and [browser merge procedure](docs/adr/00
 
 The [manifest](migration/migration-manifest.json) and [supervisor journal](migration/supervisor-events.json) keep all five units blocked on production integration. Review the [native mapping](migration/source-mapping.json) and [remaining callers](migration/blocked-units.json) before assigning dependents. No legacy implementation has been retired.
 
-The [updated ranking](migration/reports/after-counter.json) identifies the triangle membership calculation as the next independent arithmetic candidate. Preserve the original edge exclusions and leave rendering deferred. Revalidate the shared file before assigning it. The [queue](migration/migration-queue.json) also retains baseline, normalization and deferred graphical work.
+Next up is [MIG-000006](https://github.com/rtolem00/rscode/issues/25). The [updated ranking](migration/reports/after-counter.json) identifies the triangle membership calculation as the next independent arithmetic candidate. Preserve the original edge exclusions and leave rendering deferred. Revalidate the shared file before assigning it. The [queue](migration/migration-queue.json) also retains baseline, normalization and deferred graphical work.
 
 Ten role definitions parsed and hosted agents worked in separate checkouts. Standalone CLI discovery remains unverified. No unattended scheduler is running.
