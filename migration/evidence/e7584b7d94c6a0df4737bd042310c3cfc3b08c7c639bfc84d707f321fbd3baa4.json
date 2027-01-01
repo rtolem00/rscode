@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000004",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "9286680eac293215986d6d4ca86ba6de76075b34",
+  "artifact": "7f5f5cdc7bee589191632c2a9c3feddac0bad2ad:migration/reports/next-leaves.json",
+  "reason": "All 116 static clamp call sites across 42 files still use TypeScript. Native library tests cover selected consumer behavior. Production integration is unverified.",
+  "recovery": "Reanalyze callers, preserve initialization of unrelated numbers exports, verify direct native replacements and rerun differential, regression, browser, platform and independent QA checks against the intended integration tree.",
+  "issue": "https://github.com/rtolem00/rscode/issues/20",
+  "legacyRetained": true,
+  "shippingSource": "src/vs/base/common/numbers.ts",
+  "integrated": false
+}

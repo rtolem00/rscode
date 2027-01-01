@@ -6,7 +6,8 @@
     13,
     14,
     17,
-    18
+    18,
+    22
   ],
   "evidence": [
     {
@@ -76,6 +77,38 @@
       ],
       "killed": {
         "integration": 6
+      },
+      "production_unchanged": true
+    },
+    {
+      "ids": [
+        "MIG-000004"
+      ],
+      "revision": "ae52abc41a9957e7a8933f07a89926403eb0db07",
+      "local": "9286680eac293215986d6d4ca86ba6de76075b34",
+      "checks": [
+        "Independent AST recount of 116 calls in 42 files",
+        "fmt, Clippy, rustdoc, debug and release",
+        "13 unit, 7 integration, 4 differential and 5 doctests",
+        "86 upstream tests",
+        "Separate UT, IT and combined 60/60 lines, 10/10 functions, 16/16 branches and 66/66 regions"
+      ],
+      "mutants": [
+        "reverse operations",
+        "omit lower bound",
+        "omit upper bound",
+        "omit left NaN guard",
+        "omit right NaN guard",
+        "zero tie left bias",
+        "zero tie right bias",
+        "normalize zero",
+        "saturate infinity",
+        "flush subnormals"
+      ],
+      "killed": {
+        "unit": 10,
+        "integration": 10,
+        "differential": 10
       },
       "production_unchanged": true
     }

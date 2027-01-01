@@ -11,6 +11,10 @@
     "MIG-000003": [
       "IconLabel, ListView, RangeMap and layout2d still use TypeScript. Two type consumers and two original test importers remain. Native production integration is unverified.",
       "Windows, macOS and full application parity unverified"
+    ],
+    "MIG-000004": [
+      "All 116 static clamp call sites across 42 files still use TypeScript. Native library tests cover selected consumer behavior. Production integration is unverified.",
+      "Windows, macOS and full application parity unverified"
     ]
   },
   "dependent": "Do not consider an isolated library an integrated prerequisite.",

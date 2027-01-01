@@ -99,11 +99,27 @@
       "pr": null,
       "issue": 7,
       "tree": "5f9063ba57c605b3dd2d410837918b1faf7408d9"
+    },
+    {
+      "branch": "docs/manual-verification",
+      "local": "6e50c42f63c18e0123a9fdd587eb42ab7c4a5caf",
+      "remote": "e6da647fa6c2fccdbcbf8e4651c17745460ead61",
+      "pr": 21,
+      "issue": 7,
+      "tree": "8a1c9587bfda0f4c74e465c2a0600925761fd4df"
+    },
+    {
+      "branch": "migration/MIG-000004-numeric-bounds",
+      "local": "2121d09748288680c0df6e1524aff570e67f19d0",
+      "remote": "ae52abc41a9957e7a8933f07a89926403eb0db07",
+      "pr": 22,
+      "issue": 20,
+      "tree": "2912d03360fc51c22d752967532af4e24feeb0ea"
     }
   ],
   "history": "Branch data records the original review revisions. Development merge receipts record the actual base and final heads, including reservation fixes and module declaration reconciliation. The verified tree is the object tested locally. Review archives are closed without merge and retained. No production replacement.",
   "historical_checkpoint": "f950db5370fb022de8ba7a0d9427f3364b41b831",
-  "verified_through": "2a5ab9ce07104217f179bfb8f1e6c459f7a79656",
+  "verified_through": "684a80b520b749014894482900ad48755fe31a78",
   "review_archives": [
     15,
     18,
@@ -173,6 +189,28 @@
       "tree": "596dd68771095bcc38b73c33f0dfba2fd385e013",
       "merged": "2a5ab9ce07104217f179bfb8f1e6c459f7a79656",
       "verified_after_merge": true
+    },
+    {
+      "pr": 21,
+      "base": "2a5ab9ce07104217f179bfb8f1e6c459f7a79656",
+      "head": "e6da647fa6c2fccdbcbf8e4651c17745460ead61",
+      "tree": "8a1c9587bfda0f4c74e465c2a0600925761fd4df",
+      "merged": "684a80b520b749014894482900ad48755fe31a78",
+      "verified_after_merge": true
     }
-  ]
+  ],
+  "evidence_map": {
+    "7f5f5cdc7bee589191632c2a9c3feddac0bad2ad": {
+      "path": "migration/reports/next-leaves.json",
+      "published": "684a80b520b749014894482900ad48755fe31a78"
+    },
+    "9286680eac293215986d6d4ca86ba6de76075b34": {
+      "path": "crates",
+      "published": "ae52abc41a9957e7a8933f07a89926403eb0db07"
+    },
+    "9b912a6098633d59c2a6e83f4ce679a17e02bff1": {
+      "path": "migration/tests/MIG-000004",
+      "published": "ae52abc41a9957e7a8933f07a89926403eb0db07"
+    }
+  }
 }

@@ -163,5 +163,60 @@
     "id": "MIG-000003",
     "to": "BLOCKED",
     "evidence": "d649967d7d19da897c2f28975da289e8f53b8f89a8255dcd98dded15fe7ef509"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "DISCOVERED",
+    "source": "src/vs/base/common/numbers.ts"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "ANALYZED",
+    "evidence": "3557283e9b143e7be82730e863a27e43eec776bff17ebb4bb7257fde7f496f16"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "ELIGIBLE",
+    "evidence": "85e7a005379ea45a2d0490b46ffb8e614c89d444ec8d85eff6f7247e914d548f"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "PLANNED",
+    "evidence": "dc95bd288b7df4c9da9eda398e1bb78a24b8418b8f76186a6a1dfa5fa9077130"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "CHARACTERIZED",
+    "evidence": "faddc0af526bcb46397ec4c9c7da77101602339a503f80c5d502103ecd772c52"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "TESTS_PREPARED",
+    "evidence": "3383f5f2109583081cee767730750fe25f2d5e97d04b5c4169a1a6a608584b13"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "IMPLEMENTING",
+    "evidence": "3cd5f83c114379eada5358a778a857ecccc4728ac0e32120444055ff87e66522"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "IMPLEMENTED",
+    "evidence": "17adb483bfbf74a7038b92d363416be4db07154b6797f5711a2ebcf2b0c232d9"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "UNIT_VERIFIED",
+    "evidence": "60ab67213a2d4a93009e4e268e612d212b984231ad1c8b6d1a6ccb806a8b51f5"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "INTEGRATING",
+    "evidence": "9a6ee19c0b39afbcd011646737fe0bedde8de3b8d3b1be72d6e71ca39004c939"
+  },
+  {
+    "id": "MIG-000004",
+    "to": "BLOCKED",
+    "evidence": "e7584b7d94c6a0df4737bd042310c3cfc3b08c7c639bfc84d707f321fbd3baa4"
   }
 ]

@@ -1,0 +1,146 @@
+{
+  "id": "MIG-000004",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "9286680eac293215986d6d4ca86ba6de76075b34",
+  "contracts": [
+    "debounce_defaults_and_cached_measurements_match_the_language_service",
+    "notebook_selections_clip_and_reorder_before_slicing_cells"
+  ],
+  "isolatedIntegration": {
+    "rawSHA256": "0d47b575f2a24f35a493bae304e7b55abc3394f6d13391fc194aebd79ca0393b",
+    "crate": {
+      "lines": {
+        "total": 60,
+        "covered": 60
+      },
+      "functions": {
+        "total": 10,
+        "covered": 10
+      },
+      "branches": {
+        "total": 16,
+        "covered": 16
+      }
+    },
+    "files": {
+      "crates/base/common/src/numbers.rs": {
+        "lines": {
+          "total": 15,
+          "covered": 15
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4
+        }
+      },
+      "crates/base/common/src/range.rs": {
+        "lines": {
+          "total": 36,
+          "covered": 36
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4
+        },
+        "branches": {
+          "total": 10,
+          "covered": 10
+        }
+      },
+      "crates/base/common/src/uint.rs": {
+        "lines": {
+          "total": 9,
+          "covered": 9
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2
+        },
+        "branches": {
+          "total": 2,
+          "covered": 2
+        }
+      }
+    }
+  },
+  "combined": {
+    "rawSHA256": "fb53c44cf8958fc173baeef1df7c84e06f44ab0984c438513386f84d75cf62bc",
+    "crate": {
+      "lines": {
+        "total": 60,
+        "covered": 60
+      },
+      "functions": {
+        "total": 10,
+        "covered": 10
+      },
+      "branches": {
+        "total": 16,
+        "covered": 16
+      }
+    },
+    "files": {
+      "crates/base/common/src/numbers.rs": {
+        "lines": {
+          "total": 15,
+          "covered": 15
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4
+        }
+      },
+      "crates/base/common/src/range.rs": {
+        "lines": {
+          "total": 36,
+          "covered": 36
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4
+        },
+        "branches": {
+          "total": 10,
+          "covered": 10
+        }
+      },
+      "crates/base/common/src/uint.rs": {
+        "lines": {
+          "total": 9,
+          "covered": 9
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2
+        },
+        "branches": {
+          "total": 2,
+          "covered": 2
+        }
+      }
+    }
+  },
+  "isolatedScenarios": {
+    "debounceServices": 24,
+    "numericNotebookSelections": 7,
+    "nonNumericBypasses": 2
+  },
+  "isolatedDifferentialInputs": 5444,
+  "productionIntegration": false,
+  "reviewScope": "Contract tests use original TypeScript in test processes. Combined coverage includes unit and integration tests only. No production approval or independent QA decision is inferred.",
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/clamp.md"
+    }
+  }
+}

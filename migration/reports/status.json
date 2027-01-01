@@ -26,7 +26,7 @@
   "graph_complete": false,
   "original_tests_total": null,
   "original_tests_fully_migrated": 0,
-  "isolated_units": 3,
+  "isolated_units": 4,
   "platforms": {
     "linux": "local library passed",
     "windows": "unverified",
@@ -41,7 +41,8 @@
     6,
     7,
     8,
-    20
+    20,
+    23
   ],
   "topic_and_review_prs": [
     9,
@@ -54,112 +55,255 @@
     16,
     17,
     18,
-    19
+    19,
+    21,
+    22
   ],
   "completed_units": 0,
   "migrated_crates": 0,
   "migrated_modules": 0,
   "removed_legacy_files": 0,
   "runtime_adapters": 0,
-  "active_writers": null,
-  "merged_prs": 8,
+  "active_writers": 0,
+  "merged_prs": 9,
   "documentation": "Initial guides, contracts and ADRs present. Full product documentation pending.",
   "native_linux": {
     "ut": {
-      "passed": 10,
+      "passed": 13,
       "crate": {
         "lines": [
-          57,
-          57
+          60,
+          60
         ],
         "functions": [
-          9,
-          9
+          10,
+          10
         ],
         "branches": [
           16,
           16
+        ],
+        "regions": [
+          66,
+          66
         ]
       },
-      "range": {
-        "lines": [
-          45,
-          45
-        ],
-        "functions": [
-          6,
-          6
-        ],
-        "branches": [
-          14,
-          14
-        ]
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            15,
+            15
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            22,
+            22
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
       },
-      "uncovered": []
+      "uncovered": [],
+      "profile_sha256": "b95a10fa570d1b3de2f121a8e5eaaebc200d22972fdd0dcb9d9a0bfb51b76b49"
     },
     "it": {
-      "passed": 5,
+      "passed": 7,
       "crate": {
         "lines": [
-          57,
-          57
+          60,
+          60
         ],
         "functions": [
-          9,
-          9
+          10,
+          10
         ],
         "branches": [
           16,
           16
+        ],
+        "regions": [
+          66,
+          66
         ]
       },
-      "range": {
-        "lines": [
-          45,
-          45
-        ],
-        "functions": [
-          6,
-          6
-        ],
-        "branches": [
-          14,
-          14
-        ]
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            15,
+            15
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            22,
+            22
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
       },
-      "uncovered": []
+      "uncovered": [],
+      "profile_sha256": "aa06a22b85039723aec4af272b3564e92f2ec82a75549de372615e23f2915c7a"
     },
     "combined": {
-      "passed": 18,
+      "passed": 24,
       "crate": {
         "lines": [
-          57,
-          57
+          60,
+          60
         ],
         "functions": [
-          9,
-          9
+          10,
+          10
         ],
         "branches": [
           16,
           16
+        ],
+        "regions": [
+          66,
+          66
         ]
       },
-      "range": {
-        "lines": [
-          45,
-          45
-        ],
-        "functions": [
-          6,
-          6
-        ],
-        "branches": [
-          14,
-          14
-        ]
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            15,
+            15
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            22,
+            22
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
       },
-      "uncovered": []
+      "uncovered": [],
+      "profile_sha256": "a776d57b54e0662fbc33dd385113df85c08cbce76fe56b31c1412415890e4af8"
     }
   },
   "upstream": {
@@ -171,7 +315,7 @@
     "duration_reported": "12m"
   },
   "next": "migration/migration-queue.json",
-  "as_of_revision": "2a5ab9ce07104217f179bfb8f1e6c459f7a79656",
+  "as_of_revision": "684a80b520b749014894482900ad48755fe31a78",
   "review_archives": [
     15,
     18,
@@ -185,15 +329,20 @@
     13,
     14,
     17,
-    12
+    12,
+    21
   ],
   "verification": "Manual PR review with independent local evidence. GitHub Actions is optional.",
   "next_assignment": {
-    "id": "MIG-000004",
-    "issue": 20,
-    "role": "rust_engineer",
-    "branch": "migration/MIG-000004-clamp",
-    "source": "src/vs/base/common/numbers.ts#clamp",
+    "id": "MIG-000005",
+    "issue": 23,
+    "source": "src/vs/base/common/numbers.ts#Counter",
+    "role": "dependency_analyzer",
     "production_integrated": false
-  }
+  },
+  "library_revision": "ae52abc41a9957e7a8933f07a89926403eb0db07",
+  "differential_cases": 28696,
+  "focused_original_regressions": 86,
+  "doctests": 5,
+  "snapshot": "Merge count through as_of_revision. Includes local library verification for PR 22. Reconcile later receipts against GitHub before assigning work."
 }

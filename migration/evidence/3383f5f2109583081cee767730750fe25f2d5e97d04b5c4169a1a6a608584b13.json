@@ -1,0 +1,26 @@
+{
+  "id": "MIG-000004",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "mapping": "migration/tests/MIG-000004/README.md",
+  "testsCommit": "9b912a6098633d59c2a6e83f4ce679a17e02bff1",
+  "contracts": [
+    "debounce_defaults_and_cached_measurements_match_the_language_service",
+    "notebook_selections_clip_and_reorder_before_slicing_cells"
+  ],
+  "scope": "Three new clamp unit tests, two consumer contracts and one differential test. The six original numbers tests exercise other exports. The full notebook UI remains outside this harness.",
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/clamp.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/clamp_differential.rs"
+    }
+  }
+}

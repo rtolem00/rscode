@@ -1,0 +1,42 @@
+{
+  "id": "MIG-000004",
+  "to": "PLANNED",
+  "attempt": 0,
+  "assignment": {
+    "agent": "rust_engineer-clamp",
+    "branch": "migration/MIG-000004-clamp",
+    "worktree": "clamp",
+    "paths": [
+      "crates/base/common/src/numbers.rs",
+      "crates/base/common/src/numbers/tests.rs",
+      "crates/base/common/src/range.rs",
+      "crates/base/common/tests/clamp.rs",
+      "crates/base/common/tests/clamp_differential.rs",
+      "docs/modules/clamp.md",
+      "migration/tests/MIG-000004/README.md",
+      "migration/tests/MIG-000004/boundaries.txt",
+      "migration/tests/MIG-000004/oracle.mjs"
+    ],
+    "interfaces": [
+      "rscode-base-common/numbers",
+      "rscode-base-common/range"
+    ]
+  },
+  "checkoutBase": "50a68c05e77a9b98fac47bc04380b1c325ee3a93",
+  "issue": 20,
+  "historical": "Reservation reconstructed from the isolated task and test branches. The shared numeric modules belong to the same assignment for this change.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "docs/modules/clamp.md"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/20"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "9286680eac293215986d6d4ca86ba6de76075b34"
+    }
+  }
+}

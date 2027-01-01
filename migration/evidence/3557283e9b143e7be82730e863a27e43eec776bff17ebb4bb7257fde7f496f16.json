@@ -1,0 +1,44 @@
+{
+  "id": "MIG-000004",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "sourceBlob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "scope": "Three-argument clamp only. No other exported function in numbers.ts is part of this unit.",
+  "candidate": {
+    "id": "src/vs/base/common/numbers.ts#clamp",
+    "rank": 1,
+    "lines": [
+      8,
+      10
+    ],
+    "score": 6,
+    "call_sites": 116,
+    "direct_files": 42,
+    "additional_one_hop_modules": 319
+  },
+  "focusFingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+  "analysisSHA256": "37683cbab1adb1341364fdf4f6bbd5f424ceec57c3edf9db820cccfecdb1ff28",
+  "analysisCommit": "7f5f5cdc7bee589191632c2a9c3feddac0bad2ad",
+  "review": "The separate analysis commit predates implementation. Its 116 static calls in 42 direct files concern clamp. The broader 60-file importer set covers the entire module. Indirect or dynamic routing remains outside static proof.",
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "src/vs/base/common/numbers.ts"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "7f5f5cdc7bee589191632c2a9c3feddac0bad2ad:migration/reports/next-leaves.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000004/README.md"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "7f5f5cdc7bee589191632c2a9c3feddac0bad2ad:migration/reports/next-leaves.json"
+    }
+  }
+}

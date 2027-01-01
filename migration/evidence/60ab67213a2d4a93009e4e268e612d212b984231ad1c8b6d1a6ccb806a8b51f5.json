@@ -1,0 +1,103 @@
+{
+  "id": "MIG-000004",
+  "to": "UNIT_VERIFIED",
+  "attempt": 0,
+  "revision": "9286680eac293215986d6d4ca86ba6de76075b34",
+  "suite": "UNIT",
+  "target": "x86_64-unknown-linux-gnu",
+  "scope": "Complete rscode-base-common production denominator. Includes both touched modules, the existing rot function and uint. The named cases are the new clamp tests only.",
+  "coverage": {
+    "lines": {
+      "total": 60,
+      "covered": 60
+    },
+    "functions": {
+      "total": 10,
+      "covered": 10
+    },
+    "branches": {
+      "total": 16,
+      "covered": 16
+    }
+  },
+  "unitCases": [
+    "clamp_applies_lower_bound_before_upper_even_for_inverted_intervals",
+    "clamp_propagates_nan_in_each_operand",
+    "clamp_zero_ties_choose_positive_at_the_floor_and_negative_at_the_ceiling"
+  ],
+  "measurement": {
+    "rawSHA256": "911ff38868ed41d0316084cfc2a6e9ed3ab9f09d67ae3b357373649edeada278",
+    "crate": {
+      "lines": {
+        "total": 60,
+        "covered": 60
+      },
+      "functions": {
+        "total": 10,
+        "covered": 10
+      },
+      "branches": {
+        "total": 16,
+        "covered": 16
+      }
+    },
+    "files": {
+      "crates/base/common/src/numbers.rs": {
+        "lines": {
+          "total": 15,
+          "covered": 15
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4
+        }
+      },
+      "crates/base/common/src/range.rs": {
+        "lines": {
+          "total": 36,
+          "covered": 36
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4
+        },
+        "branches": {
+          "total": 10,
+          "covered": 10
+        }
+      },
+      "crates/base/common/src/uint.rs": {
+        "lines": {
+          "total": 9,
+          "covered": 9
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2
+        },
+        "branches": {
+          "total": 2,
+          "covered": 2
+        }
+      }
+    }
+  },
+  "platformsPending": [
+    "Windows",
+    "macOS"
+  ],
+  "checks": {
+    "unitTests": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests.rs"
+    },
+    "unitCoverage": {
+      "result": "pass",
+      "artifact": "docs/modules/clamp.md"
+    }
+  }
+}

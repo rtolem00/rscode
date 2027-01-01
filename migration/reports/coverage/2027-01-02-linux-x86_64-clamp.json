@@ -1,0 +1,264 @@
+{
+  "previous_report": "2027-01-02-linux-x86_64-range-recheck.json",
+  "date": "2027-01-02",
+  "platform": "x86_64-unknown-linux-gnu",
+  "rust": "1.101.0",
+  "node": "24.24.0",
+  "typescript_api": "6.0.3",
+  "coverage_toolchain": "nightly-2026-12-20",
+  "cargo_llvm_cov": "0.9.4",
+  "crate": "rscode-base-common",
+  "implementation": "ae52abc41a9957e7a8933f07a89926403eb0db07",
+  "local_source": "9286680eac293215986d6d4ca86ba6de76075b34",
+  "crates": "a7c3bed0568604754cb1ae577851950ea46b402c",
+  "scope": "Development library only. See docs/COVERAGE.md. Independent unit and integration profiles exclude differential inputs. Combined includes differential tests. Counts are covered then total.",
+  "suites": {
+    "ut": {
+      "passed": 13,
+      "crate": {
+        "lines": [
+          60,
+          60
+        ],
+        "functions": [
+          10,
+          10
+        ],
+        "branches": [
+          16,
+          16
+        ],
+        "regions": [
+          66,
+          66
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            15,
+            15
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            22,
+            22
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "b95a10fa570d1b3de2f121a8e5eaaebc200d22972fdd0dcb9d9a0bfb51b76b49"
+    },
+    "it": {
+      "passed": 7,
+      "crate": {
+        "lines": [
+          60,
+          60
+        ],
+        "functions": [
+          10,
+          10
+        ],
+        "branches": [
+          16,
+          16
+        ],
+        "regions": [
+          66,
+          66
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            15,
+            15
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            22,
+            22
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "aa06a22b85039723aec4af272b3564e92f2ec82a75549de372615e23f2915c7a"
+    },
+    "combined": {
+      "passed": 24,
+      "crate": {
+        "lines": [
+          60,
+          60
+        ],
+        "functions": [
+          10,
+          10
+        ],
+        "branches": [
+          16,
+          16
+        ],
+        "regions": [
+          66,
+          66
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            15,
+            15
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            22,
+            22
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "a776d57b54e0662fbc33dd385113df85c08cbce76fe56b31c1412415890e4af8"
+    }
+  },
+  "contracts": [
+    "24 debounce instances with three results and cache checks each",
+    "7 notebook numeric selections on Rust slices and two upstream nullish inputs",
+    "Existing 28 range scenarios, grid positions and integer contracts"
+  ],
+  "unverified": [
+    "non-Linux platforms",
+    "application activation",
+    "full production caller behavior"
+  ]
+}

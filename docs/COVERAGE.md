@@ -1,18 +1,18 @@
 # Native coverage and parity
 
-The Linux x86-64 development check covers three modules in `rscode-base-common`. The measured code contains nine handwritten functions. The public constants have no executable counters and are checked by value. The crate root only declares modules. Each independent suite must cover every measurable production line, function and branch outcome. The combined run is supplementary.
+The Linux x86-64 development check covers three modules in `rscode-base-common`. The measured code contains ten handwritten functions. The public constants have no executable counters and are checked by value. The crate root only declares modules. Each independent suite must cover every measurable production line, function and branch outcome. The combined run is supplementary.
 
 | Suite | Tests | Lines | Functions | Branch outcomes | Regions |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Unit | 10 | 57/57 | 9/9 | 16/16 | 61/61 |
-| Integration | 5 | 57/57 | 9/9 | 16/16 | 61/61 |
-| Combined including differential | 18 | 57/57 | 9/9 | 16/16 | 61/61 |
+| Unit | 13 | 60/60 | 10/10 | 16/16 | 66/66 |
+| Integration | 7 | 60/60 | 10/10 | 16/16 | 66/66 |
+| Combined including differential | 24 | 60/60 | 10/10 | 16/16 | 66/66 |
 
 | Module | Lines | Functions | Branch outcomes | Regions |
 | --- | ---: | ---: | ---: | ---: |
 | [uint](modules/uint.md) | 9/9 | 2/2 | 2/2 | 10/10 |
-| [numbers](modules/rot.md) | 3/3 | 1/1 | No instrumented branch | 4/4 |
-| [range](modules/range.md) | 45/45 | 6/6 | 14/14 | 47/47 |
+| [numbers](modules/clamp.md) | 15/15 | 4/4 | 4/4 | 22/22 |
+| [range](modules/range.md) | 36/36 | 4/4 | 10/10 | 34/34 |
 
 ## Reproduce locally
 
@@ -25,7 +25,7 @@ echo "Local coverage in $out"
 for suite in ut it combined; do
   case "$suite" in
     ut) args=(--lib) ;;
-    it) args=(--test uint --test rot --test range) ;;
+    it) args=(--test uint --test rot --test range --test clamp) ;;
     combined) args=(--lib --tests) ;;
   esac
   cargo +nightly-2026-12-20 llvm-cov clean --workspace
@@ -34,7 +34,7 @@ for suite in ut it combined; do
   python3 - "$out/$suite.json" <<'PYTHON'
 import json, pathlib, sys
 data = json.loads(pathlib.Path(sys.argv[1]).read_text())["data"][0]
-expected = {"uint.rs": (9, 2, 2, 10), "numbers.rs": (3, 1, 0, 4), "range.rs": (45, 6, 14, 47)}
+expected = {"uint.rs": (9, 2, 2, 10), "numbers.rs": (15, 4, 4, 22), "range.rs": (36, 4, 10, 34)}
 metrics = ("lines", "functions", "branches", "regions")
 seen = set()
 for record in data["files"]:
@@ -67,7 +67,11 @@ The source filter covers the current dedicated test paths under tests/ and the m
 | MIG-000003 | Four placements from the original layout function | Touching and overlapping intervals |
 | MIG-000003 | Six visible-row transitions on native storage | Nested and disjoint ranges, reversed insertion order |
 | MIG-000003 | Two unbounded cuts checked against the original complement function | Equal infinities retain each fragment and its position |
+| MIG-000004 | 24 debounce sessions against the original service | Negative durations, reversed bounds and nonfinite inputs |
+| MIG-000004 | Notebook selection on a native slice compared with seven numeric ranges | Inverted or clipped ranges, plus two upstream nullish checks |
 
-The independent integration run requires all five test names. The range integration test exercises four boundaries through 28 scenarios. Its row checks exercise the ordering of list operations. Browser DOM behavior remains unverified. The 23,252 differential inputs, 80 original regression tests and four doctests are additional evidence. Production callers still execute TypeScript. A passing coverage gate cannot establish production integration, performance parity or final migration status.
+The shared minimum and maximum helpers moved to numbers.rs with the same branch logic. Rotation itself still has no instrumented branch. The changed denominators reflect this move and the added clamp function. See [the numeric contract](modules/clamp.md).
+
+The independent integration run requires all seven test names. The range integration test exercises four boundaries through 28 scenarios. Its row checks exercise the ordering of list operations. Browser DOM behavior remains unverified. The 28,696 differential inputs, 86 original regression tests and five doctests are additional evidence. Production callers still execute TypeScript. A passing coverage gate cannot establish production integration, performance parity or final migration status.
 
 For each reviewed revision, record the platform, exact tree, test counts, denominators, missing lines and contract evidence alongside earlier results. Review material changes per module. The measurements above refer only to the isolated development library on Linux.

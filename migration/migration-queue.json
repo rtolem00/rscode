@@ -6,16 +6,17 @@
   "blocked": [
     "MIG-000001",
     "MIG-000002",
-    "MIG-000003"
+    "MIG-000003",
+    "MIG-000004"
   ],
   "next": [
     {
-      "task": "MIG-000004",
-      "issue": 20,
-      "owner": "rust_engineer",
-      "source": "src/vs/base/common/numbers.ts#clamp",
-      "requires": "Review current branch and #20. Confirm the current source hash, oracle and tests before integration.",
-      "action": "Verify shared numeric primitives and all range and rotation contracts. Keep downstream TypeScript users active.",
+      "task": "MIG-000005",
+      "issue": 23,
+      "owner": "dependency_analyzer",
+      "source": "src/vs/base/common/numbers.ts#Counter",
+      "requires": "Revalidate the workspace search, callback and cancellation contracts. Serialize shared changes after PR 22.",
+      "action": "Check the 11 upstream search cases. Characterize binary64 postincrement and request ID routing before implementation.",
       "analysis": "migration/reports/next-leaves.json"
     },
     {
@@ -28,7 +29,6 @@
       "task": "Resolve next nonvisual leaf closures",
       "owner": "dependency_analyzer",
       "inputs": [
-        "src/vs/base/common/numbers.ts#Counter",
         "src/vs/base/common/map.ts#LRUCache",
         "src/vs/editor/common/core/characterClassifier.ts",
         "src/vs/editor/common/model/prefixSumComputer.ts"
