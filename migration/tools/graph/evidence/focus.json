@@ -1,0 +1,506 @@
+{
+  "compiler": "711d7020052cb08a3c766a8615ff621102cc22947ee57a77b2dbe5bc11a3458e",
+  "tsVersion": "6.0.3",
+  "scope": "partial-static",
+  "stats": {
+    "sources": 17179,
+    "testCandidates": 77571,
+    "parseFailures": 21,
+    "externalOrUnresolved": 14576
+  },
+  "revision": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "reportSHA256": "92dd972ffa06134449caba405d1d0b91102fae21e076b885ea9532fbdc5d40fc",
+  "replayIdentical": true,
+  "imports": {
+    "node": 7617,
+    "package-or-alias": 5117,
+    "resolved": 181758,
+    "computed": 100,
+    "electron": 80,
+    "missing": 1662
+  },
+  "syntaxErrors": {
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/5710.selection.ts": [
+      1005,
+      1434
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/bracketPairsTree.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/codeEditorWidget.1.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/codeEditorWidget.2.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/codeEditorWidget.3.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/extHost.api.impl.selection.ts": [
+      1005,
+      1109,
+      1128
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/extHost.api.impl.summarized.ts": [
+      1005,
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/map.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/pullRequestModel.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/simpleClass.summarized.tsx": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/strings.test-example.3.summarized.ts": [
+      1005,
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/strings.test-example.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/vscode.proposed.chatParticipantAdditions.d.selection.ts": [
+      1005,
+      1109
+    ],
+    "extensions/copilot/src/extension/prompts/node/test/fixtures/vscode.proposed.chatParticipantAdditions.d.summarized.ts": [
+      1127
+    ],
+    "extensions/copilot/src/extension/typescriptContext/serverPlugin/fixtures/context/p1/source/f4.ts": [
+      1005
+    ],
+    "extensions/copilot/src/extension/typescriptContext/serverPlugin/fixtures/context/p14/source/f2.ts": [
+      1003
+    ],
+    "extensions/vscode-colorize-perf-tests/test/colorize-fixtures/test-checker.ts": [
+      1005
+    ],
+    "src/vs/platform/files/test/node/fixtures/resolver/examples/employee.js": [
+      1109
+    ],
+    "src/vs/platform/files/test/node/fixtures/resolver/other/deep/employee.js": [
+      1109
+    ],
+    "src/vs/platform/files/test/node/fixtures/service/deep/employee.js": [
+      1109
+    ],
+    "src/vs/workbench/services/search/test/node/fixtures/examples/employee.js": [
+      1109
+    ]
+  },
+  "partitions": [
+    {
+      "file": "src/vs/base/common/normalization.ts",
+      "fingerprint": "d59f5fbf5ca0117581fc8ccd8d50014554e75a37cd736c4200520d51a71cf598",
+      "nodes": 7,
+      "edges": 82,
+      "testCandidates": 1,
+      "uncertain": [],
+      "syntaxFailures": [],
+      "importers": [
+        "src/vs/base/common/filters.ts",
+        "src/vs/base/node/pfs.ts",
+        "src/vs/base/test/common/normalization.test.ts",
+        "src/vs/code/electron-main/app.ts",
+        "src/vs/platform/dialogs/electron-main/dialogMainService.ts",
+        "src/vs/platform/files/node/watcher/nodejs/nodejsWatcherLib.ts",
+        "src/vs/platform/files/node/watcher/parcel/parcelWatcher.ts",
+        "src/vs/workbench/services/search/node/fileSearch.ts",
+        "src/vs/workbench/services/search/node/ripgrepFileSearch.ts"
+      ],
+      "candidates": [
+        {
+          "id": "src/vs/base/common/normalization.ts#nfcCache",
+          "kind": "variable",
+          "at": [
+            8,
+            7
+          ],
+          "complexity": 1,
+          "effects": [
+            "invoke"
+          ],
+          "runtime": [
+            "src/vs/base/common/map.ts#LRUCache"
+          ],
+          "review": true,
+          "score": 26,
+          "calls": []
+        },
+        {
+          "id": "src/vs/base/common/normalization.ts#normalizeNFC",
+          "kind": "function",
+          "at": [
+            9,
+            1
+          ],
+          "complexity": 1,
+          "effects": [
+            "invoke"
+          ],
+          "runtime": [
+            "src/vs/base/common/normalization.ts#nfcCache",
+            "src/vs/base/common/normalization.ts#normalize"
+          ],
+          "review": true,
+          "score": 46,
+          "calls": [
+            {
+              "from": "src/vs/base/node/pfs.ts#handleDirectoryChildren",
+              "at": [
+                183,
+                25
+              ]
+            },
+            {
+              "from": "src/vs/base/node/pfs.ts#handleDirectoryChildren",
+              "at": [
+                186,
+                30
+              ]
+            },
+            {
+              "from": "src/vs/code/electron-main/app.ts#CodeApplication.registerListeners",
+              "at": [
+                628,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/code/electron-main/app.ts#CodeApplication.openFirstWindow",
+              "at": [
+                1670,
+                14
+              ]
+            },
+            {
+              "from": "src/vs/platform/dialogs/electron-main/dialogMainService.ts#DialogMainService.normalizePath",
+              "at": [
+                212,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/platform/files/node/watcher/nodejs/nodejsWatcherLib.ts#NodeJSFileWatcherLibrary.doWatchWithNodeJS",
+              "at": [
+                286,
+                25
+              ]
+            },
+            {
+              "from": "src/vs/platform/files/node/watcher/parcel/parcelWatcher.ts#ParcelWatcher.normalizeEvents",
+              "at": [
+                552,
+                18
+              ]
+            },
+            {
+              "from": "src/vs/workbench/services/search/node/fileSearch.ts#FileWalker.cmdTraversal",
+              "at": [
+                324,
+                57
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "src/vs/base/common/numbers.ts",
+      "fingerprint": "16237056d82d36264be4ee2cb5e88d47e540118662c94751014d083fffb93828",
+      "nodes": 22,
+      "edges": 200,
+      "testCandidates": 6,
+      "uncertain": [],
+      "syntaxFailures": [],
+      "importers": [
+        "src/vs/base/browser/dom.ts",
+        "src/vs/base/browser/ui/grid/gridview.ts",
+        "src/vs/base/browser/ui/list/listView.ts",
+        "src/vs/base/browser/ui/list/listWidget.ts",
+        "src/vs/base/browser/ui/splitview/splitview.ts",
+        "src/vs/base/browser/ui/tree/abstractTree.ts",
+        "src/vs/base/test/common/numbers.test.ts",
+        "src/vs/editor/common/services/languageFeatureDebounce.ts",
+        "src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.ts",
+        "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+        "src/vs/platform/agentHost/common/agentModelConfiguration.ts",
+        "src/vs/platform/shell/node/shellEnv.ts",
+        "src/vs/sessions/browser/desktopWorkbench.ts",
+        "src/vs/sessions/browser/floatingAuxiliaryBarController.ts",
+        "src/vs/workbench/api/common/extHostWorkspace.ts",
+        "src/vs/workbench/api/node/extHostTunnelService.ts",
+        "src/vs/workbench/browser/actions/developerActions.ts",
+        "src/vs/workbench/contrib/accessibility/browser/unfocusedViewDimmingContribution.ts",
+        "src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedFileEntry.ts",
+        "src/vs/workbench/contrib/chat/browser/chatManagement/chatModelsWidget.ts",
+        "src/vs/workbench/contrib/chat/browser/chatManagement/modelRouterForm.ts",
+        "src/vs/workbench/contrib/chat/browser/responseSelectionSideChatController.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/chatListRenderer.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/chatListWidget.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/chatPetJumpGame.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerCard.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerHover.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerLocalModelItems.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerModelConfig.ts",
+        "src/vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerRouterDetails.ts",
+        "src/vs/workbench/contrib/chat/common/chatAutoModeExplainability.ts",
+        "src/vs/workbench/contrib/chat/common/chatPetJumpGame.ts",
+        "src/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.ts",
+        "src/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.ts",
+        "src/vs/workbench/contrib/comments/browser/simpleCommentEditor.ts",
+        "src/vs/workbench/contrib/debug/browser/debugEditorContribution.ts",
+        "src/vs/workbench/contrib/debug/browser/debugHover.ts",
+        "src/vs/workbench/contrib/debug/browser/debugMemory.ts",
+        "src/vs/workbench/contrib/mediaPreview/browser/imageViewer.ts",
+        "src/vs/workbench/contrib/mergeEditor/browser/view/editors/inputCodeEditorView.ts",
+        "src/vs/workbench/contrib/modernUI/electron-browser/frostedGlass.contribution.ts",
+        "src/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.ts",
+        "src/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbarStickyScroll.ts",
+        "src/vs/workbench/contrib/notebook/browser/view/cellParts/codeCell.ts",
+        "src/vs/workbench/contrib/notebook/browser/view/notebookCellList.ts",
+        "src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.ts",
+        "src/vs/workbench/contrib/sash/browser/sash.ts",
+        "src/vs/workbench/contrib/scm/browser/quickDiffWidget.ts",
+        "src/vs/workbench/contrib/scm/browser/scmHistory.ts",
+        "src/vs/workbench/contrib/scm/browser/scmHistoryViewPane.ts",
+        "src/vs/workbench/contrib/scm/browser/scmInput.ts",
+        "src/vs/workbench/contrib/scm/browser/scmViewPane.ts",
+        "src/vs/workbench/contrib/screenshotTool/browser/screenshotSelection.ts",
+        "src/vs/workbench/contrib/terminal/browser/terminalConfigurationService.ts",
+        "src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.ts",
+        "src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/runInTerminalTool.ts",
+        "src/vs/workbench/contrib/testing/browser/codeCoverageDisplayUtils.ts",
+        "src/vs/workbench/contrib/testing/browser/testingDecorations.ts",
+        "src/vs/workbench/services/search/common/searchService.ts",
+        "src/vs/workbench/services/suggest/browser/simpleSuggestWidget.ts"
+      ],
+      "candidates": [
+        {
+          "id": "src/vs/base/common/numbers.ts#rot",
+          "kind": "function",
+          "at": [
+            28,
+            1
+          ],
+          "complexity": 1,
+          "effects": [],
+          "runtime": [],
+          "review": false,
+          "score": 1,
+          "calls": [
+            {
+              "from": "src/vs/base/browser/ui/grid/gridview.ts#validateIndex",
+              "at": [
+                259,
+                9
+              ]
+            },
+            {
+              "from": "src/vs/workbench/contrib/scm/browser/quickDiffWidget.ts#QuickDiffEditorController.next",
+              "at": [
+                585,
+                28
+              ]
+            },
+            {
+              "from": "src/vs/workbench/contrib/scm/browser/quickDiffWidget.ts#QuickDiffEditorController.previous",
+              "at": [
+                605,
+                28
+              ]
+            },
+            {
+              "from": "src/vs/workbench/contrib/scm/browser/scmHistory.ts#toISCMHistoryItemViewModelArray",
+              "at": [
+                349,
+                18
+              ]
+            },
+            {
+              "from": "src/vs/workbench/contrib/scm/browser/scmViewPane.ts#SCMViewPane.focusInput",
+              "at": [
+                2454,
+                38
+              ]
+            },
+            {
+              "from": "src/vs/workbench/contrib/scm/browser/scmViewPane.ts#SCMViewPane.focusResourceGroup",
+              "at": [
+                2495,
+                16
+              ]
+            },
+            {
+              "from": "src/vs/workbench/contrib/scm/browser/scmViewPane.ts#SCMViewPane.focusResourceGroup",
+              "at": [
+                2501,
+                13
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "src/vs/base/common/uint.ts",
+      "fingerprint": "47c007ace017cbd5d7f030d08b6ee97428aba8b353b11a751d4e428513692be8",
+      "nodes": 9,
+      "edges": 153,
+      "testCandidates": 110,
+      "uncertain": [],
+      "syntaxFailures": [],
+      "importers": [
+        "src/vs/base/common/diff/diff.ts",
+        "src/vs/base/common/strings.ts",
+        "src/vs/editor/browser/viewParts/minimap/minimapCharRenderer.ts",
+        "src/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.ts",
+        "src/vs/editor/browser/viewParts/viewLines/rangeUtil.ts",
+        "src/vs/editor/browser/viewParts/viewLines/viewLines.ts",
+        "src/vs/editor/browser/widget/diffEditor/diffEditorOptions.ts",
+        "src/vs/editor/common/config/editorOptions.ts",
+        "src/vs/editor/common/core/characterClassifier.ts",
+        "src/vs/editor/common/cursor/cursorMoveOperations.ts",
+        "src/vs/editor/common/model/prefixSumComputer.ts",
+        "src/vs/editor/common/model/textModel.ts",
+        "src/vs/editor/common/viewLayout/lineDecorations.ts",
+        "src/vs/editor/contrib/codelens/browser/codelensWidget.ts",
+        "src/vs/editor/contrib/comment/browser/lineCommentCommand.ts",
+        "src/vs/editor/contrib/find/browser/findModel.ts",
+        "src/vs/editor/contrib/gotoSymbol/browser/referencesModel.ts",
+        "src/vs/editor/contrib/multicursor/browser/multicursor.ts",
+        "src/vs/editor/contrib/structuralDiff/common/structuralDiff.ts",
+        "src/vs/editor/test/common/diff/diffComputer.test.ts",
+        "src/vs/editor/test/common/viewModel/prefixSumComputer.test.ts",
+        "src/vs/workbench/contrib/codeEditor/electron-browser/startDebugTextMate.ts",
+        "src/vs/workbench/contrib/debug/browser/breakpointsView.ts",
+        "src/vs/workbench/contrib/debug/browser/callStackEditorContribution.ts",
+        "src/vs/workbench/contrib/debug/browser/callStackWidget.ts",
+        "src/vs/workbench/contrib/debug/browser/debugEditorContribution.ts",
+        "src/vs/workbench/contrib/debug/browser/disassemblyView.ts",
+        "src/vs/workbench/contrib/debug/test/browser/callStack.test.ts",
+        "src/vs/workbench/contrib/files/browser/fileActions.ts",
+        "src/vs/workbench/contrib/mergeEditor/browser/model/lineRange.ts",
+        "src/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.ts",
+        "src/vs/workbench/contrib/testing/browser/testingDecorations.ts"
+      ],
+      "candidates": [
+        {
+          "id": "src/vs/base/common/uint.ts#toUint8",
+          "kind": "function",
+          "at": [
+            41,
+            1
+          ],
+          "complexity": 3,
+          "effects": [],
+          "runtime": [
+            "src/vs/base/common/uint.ts#Constants",
+            "src/vs/base/common/uint.ts#Constants.MAX_UINT_8"
+          ],
+          "review": false,
+          "score": 43,
+          "calls": [
+            {
+              "from": "src/vs/editor/browser/viewParts/minimap/minimapCharRenderer.ts#MinimapCharRenderer.soften",
+              "at": [
+                24,
+                16
+              ]
+            },
+            {
+              "from": "src/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.ts#MinimapCharRendererFactory._downsampleChar",
+              "at": [
+                138,
+                27
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/core/characterClassifier.ts#CharacterClassifier.constructor",
+              "at": [
+                25,
+                24
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/core/characterClassifier.ts#CharacterClassifier.set",
+              "at": [
+                39,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "id": "src/vs/base/common/uint.ts#toUint32",
+          "kind": "function",
+          "at": [
+            51,
+            1
+          ],
+          "complexity": 3,
+          "effects": [],
+          "runtime": [
+            "src/vs/base/common/uint.ts#Constants",
+            "src/vs/base/common/uint.ts#Constants.MAX_UINT_32"
+          ],
+          "review": false,
+          "score": 43,
+          "calls": [
+            {
+              "from": "src/vs/editor/common/model/prefixSumComputer.ts#PrefixSumComputer.insertValues",
+              "at": [
+                38,
+                17
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/model/prefixSumComputer.ts#PrefixSumComputer.setValue",
+              "at": [
+                64,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/model/prefixSumComputer.ts#PrefixSumComputer.setValue",
+              "at": [
+                65,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/model/prefixSumComputer.ts#PrefixSumComputer.removeValues",
+              "at": [
+                78,
+                16
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/model/prefixSumComputer.ts#PrefixSumComputer.removeValues",
+              "at": [
+                79,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/editor/common/model/prefixSumComputer.ts#PrefixSumComputer.getPrefixSum",
+              "at": [
+                127,
+                11
+              ]
+            },
+            {
+              "from": "src/vs/editor/test/common/viewModel/prefixSumComputer.test.ts#toUint32Array",
+              "at": [
+                27,
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
