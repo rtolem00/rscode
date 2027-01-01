@@ -1,0 +1,43 @@
+{
+  "revision": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "source": "src/vs/base/common/range.ts",
+  "blob": "93a1a26914daca5593a02d12bc2bacf3f97cac77",
+  "status": "isolated characterization only",
+  "graph": "focus.json",
+  "ordering": [
+    {
+      "symbol": "Range.isEmpty",
+      "line": 37,
+      "score": 1,
+      "runtimeDependencies": [],
+      "typeDependencies": ["IRange"],
+      "calls": 5,
+      "contract": "Compute end minus start in binary64 and compare to zero with <=. If either operand is NaN or the same infinities subtract, the result is false.",
+      "nextDependents": ["Range.relativeComplement", "Range.intersects"]
+    },
+    {
+      "symbol": "Range.intersect",
+      "line": 22,
+      "score": 9,
+      "runtimeDependencies": [],
+      "nativeSemanticsToVerify": ["Math.max", "Math.min"],
+      "typeDependencies": ["IRange"],
+      "calls": 22,
+      "contract": "Retain strict disjoint and empty range checks, canonical {0,0} for empty intersection, propagation of NaN and signed zero rules for min and max.",
+      "nextDependents": ["Range.intersects"]
+    }
+  ],
+  "coordination": "Both functions share IRange and the same target file. Assign one owner or serialize file changes. Each is independent of uint and rot.",
+  "tests": {
+    "command": "node --test migration/tools/graph/test/range-characterization.cjs",
+    "runtime": "Node 24.24.0, TypeScript API 6.0.3, Linux x86_64",
+    "passed": 4,
+    "failed": 0,
+    "preservedBodies": [
+      {"id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:15:2", "title": "intersection", "calls": ["Range.intersect"]},
+      {"id": "src/vs/base/test/browser/ui/list/rangeMap.test.ts:32:2", "title": "multiIntersect", "calls": ["groupIntersect", "Range.intersect", "Range.isEmpty"]}
+    ],
+    "additionalCases": {"Range.isEmpty": 13, "Range.intersect": 16},
+    "limits": "Original bodies run in isolation using original transpiled modules. Browser setup, general leak instrumentation, Rust parity and downstream integration remain unverified."
+  }
+}
