@@ -1,0 +1,42 @@
+{
+  "id": "MIG-000003",
+  "to": "UNIT_VERIFIED",
+  "attempt": 0,
+  "revision": "aedc0336535cb9571b6939eb9bb218d7e6bfcce7",
+  "suite": "UNIT",
+  "target": "x86_64-unknown-linux-gnu",
+  "file": "crates/base/common/src/range.rs",
+  "coverage": {
+    "lines": {
+      "covered": 45,
+      "total": 45
+    },
+    "functions": {
+      "covered": 6,
+      "total": 6
+    },
+    "branches": {
+      "covered": 14,
+      "total": 14
+    }
+  },
+  "reportSHA256": "bf652594f2b0c683a1821087aac7ae27c35ccfa93dab5f555d253cee89459578",
+  "reportCommit": "9ee22498324eaec7b0a3cca9ca57ad9413f09459",
+  "taskResults": "migration/tests/MIG-000003/results.json",
+  "taskResultsSHA256": "5d738dafb86e9771f57177fdfeff1d98174ced3412d14b82f2caca148fa43507",
+  "unitTestsInModule": 4,
+  "platformsPending": [
+    "Windows",
+    "macOS"
+  ],
+  "checks": {
+    "unitTests": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/range/tests.rs"
+    },
+    "unitCoverage": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json"
+    }
+  }
+}

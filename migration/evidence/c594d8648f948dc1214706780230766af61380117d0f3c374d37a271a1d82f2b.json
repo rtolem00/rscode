@@ -1,0 +1,46 @@
+{
+  "id": "MIG-000001",
+  "to": "PLANNED",
+  "attempt": 0,
+  "assignment": {
+    "agent": "rust_engineer-uint",
+    "branch": "migration/MIG-000001-uint",
+    "worktree": "uint",
+    "paths": [
+      "crates/base/common/src/lib.rs",
+      "crates/base/common/src/uint.rs",
+      "crates/base/common/src/uint/tests.rs",
+      "crates/base/common/tests/uint.rs",
+      "crates/base/common/tests/uint_differential.rs",
+      "docs/modules/uint.md",
+      "migration/tests/MIG-000001/README.md",
+      "migration/tests/MIG-000001/characterization.txt",
+      "migration/tests/MIG-000001/classifier.mjs",
+      "migration/tests/MIG-000001/oracle.mjs",
+      "migration/tests/MIG-000001/upstream.json",
+      "migration/tests/MIG-000001/upstream.test.mjs",
+      "migration/tests/MIG-000001/words.mjs"
+    ],
+    "interfaces": [
+      "rscode-base-common/uint",
+      "rscode-base-common/lib"
+    ]
+  },
+  "checkoutBase": "f671a4fb2ed3fe005128f4217c030a90c31eb62f",
+  "issue": 4,
+  "historical": "Reconstructed from isolated branch history. This replay serializes the shared module declaration. It does not attest a live reservation before work began. GitHub issue created after the local work.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "docs/modules/uint.md"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/4"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "90e29ff6d7077c70a5d423fe91884f86e0a96934"
+    }
+  }
+}

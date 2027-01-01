@@ -1,0 +1,131 @@
+{
+  "date": "2027-01-02",
+  "platform": "Linux x86_64",
+  "node": "24.24.0",
+  "git": "2.56.1",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "sha256": {
+    "generate.mjs": "10c12eb0538aa7f2200d5b71f40976bf85b76b66c4c1269dc6c8061884c781d1",
+    "inventory.mjs": "030a857b985513c15e886df816b3174ee01f42a482f1b791cdc512f967014143",
+    "tests/integration.mjs": "e1aec333985ed974d0994456366dd9444cebe624e9e64f7796fcaa7aea69ed0a",
+    "tests/unit.mjs": "a20d4e671c65c5b7f639b1f9416e57c16d2e9f43ac7e8e4cd1477e083aa7260d"
+  },
+  "tool": "node:test --experimental-test-coverage (V8, LCOV)",
+  "integration_contracts": {
+    "repository_unavailable_no_new_output": "pass",
+    "pinned_tree_to_compressed_records_and_summary": "pass"
+  },
+  "independent_qa": "pending",
+  "windows": "unverified",
+  "macos": "unverified",
+  "suites": {
+    "unit": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/inventory/generate.mjs": {
+          "lines": {
+            "hit": 44,
+            "total": 44
+          },
+          "functions": {
+            "hit": 9,
+            "total": 9
+          },
+          "v8_branches": {
+            "hit": 10,
+            "total": 10
+          }
+        },
+        "migration/inventory/inventory.mjs": {
+          "lines": {
+            "hit": 89,
+            "total": 89
+          },
+          "functions": {
+            "hit": 10,
+            "total": 10
+          },
+          "v8_branches": {
+            "hit": 54,
+            "total": 54
+          }
+        }
+      },
+      "uncovered": []
+    },
+    "integration": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/inventory/generate.mjs": {
+          "lines": {
+            "hit": 44,
+            "total": 44
+          },
+          "functions": {
+            "hit": 9,
+            "total": 9
+          },
+          "v8_branches": {
+            "hit": 10,
+            "total": 10
+          }
+        },
+        "migration/inventory/inventory.mjs": {
+          "lines": {
+            "hit": 89,
+            "total": 89
+          },
+          "functions": {
+            "hit": 10,
+            "total": 10
+          },
+          "v8_branches": {
+            "hit": 54,
+            "total": 54
+          }
+        }
+      },
+      "uncovered": []
+    },
+    "combined": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "files": {
+        "migration/inventory/generate.mjs": {
+          "lines": {
+            "hit": 44,
+            "total": 44
+          },
+          "functions": {
+            "hit": 9,
+            "total": 9
+          },
+          "v8_branches": {
+            "hit": 10,
+            "total": 10
+          }
+        },
+        "migration/inventory/inventory.mjs": {
+          "lines": {
+            "hit": 89,
+            "total": 89
+          },
+          "functions": {
+            "hit": 10,
+            "total": 10
+          },
+          "v8_branches": {
+            "hit": 54,
+            "total": 54
+          }
+        }
+      },
+      "uncovered": []
+    }
+  }
+}

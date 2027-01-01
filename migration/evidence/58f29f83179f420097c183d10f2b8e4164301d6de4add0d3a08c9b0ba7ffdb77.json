@@ -1,0 +1,41 @@
+{
+  "id": "MIG-000002",
+  "to": "PLANNED",
+  "attempt": 0,
+  "assignment": {
+    "agent": "rust_engineer-rot",
+    "branch": "migration/MIG-000002-rot",
+    "worktree": "rot",
+    "paths": [
+      "crates/base/common/src/lib.rs",
+      "crates/base/common/src/numbers.rs",
+      "crates/base/common/src/numbers/tests.rs",
+      "crates/base/common/tests/rot.rs",
+      "crates/base/common/tests/rot_differential.rs",
+      "docs/modules/rot.md",
+      "migration/tests/MIG-000002/boundaries.txt",
+      "migration/tests/MIG-000002/oracle.cjs"
+    ],
+    "interfaces": [
+      "rscode-base-common/numbers",
+      "rscode-base-common/lib"
+    ]
+  },
+  "checkoutBase": "f671a4fb2ed3fe005128f4217c030a90c31eb62f",
+  "issue": 5,
+  "historical": "Reconstructed from isolated branch history. This replay serializes the shared module declaration. It does not attest a live reservation before work began. GitHub issue created after the local work.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "docs/modules/rot.md"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/5"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "a6819813fa5550257c95c6bed84437415a0f849d"
+    }
+  }
+}

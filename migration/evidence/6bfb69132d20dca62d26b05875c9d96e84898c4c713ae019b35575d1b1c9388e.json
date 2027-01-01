@@ -1,0 +1,24 @@
+{
+  "id": "MIG-000002",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "contracts": [
+    "insertion_slots_match_the_pinned_grid_validator",
+    "selection_wraps_but_an_empty_collection_has_no_position"
+  ],
+  "scope": "Native library and selected legacy caller contracts only. Existing TypeScript tests retained.",
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/rot.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/rot_differential.rs"
+    }
+  }
+}

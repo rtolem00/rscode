@@ -1,0 +1,167 @@
+[
+  {
+    "id": "MIG-000001",
+    "to": "DISCOVERED",
+    "source": "src/vs/base/common/uint.ts"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "ANALYZED",
+    "evidence": "56e6898873a54c6f54ad6fcc3cd6f7e23c4c6fca75cb5951c40522f38ddfc38b"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "ELIGIBLE",
+    "evidence": "67e025477b474b6cf5d4b1b395dc03129e676768d9f7518669650719aecd310d"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "PLANNED",
+    "evidence": "c594d8648f948dc1214706780230766af61380117d0f3c374d37a271a1d82f2b"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "CHARACTERIZED",
+    "evidence": "fe377ff0cd4edff863fa85772fb9885dd5d6c2dc61b6a41f090b41c65aef28eb"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "TESTS_PREPARED",
+    "evidence": "408fa4e8f4e59f3d96e87ec17392dbd691bd474719929cb4781823a8884bf876"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "IMPLEMENTING",
+    "evidence": "51106e1334d9ad92b5e21e83888d8b6510001d89f503093dfc161dea5befa972"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "IMPLEMENTED",
+    "evidence": "ac9c141d7995e0f0fee96aa86c01416116ed0d4ddd2f8c91e2d8b01ec41de65f"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "UNIT_VERIFIED",
+    "evidence": "c32da02722116cdf89b106fcb9247aa73bef8bafc800b632cfc6a1c72e204146"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "INTEGRATING",
+    "evidence": "873620147ed2afd82df6e81382861ab0f40f48f9e0b8f3f47c9a4c46b0e02d32"
+  },
+  {
+    "id": "MIG-000001",
+    "to": "BLOCKED",
+    "evidence": "83d16bdbe8e07addd70689ec8daad5eabdefbb9cee5bbc3e693e5190f1fd1c9b"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "DISCOVERED",
+    "source": "src/vs/base/common/numbers.ts"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "ANALYZED",
+    "evidence": "b5fbca82e82b9d004ab95d195dd4c92dc95d73dab9de1b8545ad91fd16f6de16"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "ELIGIBLE",
+    "evidence": "ae2d8a1eb698b380dee74bcc0543a12ff6b27474f08d8b53e39bf908dd3fe018"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "PLANNED",
+    "evidence": "58f29f83179f420097c183d10f2b8e4164301d6de4add0d3a08c9b0ba7ffdb77"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "CHARACTERIZED",
+    "evidence": "527e21b03665850523ae9d65ff19f20639a58caeba219316a6b00bed2adfd62f"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "TESTS_PREPARED",
+    "evidence": "6bfb69132d20dca62d26b05875c9d96e84898c4c713ae019b35575d1b1c9388e"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "IMPLEMENTING",
+    "evidence": "2da0b6780c53ce02210326901318f706d085ebfb2d4a468acf757ad93dba8845"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "IMPLEMENTED",
+    "evidence": "03d93d2f14eaa0ab127affcb1efd252ed1626857e88284ff8bc4090f1eae2664"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "UNIT_VERIFIED",
+    "evidence": "b1773c876c09b55e4d1fc77699f0bed317caa48b2e6ce1f6772d6019f2ae8ab5"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "INTEGRATING",
+    "evidence": "e484af6dc84fede6d963721f49b4911392112c30e72d406bf9af23908da5afc4"
+  },
+  {
+    "id": "MIG-000002",
+    "to": "BLOCKED",
+    "evidence": "8da7684822ce4c7297bdcae155aed8e90fa3521aee94321dc699fe52159aec9d"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "DISCOVERED",
+    "source": "src/vs/base/common/range.ts"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "ANALYZED",
+    "evidence": "235e886268bffb93f5b73b5f14e6b1ab75c9006ae40381c574ff4ded345fd7ee"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "ELIGIBLE",
+    "evidence": "3f129273a64446552cb101c8c9777aed8e441c3a5062d5b098a246e6e0123b4c"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "PLANNED",
+    "evidence": "b6e29eae3619b894e61639f3afc6816067b1783ac1641d4a8f2676c28cb68107"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "CHARACTERIZED",
+    "evidence": "56dedd0da00cba27e15c51ffc5f88315fe4e8e13764cfbbcc7ec63759fc41673"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "TESTS_PREPARED",
+    "evidence": "b395e58561c9009828aea45437a844d7aa0e0a213f8dfba730ccda15064d10d6"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "IMPLEMENTING",
+    "evidence": "ca85c73f6041b34186f3ac2b619bbbb1fbd46fa6e8af288e1860e3752de8d3d0"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "IMPLEMENTED",
+    "evidence": "80dd723dd38e0c2d1d2e047309785057782a5ae629b62c6873bdd109593a094e"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "UNIT_VERIFIED",
+    "evidence": "9fa7f0eaa9253378dae4891f7e9204b5f0ba479f8513aece18c1bd0733b0660b"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "INTEGRATING",
+    "evidence": "84b57acc2a1e4a72cdb358651ba44de66103645bd2e5b33965bdf8dfc551db5c"
+  },
+  {
+    "id": "MIG-000003",
+    "to": "BLOCKED",
+    "evidence": "d649967d7d19da897c2f28975da289e8f53b8f89a8255dcd98dded15fe7ef509"
+  }
+]

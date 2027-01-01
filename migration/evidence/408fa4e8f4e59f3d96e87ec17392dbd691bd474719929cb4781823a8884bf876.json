@@ -1,0 +1,24 @@
+{
+  "id": "MIG-000001",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "contracts": [
+    "byte_results_fit_the_real_classifier_and_preserve_active_values",
+    "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage"
+  ],
+  "scope": "Native library and selected legacy caller contracts only. Existing TypeScript tests retained.",
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/uint/tests.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/uint.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/uint_differential.rs"
+    }
+  }
+}

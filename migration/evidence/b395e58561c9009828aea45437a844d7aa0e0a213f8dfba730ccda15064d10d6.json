@@ -1,0 +1,25 @@
+{
+  "id": "MIG-000003",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "mapping": "migration/tests/MIG-000003/README.md",
+  "originals": "migration/tests/MIG-000003/results.json",
+  "contracts": [
+    "list_group_clipping_anchor_avoidance_and_visible_row_updates"
+  ],
+  "scope": "Retain the original assertions. Compare group clipping, anchor checks and row updates in isolation. Browser DOM effects remain unverified.",
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/range/tests.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/range.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/range_differential.rs"
+    }
+  }
+}

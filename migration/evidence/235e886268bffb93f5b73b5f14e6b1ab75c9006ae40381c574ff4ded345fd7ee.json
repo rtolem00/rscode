@@ -1,0 +1,64 @@
+{
+  "id": "MIG-000003",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "sourceBlob": "93a1a26914daca5593a02d12bc2bacf3f97cac77",
+  "scope": "The base IRange and IRangedGroup types and the four Range functions form one unit. The editor text range is separate.",
+  "rankedLeaves": [
+    {
+      "symbol": "Range.isEmpty",
+      "line": 37,
+      "score": 1,
+      "calls": 5
+    },
+    {
+      "symbol": "Range.intersect",
+      "line": 22,
+      "score": 9,
+      "calls": 22
+    }
+  ],
+  "internalRuntime": {
+    "Range.intersects": [
+      "Range.intersect",
+      "Range.isEmpty"
+    ],
+    "Range.relativeComplement": [
+      "Range.isEmpty"
+    ]
+  },
+  "focusFingerprint": "45bb53c847b6cd30a801a08dcd293da98ef28391a90bad633c3a01b67c5e5ac2",
+  "graphSHA256": "27729b35a7cfc03044dc45d99cd63aba8bea281622fdab303de7f5ee1518eb47",
+  "importers": [
+    "src/vs/base/browser/ui/iconLabel/iconLabel.ts",
+    "src/vs/base/browser/ui/list/listView.ts",
+    "src/vs/base/browser/ui/list/rangeMap.ts",
+    "src/vs/base/common/layout.ts",
+    "src/vs/base/test/browser/ui/list/listView.test.ts",
+    "src/vs/base/test/browser/ui/list/rangeMap.test.ts",
+    "src/vs/editor/contrib/inlayHints/browser/inlayHintsController.ts",
+    "src/vs/workbench/contrib/notebook/browser/view/notebookCellListView.ts"
+  ],
+  "review": "The static analyzer flags a call for review in intersect. Inspection confirmed Math.max and Math.min. The other exports depend only on this module and native number and array operations.",
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "src/vs/base/common/range.ts"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000003/results.json"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/range.json"
+    }
+  }
+}

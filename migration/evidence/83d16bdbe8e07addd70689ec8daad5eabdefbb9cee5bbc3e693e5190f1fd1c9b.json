@@ -1,0 +1,13 @@
+{
+  "id": "MIG-000001",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "artifact": "migration/tools/graph/evidence/focus.json",
+  "reason": "TypeScript still serves 32 importing files including tests. The Rust conversions are exercised in isolation. Native production consumers remain outstanding.",
+  "recovery": "Reanalyze the original consumers and integrate verified native replacements. Rerun coverage, differential, regression, application, platform, independent QA and GitHub checks on the candidate revision.",
+  "issue": "https://github.com/rtolem00/rscode/issues/4",
+  "legacyRetained": true,
+  "shippingSource": "src/vs/base/common/uint.ts",
+  "integrated": false
+}

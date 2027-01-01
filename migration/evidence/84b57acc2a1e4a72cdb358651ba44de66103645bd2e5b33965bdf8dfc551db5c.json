@@ -1,0 +1,26 @@
+{
+  "id": "MIG-000003",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "aedc0336535cb9571b6939eb9bb218d7e6bfcce7",
+  "contracts": [
+    "list_group_clipping_anchor_avoidance_and_visible_row_updates"
+  ],
+  "isolatedEvidence": "migration/reports/coverage/2027-01-02-linux-x86_64-range-recheck.json",
+  "reportCommit": "9ee22498324eaec7b0a3cca9ca57ad9413f09459",
+  "isolatedScenarios": {
+    "clip": 16,
+    "anchor": 4,
+    "rows": 6,
+    "fragments": 2
+  },
+  "isolatedDifferentialInputs": 10673,
+  "productionIntegration": false,
+  "reviewScope": "The focused mutation recheck rejected six mutants. Original application callers remain active. No production approval.",
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/range.md"
+    }
+  }
+}

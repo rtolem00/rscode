@@ -1,0 +1,56 @@
+{
+  "id": "MIG-000001",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "sourceBlob": "347af57eec20d0dbaf6380784408a32dca65a327",
+  "scope": "Six Constants members, toUint8 and toUint32",
+  "candidates": [
+    {
+      "symbol": "src/vs/base/common/uint.ts#toUint8",
+      "line": 41,
+      "score": 43,
+      "complexity": 3,
+      "internalRuntime": [
+        "src/vs/base/common/uint.ts#Constants",
+        "src/vs/base/common/uint.ts#Constants.MAX_UINT_8"
+      ],
+      "staticCalls": 4
+    },
+    {
+      "symbol": "src/vs/base/common/uint.ts#toUint32",
+      "line": 51,
+      "score": 43,
+      "complexity": 3,
+      "internalRuntime": [
+        "src/vs/base/common/uint.ts#Constants",
+        "src/vs/base/common/uint.ts#Constants.MAX_UINT_32"
+      ],
+      "staticCalls": 7
+    }
+  ],
+  "focusFingerprint": "11653d5574ba9cd36f326088e68e62a0bb1339ad15cc52ed3c70fdb17a96dbd6",
+  "graphSHA256": "27729b35a7cfc03044dc45d99cd63aba8bea281622fdab303de7f5ee1518eb47",
+  "analysisScope": "Focused static analysis, limited to the selected symbols. Computed repository-wide references remain unresolved.",
+  "review": "Constants are internal dependencies included with the conversions. The graph reports 32 importing files including tests.",
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000001/README.md"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "migration/tools/graph/evidence/focus.json"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "MIG-000002",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "contracts": [
+    "insertion_slots_match_the_pinned_grid_validator",
+    "selection_wraps_but_an_empty_collection_has_no_position"
+  ],
+  "isolatedEvidence": "migration/reports/coverage/2027-01-02-linux-x86_64.json",
+  "isolatedDifferentialInputs": 4352,
+  "productionIntegration": false,
+  "reviewScope": "Local verification tree only. No approval for production integration or removal.",
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/rot.md"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "MIG-000001",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "bc8aa05e57e1c05165aee1d1e6ee3cad7f553b20",
+  "contracts": [
+    "byte_results_fit_the_real_classifier_and_preserve_active_values",
+    "prefix_sum_words_keep_raw_indices_distinct_from_uint32_storage"
+  ],
+  "isolatedEvidence": "migration/reports/coverage/2027-01-02-linux-x86_64.json",
+  "isolatedDifferentialInputs": 8227,
+  "productionIntegration": false,
+  "reviewScope": "Local verification tree only. No approval for production integration or removal.",
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/uint.md"
+    }
+  }
+}
