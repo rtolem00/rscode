@@ -1,0 +1,87 @@
+name: RS Code reference
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  push:
+    branches: [main, verification/checkpoint]
+permissions:
+  contents: read
+
+jobs:
+  tooling:
+    name: Inventory, analysis and supervisor
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - uses: ./.github/actions/setup-pnpm
+      - name: Load pinned analysis tools without application scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter . --filter ./test/unit
+      - name: Check source identity and supervisor evidence
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '5333c1dd678257d8b3d71cbd683e0923ad2d3d0d^{tree}')" = 65972f23f64f43f0ae46115e326491030ebcf334
+          node migration/tools/state/replay.mjs migration/supervisor-events.json
+          node --test migration/tools/graph/test/range-characterization.cjs
+      - name: Measure tooling coverage independently
+        shell: bash
+        run: |
+          set -eu
+          export NODE_PATH="$PWD/test/unit/node_modules"
+          out="$RUNNER_TEMP/coverage"
+          mkdir -p "$out"
+          for lane in unit integration combined; do
+            for area in migration/inventory migration/tools/state; do
+              files=("$area/tests/$lane.mjs")
+              if [ "$lane" = combined ]; then files=("$area/tests/unit.mjs" "$area/tests/integration.mjs"); fi
+              node --test --experimental-test-coverage --test-coverage-include="$area/*.mjs" \
+                --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 \
+                --test-reporter=spec --test-reporter-destination=stdout \
+                --test-reporter=lcov --test-reporter-destination="$out/$(basename "$area")-$lane.lcov" "${files[@]}"
+            done
+            files=(migration/tools/graph/test/"$lane".test.cjs)
+            if [ "$lane" = combined ]; then files=(migration/tools/graph/test/*.test.cjs); fi
+            GRAPH_COVERAGE_DIR=$(mktemp -d)
+            export GRAPH_COVERAGE_DIR
+            NODE_OPTIONS="--require=\"$PWD/migration/tools/graph/test/istanbul.cjs\"" \
+              node --test --test-concurrency=1 "${files[@]}"
+            node migration/tools/graph/test/static-check.cjs > "$out/graph-$lane.json"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: tooling-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/coverage/
+          if-no-files-found: error
+
+  upstream:
+    name: Code - OSS client and Node regression
+    runs-on: ubuntu-24.04
+    env:
+      PNPM_CONFIG_FROZEN_LOCKFILE: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: ./.github/actions/setup-pnpm
+      - name: Install Linux development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxkbfile-dev libsecret-1-dev libkrb5-dev libxtst-dev
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run transpile-client
+      - run: pnpm run test-node --workers 1
+      - name: Check client types even if the Node suite fails
+        if: ${{ !cancelled() }}
+        run: pnpm run typecheck-client

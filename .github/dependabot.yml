@@ -21,3 +21,7 @@ updates:
       timezone: "America/Los_Angeles"
     allow:
       - dependency-name: "@vscode/markdown-editor"
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
