@@ -7,7 +7,8 @@
     14,
     17,
     18,
-    22
+    22,
+    24
   ],
   "evidence": [
     {
@@ -111,6 +112,57 @@
         "differential": 10
       },
       "production_unchanged": true
+    },
+    {
+      "ids": [
+        "MIG-000005"
+      ],
+      "revision": "016122dedc817d68c56af2b4b06e7296a77952e0",
+      "local": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+      "checks": [
+        "fmt, Clippy, rustdoc and debug and release tests",
+        "86 original tests and 51 original workspace tests",
+        "15 unit, 8 integration, 5 differential and 6 doctests",
+        "Separate UT, IT and combined 68/68 lines, 12/12 functions, 16/16 branches and 74/74 regions"
+      ],
+      "mutants": [
+        "initial one",
+        "negative zero",
+        "preincrement",
+        "no increment",
+        "step two",
+        "global sequence",
+        "premature wrap at MAX_SAFE_INTEGER",
+        "binary32 addition"
+      ],
+      "killed": {
+        "unit": 8,
+        "integration": 6,
+        "differential": 6
+      },
+      "limitations": "Only seeded UT caught premature wrap and binary32 addition in the first pass. Public precision tests requested. No approval for production.",
+      "production_unchanged": true
+    },
+    {
+      "ids": [
+        "MIG-000005"
+      ],
+      "revision": "0452dcbeb5353cd47c442c324e0a5756a31d6fc8",
+      "local": "52b0935492e008311cf59661eaaddbbd6934f6e6",
+      "production_unchanged": true,
+      "checks": [
+        "The two additional public tests independently detected binary32 addition at ID 16777217",
+        "All 15 unit, 9 integration, 6 differential and 6 documentation tests passed in debug and release",
+        "86 original regressions and three independent LLVM profiles passed"
+      ],
+      "coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json",
+      "precision": "8,203 compared Counter outputs including six high ID values. Only unit testing uses private state to reach 2^53. No precision setter added. The wrap mutation at the safe integer limit remains undetected by short public sequences.",
+      "independent_recheck": "Independent reviewer checked the unchanged implementation, both new tests in debug and release, and both remaining numeric mutants. Public runs now detect binary32 rounding. Premature safe-integer wrap is observable only with the private seed.",
+      "cumulative_detected_of_eight": {
+        "unit": 8,
+        "integration": 7,
+        "differential": 7
+      }
     }
   ],
   "unverified": [

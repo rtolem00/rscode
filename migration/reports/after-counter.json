@@ -1,0 +1,80 @@
+{
+  "as_of": "2027-01-02",
+  "base": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
+  "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "source": "src/vs/base/common/numbers.ts",
+  "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "graph": {
+    "replay": "node migration/tools/graph/analyze.cjs src/vs/base/common/numbers.ts",
+    "stdout_sha256": "df0811af7dd4e363ff78628b13faabf74fefd8f16fc3cf188992b4488dab348e",
+    "partition": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+    "verification": "Rechecked all 62 input hashes and reproduced the TypeScript 6.0.3 checker partition including 22 declarations and 200 edges. The 60 direct importers have no alias or barrel. No syntax failures, unresolved target identifiers or nontrivial cycles.",
+    "limits": "Static references only. File and line counts below separate production callers from original tests. Cache-mediated references were checked manually. Dynamic callers and transitive test coverage remain unverified."
+  },
+  "tests": {
+    "file": "src/vs/base/test/common/numbers.test.ts",
+    "method": "Node 24.24.0 with migration/tests/MIG-000003/loader.mjs and the node:test hooks from upstream.test.mjs. Imported the unmodified suite with leak checks and separately probed the original numbers.ts exports.",
+    "passed": 6, "failed": 0, "skipped": 0,
+    "scope": "Test line numbers identify registrations in this file. Empty lists indicate no direct tests in the focused partition. Probes are planning observations only. Reproduce and commit characterization fixtures before implementation."
+  },
+  "policy": {
+    "ranking": "Check application runtime closure first. Sum cyclomatic complexity across each complete unit, then add 5 per distinct effect and 20 per distinct outside runtime dependency. No production unlocks verified. For the tie, favor the pure operation with more named consumers and direct tests.",
+    "reservation": "After MIG-000005 releases its reservation, revalidate against main and serialize writes to crates/base/common/src/numbers.rs, crates/base/common/src/numbers/tests.rs and shared fixtures. Independent read-only characterization may run in parallel.",
+    "integration": "Retain the TypeScript module, its assert import and all production callers. Defer GUI work. Isolated eligibility grants no Rust test, coverage, production integration or dependency credit."
+  },
+  "candidates": [
+    {
+      "rank": 1, "symbol": "isPointWithinTriangle", "lines": [92,116],
+      "complexity": 3, "effects": [], "score": 3, "runtime_application_dependencies": [],
+      "eligibility": "Isolated arithmetic only",
+      "production_calls": 1, "direct_files": 1, "tests": [13,18,23], "test_calls": 3,
+      "callers": ["src/vs/base/browser/dom.ts:2734 SafeTriangle.contains"],
+      "contract": "Preserve binary64 dot products, reciprocal multiplication and u >= 0 && v >= 0 && u + v < 1. Avoid fused operations and epsilon comparisons.",
+      "observed": "With A=(0,0), B=(1,0), C=(0,1), A and the AB and AC midpoints pass. B, C, the BC midpoint and nonfinite point probes fail. Three identical zero vertices also fail.",
+      "next": "Compare against original SafeTriangle.contains using recorded bounds including fractional and wrapped Int16Array corners. Preserve the four consecutive pairs and final wraparound. Leave hover rendering unchanged."
+    },
+    {
+      "rank": 2, "symbol": "formatTokenCount", "lines": [15,26],
+      "complexity": 5, "effects": ["invoke"], "score": 10, "runtime_application_dependencies": [],
+      "eligibility": "Isolated formatter with ECMAScript number conversion parity required",
+      "production_calls": 16, "direct_files": 10, "tests": [32,43,50], "test_calls": 14,
+      "callers": ["src/vs/platform/agentHost/common/agentModelConfiguration.ts:200 twice", "src/vs/workbench/contrib/chat/common/chatAutoModeExplainability.ts:47"],
+      "deferred_browser_root": "src/vs/workbench/contrib/chat/browser/",
+      "deferred_browser_calls": ["chatManagement/chatModelsWidget.ts:113,784,787", "chatManagement/modelRouterForm.ts:363", "widget/chatListRenderer.ts:521,528,533", "widget/input/modelPicker/modelPickerCard.ts:829", "widget/input/modelPicker/modelPickerHover.ts:166", "widget/input/modelPicker/modelPickerLocalModelItems.ts:474", "widget/input/modelPicker/modelPickerModelConfig.ts:168,224", "widget/input/modelPicker/modelPickerRouterDetails.ts:136"],
+      "contract": "Use JS toString below 1000, Math.round(count / 1000) through 900000, then 1M below a million. At or above a million floor (count / 1000000) * 10 before dividing by 10 and applying toFixed(0 or 1).",
+      "observed": [["-0","0"],["Number.MIN_VALUE","5e-324"],["-Infinity","-Infinity"],["Infinity","InfinityM"],["NaN","NaN"],[1500,"2K"],[900000,"900K"],[900000.5,"1M"]],
+      "next": "Check schema enumLabels and routing titles first. Differentially test exponent notation, negative values and threshold neighbors. Preserve ARIA labels for later GUI verification."
+    },
+    {
+      "rank": 3, "symbol": "MovingAverage", "lines": [40,54],
+      "complexity": 5, "effects": ["write"], "score": 10, "runtime_application_dependencies": [],
+      "eligibility": "Isolated class including both fields, update and getter",
+      "production_calls": 6, "getter_reads": 3, "direct_files": 2, "tests": [], "test_calls": 0,
+      "callers": ["src/vs/editor/common/services/languageFeatureDebounce.ts:101,103,105 and 157,159,161", "src/vs/workbench/api/node/extHostTunnelService.ts:217,227,233"],
+      "contract": "Start with +0 and n=1. Add (input - value) / n before incrementing the binary64 counter. Preserve overflow, nonfinite propagation and loss of counter precision at 2^53.",
+      "observed": {"inputs":[1,3,8,"Infinity","Infinity"],"updates":[1,2,4,"Infinity","NaN"]},
+      "next": "Compare each update and getter across independent instances. Exercise both debounce aggregations and the default integer coercion. Use recorded durations for the tunnel delay calculation at line 241, excluding the first four samples."
+    },
+    {
+      "rank": 4, "symbol": "SlidingWindowAverage", "lines": [56,89],
+      "complexity": 10, "effects": ["invoke","write","computed"], "score": 25, "runtime_application_dependencies": [],
+      "eligibility": "Review array capacity, allocation errors and cache behavior before assigning the entire class",
+      "production_calls": 1, "direct_files": 1, "tests": [], "test_calls": 0,
+      "callers": ["src/vs/editor/common/services/languageFeatureDebounce.ts:63 type and 90 construction with size 6"],
+      "manual_cache_accesses": "Same file at 82 and 103 reads value and 93 calls update. These indirect accesses are additional to the direct checker counts.",
+      "contract": "Subtract the evicted value before adding the input. Divide by the warm-up count until full. Preserve poisoning of the running sum even after eviction.",
+      "observed": "Inputs 1 through 7 in a size 6 window yield 1, 1.5, 2, 2.5, 3, 3.5, 4.5. Size 0 yields NaN on both updates 1 and 2. Sizes -1, 1.1, Infinity, NaN and 2^32 throw RangeError.",
+      "next": "Test repeated wraparound, cache isolation, conditional creation and clamping. Verify capacity boundaries without unbounded allocations."
+    },
+    {
+      "rank": 5, "symbol": "randomChance", "lines": [118,121],
+      "complexity": 2, "effects": ["invoke"], "score": 27,
+      "runtime_application_dependencies": ["src/vs/base/common/assert.ts#assert"],
+      "eligibility": "BLOCKED",
+      "production_calls": 1, "direct_files": 1, "tests": [], "test_calls": 0,
+      "callers": ["src/vs/workbench/services/search/common/searchService.ts:357 SearchService.sendTelemetry with 5 / 100"],
+      "observed": "NaN throws Assertion Failed: p must be between 0 and 1",
+      "next": "Resolve assert.ts:44 and its errors.ts:348 BugIndicatingError path. Review Math.random semantics, inclusive probability validation and strict sample < p. Test controlled samples without sending telemetry."
+    }
+  ]
+}

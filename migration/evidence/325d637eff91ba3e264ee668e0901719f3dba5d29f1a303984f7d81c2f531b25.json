@@ -1,0 +1,33 @@
+{
+  "id": "MIG-000005",
+  "to": "CHARACTERIZED",
+  "attempt": 0,
+  "workspace": "migration/reports/counter-contracts.json",
+  "inputs": {
+    "initial": [
+      0,
+      1,
+      0,
+      2,
+      1
+    ],
+    "seeded": [
+      9007199254740990,
+      9007199254740991,
+      9007199254740992,
+      9007199254740992,
+      9007199254740992
+    ]
+  },
+  "verified": "Replayed original positive-zero bits and the private diagnostic seed. Original search oracle accepted IDs 0 1 2 3 4 5 0 and rejected a second workspace starting at 1.",
+  "checks": {
+    "upstreamOracle": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000005/oracle.mjs"
+    },
+    "boundaryCases": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000005/boundaries.txt"
+    }
+  }
+}

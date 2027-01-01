@@ -26,7 +26,7 @@
   "graph_complete": false,
   "original_tests_total": null,
   "original_tests_fully_migrated": 0,
-  "isolated_units": 4,
+  "isolated_units": 5,
   "platforms": {
     "linux": "local library passed",
     "windows": "unverified",
@@ -42,7 +42,8 @@
     7,
     8,
     20,
-    23
+    23,
+    25
   ],
   "topic_and_review_prs": [
     9,
@@ -57,7 +58,8 @@
     18,
     19,
     21,
-    22
+    22,
+    24
   ],
   "completed_units": 0,
   "migrated_crates": 0,
@@ -65,46 +67,46 @@
   "removed_legacy_files": 0,
   "runtime_adapters": 0,
   "active_writers": 0,
-  "merged_prs": 9,
+  "merged_prs": 10,
   "documentation": "Initial guides, contracts and ADRs present. Full product documentation pending.",
   "native_linux": {
     "ut": {
-      "passed": 13,
+      "passed": 15,
       "crate": {
         "lines": [
-          60,
-          60
+          68,
+          68
         ],
         "functions": [
-          10,
-          10
+          12,
+          12
         ],
         "branches": [
           16,
           16
         ],
         "regions": [
-          66,
-          66
+          74,
+          74
         ]
       },
       "modules": {
         "numbers.rs": {
           "lines": [
-            15,
-            15
+            23,
+            23
           ],
           "functions": [
-            4,
-            4
+            6,
+            6
           ],
           "branches": [
             4,
             4
           ],
           "regions": [
-            22,
-            22
+            30,
+            30
           ]
         },
         "range.rs": {
@@ -145,45 +147,45 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "b95a10fa570d1b3de2f121a8e5eaaebc200d22972fdd0dcb9d9a0bfb51b76b49"
+      "profile_sha256": "a7ad6d189fd9aab03fde3cf37a59510913d5a32faf1e2731e879b63ad7d7c826"
     },
     "it": {
-      "passed": 7,
+      "passed": 9,
       "crate": {
         "lines": [
-          60,
-          60
+          68,
+          68
         ],
         "functions": [
-          10,
-          10
+          12,
+          12
         ],
         "branches": [
           16,
           16
         ],
         "regions": [
-          66,
-          66
+          74,
+          74
         ]
       },
       "modules": {
         "numbers.rs": {
           "lines": [
-            15,
-            15
+            23,
+            23
           ],
           "functions": [
-            4,
-            4
+            6,
+            6
           ],
           "branches": [
             4,
             4
           ],
           "regions": [
-            22,
-            22
+            30,
+            30
           ]
         },
         "range.rs": {
@@ -224,45 +226,45 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "aa06a22b85039723aec4af272b3564e92f2ec82a75549de372615e23f2915c7a"
+      "profile_sha256": "a2aabb509e4b498209de975e26b6ce077583c8d959266fa4cde8510befd6197c"
     },
     "combined": {
-      "passed": 24,
+      "passed": 30,
       "crate": {
         "lines": [
-          60,
-          60
+          68,
+          68
         ],
         "functions": [
-          10,
-          10
+          12,
+          12
         ],
         "branches": [
           16,
           16
         ],
         "regions": [
-          66,
-          66
+          74,
+          74
         ]
       },
       "modules": {
         "numbers.rs": {
           "lines": [
-            15,
-            15
+            23,
+            23
           ],
           "functions": [
-            4,
-            4
+            6,
+            6
           ],
           "branches": [
             4,
             4
           ],
           "regions": [
-            22,
-            22
+            30,
+            30
           ]
         },
         "range.rs": {
@@ -303,7 +305,7 @@
         }
       },
       "uncovered": [],
-      "profile_sha256": "a776d57b54e0662fbc33dd385113df85c08cbce76fe56b31c1412415890e4af8"
+      "profile_sha256": "541a7c0ddd4c0357af615e9820690234626a591ed7128df3dc9760b57c79c444"
     }
   },
   "upstream": {
@@ -315,7 +317,7 @@
     "duration_reported": "12m"
   },
   "next": "migration/migration-queue.json",
-  "as_of_revision": "684a80b520b749014894482900ad48755fe31a78",
+  "as_of_revision": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
   "review_archives": [
     15,
     18,
@@ -330,19 +332,23 @@
     14,
     17,
     12,
-    21
+    21,
+    22
   ],
   "verification": "Manual PR review with independent local evidence. GitHub Actions is optional.",
   "next_assignment": {
-    "id": "MIG-000005",
-    "issue": 23,
-    "source": "src/vs/base/common/numbers.ts#Counter",
+    "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
     "role": "dependency_analyzer",
-    "production_integrated": false
+    "state": "REANALYSIS_REQUIRED",
+    "production_integrated": false,
+    "issue": 25,
+    "id": "MIG-000006"
   },
-  "library_revision": "ae52abc41a9957e7a8933f07a89926403eb0db07",
-  "differential_cases": 28696,
+  "library_revision": "016122dedc817d68c56af2b4b06e7296a77952e0",
+  "differential_cases": 36899,
   "focused_original_regressions": 86,
-  "doctests": 5,
-  "snapshot": "Merge count through as_of_revision. Includes local library verification for PR 22. Reconcile later receipts against GitHub before assigning work."
+  "doctests": 6,
+  "snapshot": "Merge receipts through as_of_revision, with isolated library checks for PR 24. Fetch subsequent PR results from GitHub before assignment.",
+  "separate_workspace_regressions": 51,
+  "tests_revision": "0452dcbeb5353cd47c442c324e0a5756a31d6fc8"
 }

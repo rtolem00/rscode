@@ -1,0 +1,37 @@
+{
+  "id": "MIG-000005",
+  "to": "UNIT_VERIFIED",
+  "attempt": 0,
+  "revision": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+  "suite": "UNIT",
+  "coverage": {
+    "lines": {
+      "covered": 68,
+      "total": 68
+    },
+    "functions": {
+      "covered": 12,
+      "total": 12
+    },
+    "branches": {
+      "covered": 16,
+      "total": 16
+    },
+    "regions": {
+      "covered": 74,
+      "total": 74
+    }
+  },
+  "tests": 2,
+  "crate_tests": 15,
+  "checks": {
+    "unitTests": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests/counter.rs"
+    },
+    "unitCoverage": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
+    }
+  }
+}

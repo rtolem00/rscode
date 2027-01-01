@@ -1,0 +1,22 @@
+{
+  "id": "MIG-000005",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+  "contracts": [
+    "crates/base/common/tests/counter.rs"
+  ],
+  "isolatedIntegration": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json",
+  "oracle": "migration/tests/MIG-000005/search.mjs",
+  "differential": {
+    "calls": 8197,
+    "instance_replacements": 32
+  },
+  "production_integrated": false,
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/counter.md"
+    }
+  }
+}

@@ -104,7 +104,7 @@
       },
       "target_blob_at_review": "09f0742eb45295aa5402aededc21b6a52984920b",
       "target_blob": "09f0742eb45295aa5402aededc21b6a52984920b",
-      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
     },
     {
       "id": "MIG-000002",
@@ -201,8 +201,8 @@
         "verified_after_merge": true
       },
       "target_blob_at_review": "107dd14bb5fe6b450347510511aa684d152ee027",
-      "target_blob": "c60971ec4bb9f173aacc32dfe47688fab0be655a",
-      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
+      "target_blob": "e24a5a04823d4e53b32ed4244509c06563433464",
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
     },
     {
       "id": "MIG-000003",
@@ -307,7 +307,7 @@
       },
       "target_blob_at_review": "b9da08c65786c33e0dcae6c08874a9cd5dde1b96",
       "target_blob": "8ed11448b4024e851462aa7ffc7fd027afb481ac",
-      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-clamp.json"
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
     },
     {
       "id": "MIG-000004",
@@ -317,7 +317,7 @@
       "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
       "scope": "clamp and shared binary64 min and max",
       "target": "crates/base/common/src/numbers.rs",
-      "target_blob": "c60971ec4bb9f173aacc32dfe47688fab0be655a",
+      "target_blob": "e24a5a04823d4e53b32ed4244509c06563433464",
       "owner": "base/common",
       "assigned_role": "rust_engineer",
       "branch": "migration/MIG-000004-numeric-bounds",
@@ -361,12 +361,79 @@
         "All 116 static clamp call sites across 42 files still use TypeScript. Native library tests cover selected consumer behavior. Production integration is unverified.",
         "Windows, macOS and full application parity unverified"
       ],
-      "retry_history": []
+      "retry_history": [],
+      "target_blob_at_review": "c60971ec4bb9f173aacc32dfe47688fab0be655a",
+      "current_library_coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json",
+      "development_merge": {
+        "pr": 22,
+        "base": "684a80b520b749014894482900ad48755fe31a78",
+        "head": "031f40a041673efeca755329561b0b46729635e6",
+        "tree": "c0cfdf7be54c83f4beffa1a4d078b4ee71e742d2",
+        "merged": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
+        "verified_after_merge": true
+      }
+    },
+    {
+      "id": "MIG-000005",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/numbers.ts",
+      "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+      "scope": "Counter class, private state and getNext",
+      "target": "crates/base/common/src/numbers.rs",
+      "target_blob": "e24a5a04823d4e53b32ed4244509c06563433464",
+      "owner": "base/common",
+      "assigned_role": "rust_engineer",
+      "branch": "migration/MIG-000005-counter",
+      "issue": 23,
+      "pr": 24,
+      "remote_commit": "016122dedc817d68c56af2b4b06e7296a77952e0",
+      "local_commit": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+      "graph": {
+        "fingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+        "consumer_fingerprint": "aba53305ed585c6ebe19556809ed63580dd4043d4f0684adf92435a4a8e776de",
+        "report": "migration/reports/counter-contracts.json",
+        "direct_module_importers": 60,
+        "call_sites": 1,
+        "direct_caller_files": 1,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/numbers.ts#Counter",
+            "score": 8
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/counter.md",
+      "test_mapping": "migration/tests/MIG-000005/README.md",
+      "unit_test": "crates/base/common/src/numbers/tests/counter.rs",
+      "integration_test": "crates/base/common/tests/counter.rs",
+      "differential_test": "crates/base/common/tests/counter_differential.rs",
+      "linux": {
+        "unit_passed": 2,
+        "integration_passed": 2,
+        "differential_cases_passed": 8203,
+        "docs_passed": 1,
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "Verified counter API example and annotated search contract",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "The original ExtHostWorkspace still assigns search IDs and routes callbacks in TypeScript. The isolated test controls the search transport. Production handoff is unverified.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": [
+        "Initial IT and differential comparisons did not detect binary32 rounding or premature wrapping at the safe integer limit. Added consumer and differential checks across 2^24. Private seed remains necessary for 2^53."
+      ]
     }
   ],
   "production_migrations": 0,
-  "merged_prs": 9,
+  "merged_prs": 10,
   "runtime_bridges": 0,
   "active_reservations": {},
-  "merges_verified_through": "684a80b520b749014894482900ad48755fe31a78"
+  "merges_verified_through": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c"
 }

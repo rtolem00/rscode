@@ -47,5 +47,37 @@ pub fn rot(index: f64, modulo: f64) -> f64 {
     (modulo + index % modulo) % modulo
 }
 
+/// A per-owner sequence of Code - OSS numeric request identifiers.
+///
+/// Values start at positive zero and follow JavaScript binary64 addition.
+/// After reaching 2^53, adding one rounds back to the same value. This type
+/// therefore cannot guarantee unique identifiers indefinitely.
+///
+/// ```
+/// use rscode_base_common::numbers::Counter;
+/// let mut first = Counter::new();
+/// let mut second = Counter::default();
+/// assert_eq!([first.get_next(), first.get_next(), second.get_next()], [0.0, 1.0, 0.0]);
+/// ```
+#[derive(Default)]
+pub struct Counter {
+    next: f64,
+}
+
+impl Counter {
+    /// Create a sequence independent of every other instance.
+    #[must_use]
+    pub const fn new() -> Self {
+        Self { next: 0.0 }
+    }
+
+    /// Return the current value and advance by one binary64 addition.
+    pub fn get_next(&mut self) -> f64 {
+        let current = self.next;
+        self.next += 1.0;
+        current
+    }
+}
+
 #[cfg(test)]
 mod tests;

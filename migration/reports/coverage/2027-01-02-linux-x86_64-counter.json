@@ -1,0 +1,268 @@
+{
+  "previous_report": "2027-01-02-linux-x86_64-clamp.json",
+  "date": "2027-01-02",
+  "platform": "x86_64-unknown-linux-gnu",
+  "rust": "1.101.0",
+  "node": "24.24.0",
+  "typescript_api": "6.0.3",
+  "coverage_toolchain": "nightly-2026-12-20",
+  "cargo_llvm_cov": "0.9.4",
+  "crate": "rscode-base-common",
+  "implementation": "016122dedc817d68c56af2b4b06e7296a77952e0",
+  "local_source": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+  "crates": "0b505edf38582f9fe88a1c7ac08b54b83fb29aa7",
+  "scope": "Isolated library only. Paired values are covered and instrumented counts. The combined lane includes differential tests. Unit and integration profiles are independent and exclude differential runs.",
+  "suites": {
+    "ut": {
+      "passed": 15,
+      "crate": {
+        "lines": [
+          68,
+          68
+        ],
+        "functions": [
+          12,
+          12
+        ],
+        "branches": [
+          16,
+          16
+        ],
+        "regions": [
+          74,
+          74
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            23,
+            23
+          ],
+          "functions": [
+            6,
+            6
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            30,
+            30
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "a7ad6d189fd9aab03fde3cf37a59510913d5a32faf1e2731e879b63ad7d7c826"
+    },
+    "it": {
+      "passed": 9,
+      "crate": {
+        "lines": [
+          68,
+          68
+        ],
+        "functions": [
+          12,
+          12
+        ],
+        "branches": [
+          16,
+          16
+        ],
+        "regions": [
+          74,
+          74
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            23,
+            23
+          ],
+          "functions": [
+            6,
+            6
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            30,
+            30
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "a2aabb509e4b498209de975e26b6ce077583c8d959266fa4cde8510befd6197c"
+    },
+    "combined": {
+      "passed": 30,
+      "crate": {
+        "lines": [
+          68,
+          68
+        ],
+        "functions": [
+          12,
+          12
+        ],
+        "branches": [
+          16,
+          16
+        ],
+        "regions": [
+          74,
+          74
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            23,
+            23
+          ],
+          "functions": [
+            6,
+            6
+          ],
+          "branches": [
+            4,
+            4
+          ],
+          "regions": [
+            30,
+            30
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "541a7c0ddd4c0357af615e9820690234626a591ed7128df3dc9760b57c79c444"
+    }
+  },
+  "contracts": [
+    "Native IDs with original ExtHostWorkspace search callbacks in two workspaces, early cancellation, overlap, fan-out, mid-flight cancellation, rejection and completion",
+    "24 debounce sessions and 7 numeric notebook selections",
+    "28 range scenarios, grid insertion and integer conversion contracts",
+    "Workspace requests spanning the binary32 precision boundary using public counter increments. No public test seed."
+  ],
+  "unverified": [
+    "non-Linux hosts",
+    "live search provider",
+    "application execution",
+    "complete production integration"
+  ],
+  "tests_revision": "0452dcbeb5353cd47c442c324e0a5756a31d6fc8",
+  "tests_local": "52b0935492e008311cf59661eaaddbbd6934f6e6"
+}

@@ -6,7 +6,7 @@ Rust Studio Code is an independent project targeting native desktop editing on W
 
 | Pinned source | Responsibility and migration constraint |
 | --- | --- |
-| src/vs/base/common | Values and algorithms independent of the OS. Keep Rust dependencies below the platform layer. See [uint](modules/uint.md), [rotation](modules/rot.md) and [ranges](modules/range.md). |
+| src/vs/base/common | Values and algorithms independent of the OS. Keep Rust dependencies below the platform layer. See [uint](modules/uint.md), [rotation](modules/rot.md), [ranges](modules/range.md), [numeric bounds](modules/clamp.md) and [workspace counters](modules/counter.md). |
 | src/vs/base/node and src/vs/base/browser | Separate system access from presentation. Classify shared data models independently from DOM-dependent behavior. |
 | src/vs/platform | Files, configuration, extension management, logging and injected service contracts. Distinguish interface references from runtime providers. |
 | src/vs/editor/common | Migrate text models, buffers, undo, tokenization and search before rendering. Preserve UTF-16 offsets and edit ordering. |

@@ -1,0 +1,18 @@
+{
+  "id": "MIG-000005",
+  "to": "IMPLEMENTED",
+  "attempt": 0,
+  "revision": "04ee26d147f11ddf7a00e7f15b307b74094af948",
+  "remote": "016122dedc817d68c56af2b4b06e7296a77952e0",
+  "crateTree": "fabe09046200104f15cdecfc4b774af4d318a8d5",
+  "checks": {
+    "rustBuild": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-counter.json"
+    },
+    "implementationCommit": {
+      "result": "pass",
+      "artifact": "016122dedc817d68c56af2b4b06e7296a77952e0"
+    }
+  }
+}

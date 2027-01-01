@@ -1,0 +1,21 @@
+{
+  "id": "MIG-000005",
+  "to": "ELIGIBLE",
+  "attempt": 0,
+  "unresolved": [],
+  "scope": "Per-instance state and postincrement only. The private field is internal to the unit. No external runtime dependencies. Only the tested leaf may proceed. Production workspace search remains separate.",
+  "checks": {
+    "resolvedRuntime": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    },
+    "approvedEquivalents": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    },
+    "phase": {
+      "result": "pass",
+      "artifact": "migration/reports/next-leaves.json"
+    }
+  }
+}

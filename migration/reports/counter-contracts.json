@@ -1,0 +1,63 @@
+{
+  "unit": "MIG-000005",
+  "issue": 23,
+  "as_of": "2027-01-02",
+  "verdict": "Eligible for isolated implementation after PR 22. Production integration remains blocked.",
+  "revisions": {
+    "upstream": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+    "tested_local": "2121d09748288680c0df6e1524aff570e67f19d0",
+    "verified_main": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
+    "comparison": "No differences between tested_local and verified_main in src, crates, build, test/unit, package.json, pnpm-lock.yaml or migration/tools/graph. Upstream src and harness retained."
+  },
+  "dependency_closure": {
+    "symbol": "src/vs/base/common/numbers.ts#Counter",
+    "lines": [32, 38],
+    "blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+    "internal": "getNext reads and increments private _next. Three singleton SCCs form one stateful unit. No essential application runtime dependencies outside the class.",
+    "contract": "One counter per workspace instance. Initialize to positive zero. Return the prior binary64 value and increment synchronously before any await. Cancellations consume IDs. Preserve rounding at 2^53.",
+    "target": "crates/base/common/src/numbers.rs",
+    "consumer": "src/vs/workbench/api/common/extHostWorkspace.ts",
+    "sites": {"type":215, "construct":248, "getNext":869},
+    "paths": [
+      "extHost.api.impl.ts:1231 to findTextInFiles:967 to findTextInFilesBase:869",
+      "extHost.api.impl.ts:1236 to findTextInFiles2:824 to findTextInFilesBase:869",
+      "Register callback at 876, fan out at 893 with shared ID. mainThreadWorkspace.ts:236-246 returns progress by ID to $handleTextSearchResult:970. Delete on success at 900 or error at 909."
+    ]
+  },
+  "compiler": {
+    "api": "6.0.3",
+    "replay": "Run node migration/tools/graph/analyze.cjs separately for the declaration and consumer files.",
+    "declaration_partition": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+    "consumer_partition": "aba53305ed585c6ebe19556809ed63580dd4043d4f0684adf92435a4a8e776de",
+    "verified_input_hashes": [62, 63],
+    "syntax_failures": [0, 0],
+    "uncertain_sites": [0, 407],
+    "follow_up": "Added 193 src/vscode-dts declaration files and extHostTypes/range.ts to the bounded checker in memory. Of 85 remaining flagged sites, none were in findTextInFilesBase or the result handler. The two wrappers had only 17 undefined tokens verified as intrinsic by the checker. Other workspace members and dynamic consumers remain outside this unit."
+  },
+  "reference_tests": {
+    "host": "Linux x86_64, Node 24.24.0, pnpm 12.26.0, isolated worktree",
+    "commands": [
+      "pnpm --filter code-oss-dev --filter './test/unit' install --frozen-lockfile --offline --ignore-scripts",
+      "pnpm --dir build install --frozen-lockfile --offline --ignore-scripts",
+      "GOMAXPROCS=2 pnpm run transpile-client",
+      "pnpm run test-node --run src/vs/workbench/api/test/browser/extHostWorkspace.test.ts --grep findTextInFiles",
+      "pnpm run test-node --run src/vs/workbench/api/test/browser/extHostWorkspace.test.ts --run src/vs/base/test/common/numbers.test.ts"
+    ],
+    "passed_registration_lines": {
+      "findTextInFiles": [1068,1089,1110,1131,1149],
+      "findTextInFiles2": [1173,1194,1215,1236,1254,1276]
+    },
+    "focused": {"search_passed":11, "harness_passed":1, "failed":0},
+    "overlapping_regression": {"workspace_passed":51, "numbers_passed":6, "harness_passed":1, "failed":0}
+  },
+  "observed_routing": {
+    "scope": "Additional inline checks used the original transpiled Counter and ExtHostWorkspace with TestRPCProtocol, controlled $startTextSearch promises and injected progress. No live search provider or Rust code.",
+    "dispatched_ids": [0,1,1,4,5,7],
+    "overlap": "Legacy query 0 overlapped two includes on query 1. Reversed completion retained the shared callback until both calls settled. Results reached only their owners. Unknown and completed IDs were ignored. A second workspace started at +0.",
+    "early_cancel": "Both APIs consumed IDs 2 and 3 without dispatch. Return at 889 precedes cleanup. Callback slots remained after the next event loop turn and after later requests. No progress was delivered after cancellation listeners fired.",
+    "mid_cancel": "ID 4 delivered pre-cancel progress only. Its slot was removed after settlement.",
+    "failure_and_empty": "ID 5 propagated rejection and removed its slot. Empty include list consumed 6 without dispatch and removed its slot. The next dispatch was 7.",
+    "seeded_boundary": "In a fresh workspace, manually seeding _next at 2^53 - 1 produced IDs 9007199254740991, 9007199254740992, 9007199254740992. The third query replaced the second callback. Settling the second removed the third callback."
+  },
+  "handoff": "Preserve instance ownership, fan-out, progress correlation, cancellation ordering and numeric behavior. Track retained callbacks and precision collisions separately as inherited caller risks. No exception granted. Require independent Rust tests, differential verification, coverage and caller integration before replacement."
+}

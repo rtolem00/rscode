@@ -1,0 +1,39 @@
+{
+  "id": "MIG-000005",
+  "to": "PLANNED",
+  "attempt": 0,
+  "issue": 23,
+  "checkoutBase": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c",
+  "assignment": {
+    "agent": "rust_engineer-counter",
+    "branch": "migration/MIG-000005-counter",
+    "worktree": "manual",
+    "paths": [
+      "crates/base/common/src/numbers.rs",
+      "crates/base/common/src/numbers/tests.rs",
+      "crates/base/common/src/numbers/tests/counter.rs",
+      "crates/base/common/tests/counter.rs",
+      "crates/base/common/tests/counter_differential.rs",
+      "migration/tests/MIG-000005",
+      "docs/modules/counter.md"
+    ],
+    "interfaces": [
+      "rscode-base-common/numbers"
+    ]
+  },
+  "coordination": "Prepare tests in a separate test checkout first. Only the supervisor publishes reviewed files. Exclude simultaneous edits to the numeric module.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/23"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/23"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c"
+    }
+  }
+}
