@@ -1,0 +1,27 @@
+{
+  "upstream": "https://github.com/microsoft/vscode",
+  "version": "1.151.1",
+  "tag": "1.151.1",
+  "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "tree": "65972f23f64f43f0ae46115e326491030ebcf334",
+  "release": "https://github.com/microsoft/vscode/releases/tag/1.151.1",
+  "release_id": 488844497,
+  "published_utc": "2026-12-19T06:35:07Z",
+  "draft": false,
+  "prerelease": false,
+  "selection_date": "2027-01-02",
+  "timezone": "Asia/Tokyo",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "license": "MIT",
+  "notices": [
+    "LICENSE.txt",
+    "ThirdPartyNotices.txt"
+  ],
+  "local_anchor": "refs/tags/rscode-baseline/1.151.1",
+  "verification": "GitHub releases/latest, releases list, git/ref/tags/1.151.1, signed Git commit payload, package.json and 22,589 Git blob IDs matched. All checked independently of upstream main.",
+  "history": "Shallow boundary at pinned commit. Preserve parent b2b4521f53c600ebc445f1e4be6b28327c50b1a9 through the upstream fork. No replacement root."
+}
