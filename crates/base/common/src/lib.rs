@@ -3,3 +3,4 @@
 //! Keep this layer independent of the platform, editor and workbench.
 
 pub mod numbers;
+pub mod uint;

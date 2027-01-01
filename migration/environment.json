@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "observed_on": "2027-01-02",
+  "timezone": "Asia/Tokyo",
+  "baseline": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "scope": "Initial managed Linux session. These are observations, not minimum hardware requirements.",
+  "host": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "shell": "Bash 5.2.37",
+    "logical_cpus_visible": 9,
+    "physical_memory_visible_bytes": 10451398656,
+    "swap_bytes": 0,
+    "workspace_disk_bytes": 20957446144,
+    "workspace_free_initial_gib_approx": 18,
+    "workspace_free_at_review_gib_approx": 8.2,
+    "constraints": ["Restricted network", "Socket listen EPERM observed", "Interface enumeration system errors", "No Windows or macOS runner verified"]
+  },
+  "tools": {
+    "git": "2.56.1",
+    "gh": "2.46.0",
+    "codex_cli": "0.172.0-alpha.2",
+    "node": "24.24.0",
+    "node_upstream_minimum_in_24": "24.22.3",
+    "npm": "11.21.3",
+    "pnpm": "12.26.0",
+    "node_gyp": "12.3.0",
+    "typescript_api_locked_alias": "@typescript/typescript6@6.0.2",
+    "typescript_api_observed": "6.0.3",
+    "typescript_native_locked_alias": "typescript@7.1.0-dev.20261105.1",
+    "electron_headers": "43.8.13",
+    "python": "3.12.16",
+    "gcc": "14.2.0",
+    "gnu_ld": "2.44",
+    "rustup": "1.29.4",
+    "rustc": "1.101.0",
+    "cargo": "1.101.0",
+    "rustfmt": "1.12.0-stable",
+    "clippy": "0.1.101",
+    "rust_analyzer": "1.101.0",
+    "llvm": "23.1.8",
+    "llvm_tools_installed": true,
+    "coverage_toolchain": "nightly-2026-12-20",
+    "cargo_llvm_cov": "0.9.4"
+  },
+  "verification": {
+    "rust": "Native library built and tested independently in the verification worktree on Linux, debug and release. See unit-specific evidence.",
+    "node": "Pinned pnpm executed. TypeScript API loaded. Client transpiled. Node suite ran with failures.",
+    "github": "GitHub connector authenticated. Local gh unauthenticated at bootstrap. No hosted runner confirmed.",
+    "agents": "Hosted subagent delegation and separate worktrees exercised. Ten role files parsed as TOML. Standalone Codex custom agent discovery unverified. CLI disabled untrusted project config and reported a read-only filesystem during startup.",
+    "native": "Partial native builds. Debian headers and libraries staged in an isolated sysroot from signed repository metadata. No system settings changed.",
+    "other_tools_unverified": ["cargo-audit", "cargo-deny", "cargo-nextest", "cargo-mutants", "cargo-fuzz", "perf", "gdb", "lldb", "Windows SDK", "macOS SDK", "native application packagers"]
+  },
+  "links": {
+    "upstream_report": "reports/upstream.md",
+    "node_failures": "baseline-exceptions.json",
+    "setup": "../docs/DEVELOPMENT.md",
+    "build": "../docs/BUILD.md"
+  }
+}
