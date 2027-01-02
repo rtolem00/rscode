@@ -348,5 +348,10 @@
     "id": "MIG-000007",
     "to": "PLANNED",
     "evidence": "dabc62fe5295eb63ca16b7a3e8ea65aed332aed9f16e9ec13e2d36567e4b2b27"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "CHARACTERIZED",
+    "evidence": "f225a19ddf8d55324f4295dd2ce48716d1f792ed173f65cbaeaf2861fbab54a5"
   }
 ]
