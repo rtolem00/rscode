@@ -363,5 +363,25 @@
     "id": "MIG-000007",
     "to": "IMPLEMENTING",
     "evidence": "03dd7df1b3e1d12a070607da4b7db7ec838e56fa0e447e1f2a6db20c3e75836b"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "IMPLEMENTED",
+    "evidence": "56917fef342e441e9efc532c61399bbd8bbeae8c530e58663fac81fb14e063f9"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "UNIT_VERIFIED",
+    "evidence": "d1836e41f597347265b5a7b83a517dd3c53af348ed8188d985fd1d32f5f1e8f3"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "INTEGRATING",
+    "evidence": "22455f2fdce0711d4b1d7e19b36300c0a08d5dd5397e902ebe04f818edf8af8a"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "BLOCKED",
+    "evidence": "c11cad4766cd59a7334bc5a477d1069ec9e9cb2f69565792776f94532a31d66b"
   }
 ]

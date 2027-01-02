@@ -1,0 +1,24 @@
+{
+  "id": "MIG-000007",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "152269bc3ccb30cf440d45964cf3ef1c839bb39a",
+  "contracts": [
+    "crates/base/common/tests/moving_average.rs"
+  ],
+  "isolatedIntegration": "migration/reports/coverage/2027-01-02-linux-x86_64-moving-average.json",
+  "oracles": [
+    "migration/tests/MIG-000007/debounce.mjs",
+    "migration/tests/MIG-000007/delay.mjs"
+  ],
+  "differential": {
+    "calls": 8528
+  },
+  "production_integrated": false,
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/moving_average.md"
+    }
+  }
+}

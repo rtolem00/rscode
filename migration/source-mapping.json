@@ -16,7 +16,8 @@
         "MIG-000003",
         "MIG-000004",
         "MIG-000005",
-        "MIG-000006"
+        "MIG-000006",
+        "MIG-000007"
       ]
     },
     {
@@ -98,6 +99,12 @@
     {
       "id": "MIG-000006",
       "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "target": "crates/base/common/src/numbers.rs",
+      "consumer_status": "TypeScript retained"
+    },
+    {
+      "id": "MIG-000007",
+      "source": "src/vs/base/common/numbers.ts#MovingAverage",
       "target": "crates/base/common/src/numbers.rs",
       "consumer_status": "TypeScript retained"
     }

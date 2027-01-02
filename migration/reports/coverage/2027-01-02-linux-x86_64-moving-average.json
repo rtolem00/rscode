@@ -1,0 +1,275 @@
+{
+  "previous_report": "2027-01-02-linux-x86_64-triangle.json",
+  "date": "2027-01-02",
+  "platform": "x86_64-unknown-linux-gnu",
+  "rust": "1.101.0",
+  "node": "24.24.0",
+  "typescript_api": "6.0.3",
+  "coverage_toolchain": "nightly-2026-12-20",
+  "cargo_llvm_cov": "0.9.4",
+  "crate": "rscode-base-common",
+  "implementation": "c22fee06c17229c178c78f5abd4a5de39dbda888",
+  "local_source": "152269bc3ccb30cf440d45964cf3ef1c839bb39a",
+  "crates": "9b089581c022b9c144a934a6d7ec1ccfe7cfdd94",
+  "scope": "Isolated library only. Paired values are covered and instrumented counts. The combined lane includes differential tests. Unit and integration profiles are independent and exclude differential runs.",
+  "suites": {
+    "ut": {
+      "passed": 25,
+      "crate": {
+        "lines": [
+          97,
+          97
+        ],
+        "functions": [
+          16,
+          16
+        ],
+        "branches": [
+          20,
+          20
+        ],
+        "regions": [
+          125,
+          125
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            52,
+            52
+          ],
+          "functions": [
+            10,
+            10
+          ],
+          "branches": [
+            8,
+            8
+          ],
+          "regions": [
+            81,
+            81
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "b105b07a69b52ea9b438dd36599609ad44f4ae0adeb984034e3dd72347448f2b"
+    },
+    "it": {
+      "passed": 12,
+      "crate": {
+        "lines": [
+          97,
+          97
+        ],
+        "functions": [
+          16,
+          16
+        ],
+        "branches": [
+          20,
+          20
+        ],
+        "regions": [
+          125,
+          125
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            52,
+            52
+          ],
+          "functions": [
+            10,
+            10
+          ],
+          "branches": [
+            8,
+            8
+          ],
+          "regions": [
+            81,
+            81
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "16455a636e9aab6a39fb6c70dff1b30025293bf885eb46b5eaf87cc5b9536529"
+    },
+    "combined": {
+      "passed": 45,
+      "crate": {
+        "lines": [
+          97,
+          97
+        ],
+        "functions": [
+          16,
+          16
+        ],
+        "branches": [
+          20,
+          20
+        ],
+        "regions": [
+          125,
+          125
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            52,
+            52
+          ],
+          "functions": [
+            10,
+            10
+          ],
+          "branches": [
+            8,
+            8
+          ],
+          "regions": [
+            81,
+            81
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "6e895bc7aeb7142209ffb72f4a0d8d253cfd6c1c4f79e7a05467f58742823589"
+    }
+  },
+  "contracts": [
+    "Native IDs with original ExtHostWorkspace search callbacks in two workspaces, early cancellation, overlap, fan-out, mid-flight cancellation, rejection and completion",
+    "24 debounce sessions and 7 numeric notebook selections",
+    "28 range scenarios, grid insertion and integer conversion contracts",
+    "Workspace requests spanning the binary32 precision boundary using public counter increments. No public test seed.",
+    "SafeTriangle executes 12 original assertions and 16 additional checks with 69 ordered Rust decisions compared to the pinned helper.",
+    "Debounce tests check 165 updates and 117 reads through both paths, including the original fallback, clamping, truncation and nested instances.",
+    "Fixed durations exercise warmup exclusion and delay arithmetic across 15 original decisions."
+  ],
+  "unverified": [
+    "non-Linux hosts",
+    "live search provider",
+    "application execution",
+    "complete production integration",
+    "Live DOM and hover behavior",
+    "Separate branch instrumentation for the final triangle comparison. Both boolean results checked and the inclusive mutation rejected.",
+    "Live service timing and lifecycle",
+    "Public streams at 2^53 updates. Only private unit and reference seeds exercise that state."
+  ],
+  "tests_revision": "c31689972d76abbe4ce87aa3d636926fc948bc41",
+  "tests_local": "8fbbadd71ba7b487b5b88646ae84de982c12fcae"
+}

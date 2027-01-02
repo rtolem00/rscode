@@ -489,11 +489,74 @@
         "QA found that integration accepted a relaxed bound and both unit and integration accepted a sign-bit test. Added adjacent values and signed-zero cases. All three suites now reject each of nine faults.",
         "Discarded an interim coverage rerun that mixed the 67-call test build with the 69-call input. Reran three clean profiles at the fixed tests revision."
       ]
+    },
+    {
+      "id": "MIG-000007",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/numbers.ts",
+      "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+      "scope": "MovingAverage class, both fields, update and value getter",
+      "target": "crates/base/common/src/numbers.rs",
+      "target_blob": "7737e6f2ef97f1e7141d7d86ae68f8df310fc824",
+      "owner": "base/common",
+      "assigned_role": "rust_engineer",
+      "branch": "migration/MIG-000007-moving-average",
+      "issue": 28,
+      "pr": 30,
+      "remote_commit": "c22fee06c17229c178c78f5abd4a5de39dbda888",
+      "local_commit": "152269bc3ccb30cf440d45964cf3ef1c839bb39a",
+      "tests_revision": "c31689972d76abbe4ce87aa3d636926fc948bc41",
+      "tests_local": "8fbbadd71ba7b487b5b88646ae84de982c12fcae",
+      "graph": {
+        "fingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+        "report": "migration/reports/after-counter.json",
+        "direct_module_importers": 60,
+        "call_sites": 6,
+        "getter_reads": 3,
+        "direct_caller_files": 2,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/numbers.ts#MovingAverage",
+            "score": 10
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/moving_average.md",
+      "test_mapping": "migration/tests/MIG-000007/README.md",
+      "unit_test": "crates/base/common/src/numbers/tests/moving_average.rs",
+      "integration_test": "crates/base/common/tests/moving_average.rs",
+      "differential_test": "crates/base/common/tests/moving_average_differential.rs",
+      "linux": {
+        "unit_passed": 5,
+        "integration_passed": 2,
+        "debounce_calls": 282,
+        "delay_decisions": 15,
+        "differential_cases_passed": 8528,
+        "docs_passed": 1,
+        "outline_regressions": 8,
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-moving-average.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "Running mean, order and rounding effects, reference harnesses and native handoff conditions",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "The original feature debounce service and duration loop still call TypeScript. One test runs the original feature service with controlled models. The other isolates the original arithmetic from timers and I/O.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": [
+        "A reciprocal substitution survived unit and integration tests and a flush-to-zero substitution survived integration. Added a four-sample case and subnormal input. Both faults failed in all suites on recheck.",
+        "The indirect outline test first lacked Sinon. Verified the 15 locked packages in isolation, then used the ESM export to preserve named imports and ran all eight cases."
+      ]
     }
   ],
   "production_migrations": 0,
-  "merged_prs": 12,
+  "merged_prs": 13,
   "runtime_bridges": 0,
   "active_reservations": {},
-  "merges_verified_through": "41dfcaab72212a9044959383234d77f8f090a73b"
+  "merges_verified_through": "5c16a481280a6d868c3cabc02b2dfbe8db964fda"
 }
