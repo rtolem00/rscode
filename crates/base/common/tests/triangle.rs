@@ -36,6 +36,6 @@ fn safe_triangle_routes_original_and_wrapped_corners_through_rust() {
             '0'
         });
     }
-    assert_eq!(answers.len(), 67);
-    assert_eq!(consumer(Some(&answers)).trim(), "verified 67");
+    assert_eq!(answers.len(), 69);
+    assert_eq!(consumer(Some(&answers)).trim(), "verified 69");
 }

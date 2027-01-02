@@ -32,6 +32,13 @@ fn membership_depends_on_which_vertex_comes_first() {
 }
 
 #[test]
+fn includes_negative_zero_in_either_barycentric_coordinate() {
+    let vertices = [A, [-1.0, -1.0], [0.0, -1.0]];
+    assert!(contains([0.0, 0.0], vertices));
+    assert!(contains([-0.0, 0.0], vertices));
+}
+
+#[test]
 fn rounds_the_reciprocal_before_multiplication_and_sum_before_comparison() {
     // Each half is computed as 392 * (1 / 784), just below 0.5.
     assert!(contains([1.0, 7.0], [A, [2.0, 0.0], [0.0, 14.0]]));

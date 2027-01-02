@@ -84,6 +84,12 @@ assert.equal(check(unitBox, [0.5, 0.5], true).length, 1);
 assert.equal(check(unitBox, [0.5, 1 - step], true).length, 1);
 assert.equal(check(unitBox, [0.5, 1], true).length, 2);
 
+// Both signed zeros compare equal to zero. Each sign reaches a different
+// barycentric coordinate through the original first corner pair.
+for (const x of [0, -0]) {
+	assert.equal(check([-1, 0, -1, 0], [x, 0], true).length, 1);
+}
+
 if (answers !== undefined) {
 	assert.equal(answers.length, calls.length);
 	console.log('verified', calls.length);
