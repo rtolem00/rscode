@@ -73,6 +73,17 @@ check([10, 20, 10, 20], [0, 0], true);
 assert.equal(check([10, 20, 10, 20], [10, 10], true).length, 2);
 check([10, 20, 10, 20], [10, 20], false);
 
+// Moving one binary64 step can cross a strict edge or move a hit to a
+// different pair. A tolerance would also swallow the two exterior points.
+const unitBox = [0, 1, 1, 2];
+const step = 2 ** -53;
+assert.equal(check(unitBox, [-step, 0.5], false).length, 4);
+assert.equal(check(unitBox, [0, 0.5], true).length, 1);
+assert.equal(check(unitBox, [0.5, 0.5 - step], false).length, 4);
+assert.equal(check(unitBox, [0.5, 0.5], true).length, 1);
+assert.equal(check(unitBox, [0.5, 1 - step], true).length, 1);
+assert.equal(check(unitBox, [0.5, 1], true).length, 2);
+
 if (answers !== undefined) {
 	assert.equal(answers.length, calls.length);
 	console.log('verified', calls.length);
