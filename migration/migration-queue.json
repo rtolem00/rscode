@@ -91,5 +91,25 @@
       "score": 27,
       "eligibility": "BLOCKED"
     }
-  ]
+  ],
+  "public_verification": {
+    "roadmap": "ROADMAP.md",
+    "series": "Where the Port Breaks",
+    "lead": "Ricardo Toledo",
+    "owner": "documentation_engineer",
+    "reviewer": "independent_qa",
+    "tracker": 26,
+    "first_entry": {
+      "source_unit": "MIG-000005",
+      "reference": "9198aefe9c5fb4883668f7f41fd7db2e584ea33d",
+      "path": "docs/where-the-port-breaks-01.md"
+    },
+    "next_entry": {
+      "source_unit": "MIG-000006",
+      "issue": 25,
+      "question": "Does rotating the vertex order change membership for the same point on an edge?",
+      "requires": "Recheck original tests and ordered vertices. Compare with an independently reviewed Rust implementation before claiming parity. No GUI claim."
+    },
+    "review": "At each monthly review, record distinct external reruns, confirmed counterexamples, linked corrections and independent reuse in #26. Keep separate from eligibility and production state."
+  }
 }

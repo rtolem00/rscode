@@ -2,6 +2,8 @@
 
 Start with [onboarding](docs/ONBOARDING.md), [agent responsibilities](AGENTS.md) and the [verification policy](docs/TESTING.md). Work in an isolated checkout from the current approved base. Target rtolem00/rscode, keep the upstream remote read-only, and attach test evidence and blocker status to the linked issue and PR. Never send a migration PR to the parent repository.
 
+A useful first contribution is an independent [request ID replay](docs/where-the-port-breaks-01.md). Report the exact revision, platform, command and result in [#26](https://github.com/rtolem00/rscode/issues/26). A smallest failing example is particularly helpful. Keep security concerns and personal information out of public issues. See [security guidance](docs/SECURITY.md).
+
 The upstream contribution guide follows for reference. Its issue routing and project-specific governance apply to the upstream project.
 
 ---

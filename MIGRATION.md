@@ -1,8 +1,12 @@
 # RS Code migration status · 2 January 2027
 
-**Five Rust units have passed isolated Linux checks. Zero production units have migrated.** The reference editor still calls TypeScript. No RS Code binary or hybrid build has been published. The [merge ledger](migration/reports/revisions.json) records ten prior development merges through [5443e6a](https://github.com/rtolem00/rscode/commit/5443e6adcef30e1e9ea6eeac7146661f6be6cd7c). Check [PR 24](https://github.com/rtolem00/rscode/pull/24) for the result of this revision.
+**Five Rust units have passed isolated Linux checks. Zero production units have migrated.** The reference editor still calls TypeScript. No RS Code binary or hybrid build has been published. The [merge ledger](migration/reports/revisions.json) covers ten development merges through 5443e6a. [PR 24](https://github.com/rtolem00/rscode/pull/24) subsequently merged as [9198aef](https://github.com/rtolem00/rscode/commit/9198aefe9c5fb4883668f7f41fd7db2e584ea33d). The machine counts are dated snapshots.
 
 [Engineering milestone](https://github.com/rtolem00/rscode/milestone/1) · [Pull requests](https://github.com/rtolem00/rscode/pulls) · [Machine status](migration/reports/status.json) · [Next assignments](migration/migration-queue.json) · [Resume](docs/ONBOARDING.md)
+
+## Public verification
+
+The [roadmap](ROADMAP.md) pairs each engineering stage with a reproducible example. Start with [the counter experiment](docs/where-the-port-breaks-01.md). [Issue 26](https://github.com/rtolem00/rscode/issues/26) collects independent runs, challenges and corrections. No external result changes migration state. The next example depends on the arithmetic review in #25.
 
 ## Reference and progress
 
