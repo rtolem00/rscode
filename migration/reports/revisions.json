@@ -141,11 +141,20 @@
       "issue": 25,
       "tree": "a7ae46c613081a5c66bf409b7741eba08b55a6b3",
       "scope": "Final signed-zero and near-edge tests before the evidence commit"
+    },
+    {
+      "branch": "migration/MIG-000007-moving-average",
+      "local": "8fbbadd71ba7b487b5b88646ae84de982c12fcae",
+      "remote": "c31689972d76abbe4ce87aa3d636926fc948bc41",
+      "pr": 30,
+      "issue": 28,
+      "tree": "fd8cc54be11cd8dd89806a5d028ba14f1f1ee7a7",
+      "scope": "Final reciprocal and subnormal tests before the evidence commit"
     }
   ],
   "history": "Branch data records the original review revisions. Development merge receipts record the actual base and final heads, including reservation fixes and module declaration reconciliation. The verified tree is the object tested locally. Review archives are closed without merge and retained. No production replacement.",
   "historical_checkpoint": "f950db5370fb022de8ba7a0d9427f3364b41b831",
-  "verified_through": "41dfcaab72212a9044959383234d77f8f090a73b",
+  "verified_through": "5c16a481280a6d868c3cabc02b2dfbe8db964fda",
   "review_archives": [
     15,
     18,
@@ -246,6 +255,14 @@
       "head": "2628ff9f61b624fa4ccef497ea54defc54088dab",
       "tree": "dac559db5aa4f67b476b470392dea4a2ecd37d2e",
       "merged": "41dfcaab72212a9044959383234d77f8f090a73b",
+      "verified_after_merge": true
+    },
+    {
+      "pr": 29,
+      "base": "41dfcaab72212a9044959383234d77f8f090a73b",
+      "head": "08d9d747bb8115260bb3b1710f433d5bbd270de5",
+      "tree": "aa6e912d032450f839f61f2313af2320143f8ad5",
+      "merged": "5c16a481280a6d868c3cabc02b2dfbe8db964fda",
       "verified_after_merge": true
     }
   ],

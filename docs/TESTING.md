@@ -16,6 +16,7 @@ cargo test --workspace --locked
 cargo test --workspace --locked --release
 RUSTDOCFLAGS='-D warnings' cargo doc --workspace --locked --no-deps
 node --test migration/tests/*/upstream.test.mjs
+node --test migration/tests/MIG-000007/outline.test.mjs
 ```
 
 | Unit | Contract and test evidence |
@@ -26,6 +27,7 @@ node --test migration/tests/*/upstream.test.mjs
 | MIG-000004 | [Numeric bounds](../migration/tests/MIG-000004/README.md) cover ordered binary64 operations, real debounce sessions and notebook range contracts. |
 | MIG-000005 | [Counter](../migration/tests/MIG-000005/README.md) verifies per-workspace identifiers and request routing through the upstream search handlers. |
 | MIG-000006 | [Triangle membership](../migration/tests/MIG-000006/README.md) checks ordered vertices and replays native decisions through the original SafeTriangle consumer. |
+| MIG-000007 | [Running mean](../migration/tests/MIG-000007/README.md) verifies both debounce defaults and the duration calculation. Run the separate outline tests with the locked Sinon dependency. |
 
 Run the independent [native coverage checks](COVERAGE.md) separately. Compare a new regression run with the same platform, harness and original test IDs. Investigate every new or worsened failure. Keep the [baseline exceptions](../migration/baseline-exceptions.json) open until their causes are established. Isolated success cannot justify suppressing a suite failure.
 

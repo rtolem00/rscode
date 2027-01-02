@@ -1,0 +1,79 @@
+{
+  "id": "MIG-000007",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "base": "5c16a481280a6d868c3cabc02b2dfbe8db964fda",
+  "partition": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+  "sourceBlob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "replay": "df0811af7dd4e363ff78628b13faabf74fefd8f16fc3cf188992b4488dab348e",
+  "symbols": [
+    "src/vs/base/common/numbers.ts#MovingAverage",
+    "src/vs/base/common/numbers.ts#MovingAverage._n",
+    "src/vs/base/common/numbers.ts#MovingAverage._val",
+    "src/vs/base/common/numbers.ts#MovingAverage.update",
+    "src/vs/base/common/numbers.ts#MovingAverage.value"
+  ],
+  "candidate": {
+    "rank": 3,
+    "symbol": "MovingAverage",
+    "lines": [
+      40,
+      54
+    ],
+    "complexity": 5,
+    "effects": [
+      "write"
+    ],
+    "score": 10,
+    "runtime_application_dependencies": [],
+    "eligibility": "Isolated class including both fields, update and getter",
+    "production_calls": 6,
+    "getter_reads": 3,
+    "direct_files": 2,
+    "tests": [],
+    "test_calls": 0,
+    "callers": [
+      "src/vs/editor/common/services/languageFeatureDebounce.ts:101,103,105 and 157,159,161",
+      "src/vs/workbench/api/node/extHostTunnelService.ts:217,227,233"
+    ],
+    "contract": "Start with +0 and n=1. Add (input - value) / n before incrementing the binary64 counter. Preserve overflow, nonfinite propagation and loss of counter precision at 2^53.",
+    "observed": {
+      "inputs": [
+        1,
+        3,
+        8,
+        "Infinity",
+        "Infinity"
+      ],
+      "updates": [
+        1,
+        2,
+        4,
+        "Infinity",
+        "NaN"
+      ]
+    },
+    "next": "Compare each update and getter across independent instances. Exercise both debounce aggregations and the default integer coercion. Use recorded durations for the tunnel delay calculation at line 241, excluding the first four samples."
+  },
+  "scope": "Class including both fields, update and getter. Internal state only. Static consumer analysis. Indirect test discovery remains partial.",
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/28#issuecomment-8301820782"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "migration/migration-queue.json"
+    }
+  }
+}

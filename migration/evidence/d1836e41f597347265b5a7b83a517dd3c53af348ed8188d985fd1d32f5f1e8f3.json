@@ -1,0 +1,37 @@
+{
+  "id": "MIG-000007",
+  "to": "UNIT_VERIFIED",
+  "attempt": 0,
+  "revision": "152269bc3ccb30cf440d45964cf3ef1c839bb39a",
+  "suite": "UNIT",
+  "coverage": {
+    "lines": {
+      "covered": 97,
+      "total": 97
+    },
+    "functions": {
+      "covered": 16,
+      "total": 16
+    },
+    "branches": {
+      "covered": 20,
+      "total": 20
+    },
+    "regions": {
+      "covered": 125,
+      "total": 125
+    }
+  },
+  "tests": 5,
+  "crate_tests": 25,
+  "checks": {
+    "unitTests": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests/moving_average.rs"
+    },
+    "unitCoverage": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-moving-average.json"
+    }
+  }
+}

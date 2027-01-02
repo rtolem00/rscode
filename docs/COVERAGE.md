@@ -1,17 +1,17 @@
 # Native coverage and parity
 
-The Linux x86-64 development check covers three modules in `rscode-base-common`. The measured code contains thirteen handwritten functions. The public constants have no executable counters and are checked by value. The crate root only declares modules. Each independent suite must cover every measurable production line, function and branch outcome. The combined run is supplementary.
+The Linux x86-64 development check covers three modules in `rscode-base-common`. The measured code contains sixteen handwritten functions. The public constants have no executable counters and are checked by value. The crate root only declares modules. Each independent suite must cover every measurable production line, function and branch outcome. The combined run is supplementary.
 
 | Suite | Tests | Lines | Functions | Branch outcomes | Regions |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Unit | 20 | 83/83 | 13/13 | 20/20 | 113/113 |
-| Integration | 10 | 83/83 | 13/13 | 20/20 | 113/113 |
-| Combined including differential | 37 | 83/83 | 13/13 | 20/20 | 113/113 |
+| Unit | 25 | 97/97 | 16/16 | 20/20 | 125/125 |
+| Integration | 12 | 97/97 | 16/16 | 20/20 | 125/125 |
+| Combined including differential | 45 | 97/97 | 16/16 | 20/20 | 125/125 |
 
 | Module | Lines | Functions | Branch outcomes | Regions |
 | --- | ---: | ---: | ---: | ---: |
 | [uint](modules/uint.md) | 9/9 | 2/2 | 2/2 | 10/10 |
-| [numbers](modules/clamp.md) | 38/38 | 7/7 | 8/8 | 69/69 |
+| [numbers](modules/clamp.md) | 52/52 | 10/10 | 8/8 | 81/81 |
 | [range](modules/range.md) | 36/36 | 4/4 | 10/10 | 34/34 |
 
 ## Reproduce locally
@@ -25,7 +25,7 @@ echo "Local coverage in $out"
 for suite in ut it combined; do
   case "$suite" in
     ut) args=(--lib) ;;
-    it) args=(--test uint --test rot --test range --test clamp --test counter --test triangle) ;;
+    it) args=(--test uint --test rot --test range --test clamp --test counter --test triangle --test moving_average) ;;
     combined) args=(--lib --tests) ;;
   esac
   cargo +nightly-2026-12-20 llvm-cov clean --workspace
@@ -34,7 +34,7 @@ for suite in ut it combined; do
   python3 - "$out/$suite.json" <<'PYTHON'
 import json, pathlib, sys
 data = json.loads(pathlib.Path(sys.argv[1]).read_text())["data"][0]
-expected = {"uint.rs": (9, 2, 2, 10), "numbers.rs": (38, 7, 8, 69), "range.rs": (36, 4, 10, 34)}
+expected = {"uint.rs": (9, 2, 2, 10), "numbers.rs": (52, 10, 8, 81), "range.rs": (36, 4, 10, 34)}
 metrics = ("lines", "functions", "branches", "regions")
 seen = set()
 for record in data["files"]:
@@ -71,11 +71,13 @@ The source filter covers the current dedicated test paths under tests/ and the m
 | MIG-000004 | Notebook selection on a native slice compared with seven numeric ranges | Inverted or clipped ranges, plus two upstream nullish checks |
 | MIG-000005 | Native IDs route progress through workspace search handlers both from zero and across 2^24 | Early cancellation, failure, shared include IDs, out-of-order completion and workspace isolation |
 | MIG-000006 | Replay 69 native decisions through the original SafeTriangle loop, including its final corner pair | Signed zero, one-step boundary changes, wrapped corners, degeneracy, nonfinite inputs and reciprocal rounding |
+| MIG-000007 | Both debounce default paths across 117 streams with 282 requests | Truncation, reciprocal rounding, nonfinite values, subnormal loss, missing and surplus responses |
+| MIG-000007 | Two duration sequences produce 15 delay decisions | Warmup exclusion, fractional intervals, resets and the 2,000 ms floor |
 
-[Counter](modules/counter.md) adds two measured functions to numbers.rs. The signed-zero and NaN helpers contribute four measured outcomes. The two short-circuit guards in [triangle membership](modules/triangle.md) contribute four more. LLVM reports no separate branch counter for the returned strict comparison. Both results are checked, including a mutation to an inclusive comparison. See the [profile summary](../migration/reports/coverage/2027-01-02-linux-x86_64-triangle.json). The independent [workspace reference run](../migration/reports/counter-contracts.json) covers 51 workspace tests including all eleven search cases.
+[Counter](modules/counter.md) adds two measured functions to numbers.rs. The signed-zero and NaN helpers contribute four measured outcomes. The two short-circuit guards in [triangle membership](modules/triangle.md) contribute four more. LLVM reports no separate branch counter for the returned strict comparison. Both results are checked, including a mutation to an inclusive comparison. The [running mean](modules/moving_average.md) adds three functions with no measured branches. Its private 2^53 seed is checked only by unit tests. The two consumer tests reach all of its executable lines. See the [profile summary](../migration/reports/coverage/2027-01-02-linux-x86_64-moving-average.json). The independent [workspace reference run](../migration/reports/counter-contracts.json) covers 51 workspace tests including all eleven search cases.
 
 The shared minimum and maximum helpers moved to numbers.rs with the same branch logic. Rotation itself still has no instrumented branch. The changed denominators reflect this move and the added clamp function. See [the numeric contract](modules/clamp.md).
 
-The independent integration run requires all ten test names. The range integration test exercises four boundaries through 28 scenarios. Its row checks exercise the ordering of list operations. Browser DOM behavior remains unverified. The 45,122 differential comparisons, 86 original regression tests and seven doctests are additional evidence. Production callers still execute TypeScript. A passing coverage gate cannot establish production integration, performance parity or final migration status.
+The independent integration run requires all twelve test names. The range integration test exercises four boundaries through 28 scenarios. Its row checks exercise the ordering of list operations. Browser DOM behavior remains unverified. The 53,650 differential comparisons, 86 focused regressions, eight outline regressions and eight doctests are additional evidence. Production callers still execute TypeScript. A passing coverage gate cannot establish production integration, performance parity or final migration status.
 
 For each reviewed revision, record the platform, exact tree, test counts, denominators, missing lines and contract evidence alongside earlier results. Review material changes per module. The measurements above refer only to the isolated development library on Linux.

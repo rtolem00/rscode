@@ -9,21 +9,22 @@
     "MIG-000003",
     "MIG-000004",
     "MIG-000005",
-    "MIG-000006"
+    "MIG-000006",
+    "MIG-000007"
   ],
   "next": [
     {
-      "task": "Revalidate the online mean and its two consumer files",
+      "task": "Review exact numeric formatting and revalidate all token-count callers",
       "owner": "dependency_analyzer",
-      "source": "src/vs/base/common/numbers.ts#MovingAverage",
-      "requires": "Verify #29 and replay the input hashes and symbol graph before assigning shared paths.",
-      "action": "Capture both debounce aggregations and tunnel delay with recorded durations. Preserve update order, binary64 state and integer coercion.",
+      "source": "src/vs/base/common/numbers.ts#formatTokenCount",
+      "requires": "Verify #30, replay the graph and check ECMAScript string conversion before assigning shared paths.",
+      "action": "Check all 14 original assertions, transition points, exponential output and nonfinite numbers. Verify nonvisual consumer messages and preserve the original UI.",
       "analysis": "migration/reports/after-counter.json",
-      "issue": 28,
-      "id": "MIG-000007",
+      "issue": 31,
+      "id": "MIG-000008",
       "related_tests": {
-        "direct": [],
-        "scope": "No direct mean assertions found. Inspect indirect coverage and preserve the original numbers suite."
+        "direct": "src/vs/base/test/common/numbers.test.ts:32,43,50",
+        "assertions": 14
       }
     },
     {
@@ -61,26 +62,20 @@
   ],
   "ranked_follow_up": [
     {
-      "symbol": "MovingAverage",
-      "rank": 1,
-      "score": 10,
-      "eligibility": "Isolated class including both fields, update and getter"
-    },
-    {
       "symbol": "formatTokenCount",
-      "rank": 2,
+      "rank": 1,
       "score": 10,
       "eligibility": "Isolated formatter with ECMAScript number conversion parity required"
     },
     {
       "symbol": "SlidingWindowAverage",
-      "rank": 3,
+      "rank": 2,
       "score": 25,
       "eligibility": "Review array capacity, allocation errors and cache behavior before assigning the entire class"
     },
     {
       "symbol": "randomChance",
-      "rank": 4,
+      "rank": 3,
       "score": 27,
       "eligibility": "BLOCKED"
     }
@@ -105,7 +100,14 @@
       "engineering_evidence": "docs/modules/triangle.md",
       "review": "Isolated arithmetic verified in PR 29. Personal communications require owner approval."
     },
-    "review": "At each monthly review, record distinct external reruns, confirmed counterexamples, linked corrections and independent reuse in #26. Keep separate from eligibility and production state."
+    "review": "At each monthly review, record distinct external reruns, confirmed counterexamples, linked corrections and independent reuse in #26. Keep separate from eligibility and production state.",
+    "following_entry": {
+      "source_unit": "MIG-000007",
+      "issue": 28,
+      "question": "How can the same six durations give defaults of 122 and 121 milliseconds?",
+      "engineering_evidence": "docs/modules/moving_average.md",
+      "review": "Synthetic durations. No measured latency or production claim. Personal communications require owner approval."
+    }
   },
   "tie_break": "Equal score 10 and no production unlocks. MovingAverage has a directly testable arithmetic and state contract. Exact ECMAScript string conversion for formatTokenCount requires a separate review."
 }

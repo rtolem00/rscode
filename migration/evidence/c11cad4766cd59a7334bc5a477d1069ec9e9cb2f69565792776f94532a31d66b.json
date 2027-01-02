@@ -1,0 +1,11 @@
+{
+  "id": "MIG-000007",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "152269bc3ccb30cf440d45964cf3ef1c839bb39a",
+  "reason": "The original feature debounce service and duration loop still call TypeScript. One test runs the original feature service with controlled models. The other isolates the original arithmetic from timers and I/O.",
+  "artifact": "docs/modules/moving_average.md",
+  "recovery": "Resume when both native service consumers can run with verified lifecycle and platform tests.",
+  "issue": "https://github.com/rtolem00/rscode/issues/28",
+  "legacyRetained": true
+}

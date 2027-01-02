@@ -1,0 +1,39 @@
+{
+  "id": "MIG-000007",
+  "to": "PLANNED",
+  "attempt": 0,
+  "issue": 28,
+  "checkoutBase": "5c16a481280a6d868c3cabc02b2dfbe8db964fda",
+  "assignment": {
+    "agent": "rust_engineer-mean",
+    "branch": "migration/MIG-000007-moving-average",
+    "worktree": "mean",
+    "paths": [
+      "crates/base/common/src/numbers.rs",
+      "crates/base/common/src/numbers/tests.rs",
+      "crates/base/common/src/numbers/tests/moving_average.rs",
+      "crates/base/common/tests/moving_average.rs",
+      "crates/base/common/tests/moving_average_differential.rs",
+      "migration/tests/MIG-000007",
+      "docs/modules/moving_average.md"
+    ],
+    "interfaces": [
+      "rscode-base-common/numbers"
+    ]
+  },
+  "coordination": "Supervisor owns shared files. Test engineer prepares oracle, unit and differential cases in mean-tests. Integration engineer prepares debounce tests in mean-consumer. Production implementation follows characterization. No parallel changes to shared files.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/28"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/28#issuecomment-8301820782"
+    }
+  }
+}

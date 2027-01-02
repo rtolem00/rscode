@@ -1,0 +1,19 @@
+{
+  "id": "MIG-000007",
+  "to": "IMPLEMENTED",
+  "attempt": 0,
+  "revision": "152269bc3ccb30cf440d45964cf3ef1c839bb39a",
+  "remote": "c22fee06c17229c178c78f5abd4a5de39dbda888",
+  "crateTree": "cb66226771ec246b9e5be4f08d8404957abbb426",
+  "tests_revision": "c31689972d76abbe4ce87aa3d636926fc948bc41",
+  "checks": {
+    "rustBuild": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-moving-average.json"
+    },
+    "implementationCommit": {
+      "result": "pass",
+      "artifact": "c22fee06c17229c178c78f5abd4a5de39dbda888"
+    }
+  }
+}

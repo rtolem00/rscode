@@ -23,6 +23,10 @@
     "MIG-000006": [
       "SafeTriangle.contains still calls the TypeScript helper. The isolated test replays native decisions through the original class with a fake element. Live DOM interaction and native callers are unverified.",
       "Windows, macOS and full application parity unverified"
+    ],
+    "MIG-000007": [
+      "The original feature debounce service and duration loop still call TypeScript. One test runs the original feature service with controlled models. The other isolates the original arithmetic from timers and I/O.",
+      "Windows, macOS and full application parity unverified"
     ]
   },
   "dependent": "Do not consider an isolated library an integrated prerequisite.",

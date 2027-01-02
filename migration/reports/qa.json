@@ -9,7 +9,8 @@
     18,
     22,
     24,
-    29
+    29,
+    30
   ],
   "evidence": [
     {
@@ -202,6 +203,53 @@
       "independent_recheck": "All nine modified debug builds compiled. Each failed independently in all three test suites. The production implementation was unchanged throughout the test corrections.",
       "limits": [
         "SafeTriangle.contains still calls the TypeScript helper. The isolated test replays native decisions through the original class with a fake element. Live DOM interaction and native callers are unverified.",
+        "Windows, macOS and full application parity unverified"
+      ]
+    },
+    {
+      "ids": [
+        "MIG-000007"
+      ],
+      "pr": 30,
+      "revision": "c31689972d76abbe4ce87aa3d636926fc948bc41",
+      "local": "8fbbadd71ba7b487b5b88646ae84de982c12fcae",
+      "production_unchanged": true,
+      "coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-moving-average.json",
+      "checks": [
+        "Five unit tests, two consumer tests, one live differential test and the API doctest.",
+        "Supervisor confirmed all eight original outline tests separately under Node.",
+        "Independent unit and integration profiles measured all 97 lines, 16 functions and 20 measurable branch outcomes in the crate. No conditional branch is instrumented in the mean."
+      ],
+      "initial_revision": "c22fee06c17229c178c78f5abd4a5de39dbda888",
+      "initial_detected_of_nine": {
+        "unit": 8,
+        "integration": 7,
+        "differential": 9
+      },
+      "detected_in_all_initial_suites": [
+        "weighted sum reassociation",
+        "skip NaN",
+        "initialize to negative zero",
+        "preincrement divisor",
+        "omit increment",
+        "return prior value",
+        "binary32 getter"
+      ],
+      "rechecked_on_final_tests": [
+        {
+          "fault": "rounded reciprocal",
+          "consumer_index_zero_based": 196,
+          "differential_row": 76
+        },
+        {
+          "fault": "flush subnormal to zero",
+          "consumer_index_zero_based": 242,
+          "differential_row": 32
+        }
+      ],
+      "independent_recheck": "Both previously surviving faults failed each of the three suites on the final test revision. The other seven were tested on the initial revision. The original service changed its default from 114 to 113 for a reciprocal substitution.",
+      "limits": [
+        "The original feature debounce service and duration loop still call TypeScript. One test runs the original feature service with controlled models. The other isolates the original arithmetic from timers and I/O.",
         "Windows, macOS and full application parity unverified"
       ]
     }

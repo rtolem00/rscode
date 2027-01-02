@@ -1,0 +1,33 @@
+{
+  "id": "MIG-000007",
+  "to": "CHARACTERIZED",
+  "attempt": 0,
+  "scope": "Pinned Code - OSS 1.151.1 class, both original debounce aggregations and the original warmup and delay arithmetic on fixed inputs.",
+  "golden_sha256": "77da37ac1c74e03f52a5fce0bb5853f1618c22fac1639bb74e1612e240a4f06a",
+  "direct_rows": 48,
+  "differential_rows": 8528,
+  "differential_sha256": "f58766de4d85e8608c589172d1543645e754c4be349a8f2d19354f063e414857",
+  "consumer": {
+    "debounce": "migration/tests/MIG-000007/debounce.mjs",
+    "instances": 89,
+    "updates": 125,
+    "reads": 89,
+    "delay": "migration/tests/MIG-000007/delay.mjs",
+    "delays": 15
+  },
+  "observations": [
+    "Order-sensitive means 122 and 121.99999999999999 yield integer defaults of 122 and 121 ms",
+    "The original delay ignores the first four durations and uses a 2000 ms floor.",
+    "The private binary64 counter stalls at 2^53."
+  ],
+  "checks": {
+    "upstreamOracle": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000007/oracle.mjs"
+    },
+    "boundaryCases": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000007/characterization.txt"
+    }
+  }
+}
