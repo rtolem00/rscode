@@ -1,0 +1,81 @@
+{
+  "id": "MIG-000006",
+  "to": "ANALYZED",
+  "attempt": 0,
+  "dependencies": [],
+  "surface": "nonvisual",
+  "base": "41dfcaab72212a9044959383234d77f8f090a73b",
+  "partition": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+  "sourceBlob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+  "replay": "df0811af7dd4e363ff78628b13faabf74fefd8f16fc3cf188992b4488dab348e",
+  "candidate": {
+    "id": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+    "kind": "function",
+    "at": [
+      92,
+      1
+    ],
+    "complexity": 3,
+    "effects": [],
+    "runtime": [],
+    "review": false,
+    "score": 3
+  },
+  "callers": [
+    {
+      "from": "src/vs/base/browser/dom.ts#SafeTriangle.contains",
+      "to": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "kind": "call",
+      "at": [
+        2734,
+        8
+      ]
+    },
+    {
+      "from": "src/vs/base/test/common/numbers.test.ts#result",
+      "to": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "kind": "call",
+      "at": [
+        14,
+        18
+      ]
+    },
+    {
+      "from": "src/vs/base/test/common/numbers.test.ts#result",
+      "to": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "kind": "call",
+      "at": [
+        19,
+        18
+      ]
+    },
+    {
+      "from": "src/vs/base/test/common/numbers.test.ts#result",
+      "to": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "kind": "call",
+      "at": [
+        24,
+        18
+      ]
+    }
+  ],
+  "scope": "Focused static closure. No claim about dynamically computed callers.",
+  "checks": {
+    "closure": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "callers": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "testMapping": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/25#issuecomment-8300508431"
+    },
+    "ranking": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    }
+  }
+}

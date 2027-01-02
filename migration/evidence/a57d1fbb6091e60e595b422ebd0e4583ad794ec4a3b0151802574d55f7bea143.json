@@ -1,0 +1,21 @@
+{
+  "id": "MIG-000006",
+  "to": "ELIGIBLE",
+  "attempt": 0,
+  "unresolved": [],
+  "scope": "Standalone triangle arithmetic. Preserve binary64, evaluation order and strict third edge. No GUI changes, no application handoff.",
+  "checks": {
+    "resolvedRuntime": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "approvedEquivalents": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "phase": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    }
+  }
+}

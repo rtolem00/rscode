@@ -1,0 +1,39 @@
+{
+  "id": "MIG-000006",
+  "to": "PLANNED",
+  "attempt": 0,
+  "issue": 25,
+  "checkoutBase": "41dfcaab72212a9044959383234d77f8f090a73b",
+  "assignment": {
+    "agent": "rust_engineer-triangle",
+    "branch": "migration/MIG-000006-triangle",
+    "worktree": "triangle",
+    "paths": [
+      "crates/base/common/src/numbers.rs",
+      "crates/base/common/src/numbers/tests.rs",
+      "crates/base/common/src/numbers/tests/triangle.rs",
+      "crates/base/common/tests/triangle.rs",
+      "crates/base/common/tests/triangle_differential.rs",
+      "migration/tests/MIG-000006",
+      "docs/modules/triangle.md"
+    ],
+    "interfaces": [
+      "rscode-base-common/numbers"
+    ]
+  },
+  "coordination": "Supervisor serializes test and implementation work. The test engineer prepares fixtures and tests in triangle-tests before the implementation starts. Only the supervisor publishes and updates shared state.",
+  "checks": {
+    "scope": {
+      "result": "pass",
+      "artifact": "migration/reports/after-counter.json"
+    },
+    "issueStatus": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/25"
+    },
+    "isolatedCheckout": {
+      "result": "pass",
+      "artifact": "https://github.com/rtolem00/rscode/issues/25#issuecomment-8300508431"
+    }
+  }
+}
