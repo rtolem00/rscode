@@ -19,6 +19,10 @@
     "MIG-000005": [
       "The original ExtHostWorkspace still assigns search IDs and routes callbacks in TypeScript. The isolated test controls the search transport. Production handoff is unverified.",
       "Windows, macOS and full application parity unverified"
+    ],
+    "MIG-000006": [
+      "SafeTriangle.contains still calls the TypeScript helper. The isolated test replays native decisions through the original class with a fake element. Live DOM interaction and native callers are unverified.",
+      "Windows, macOS and full application parity unverified"
     ]
   },
   "dependent": "Do not consider an isolated library an integrated prerequisite.",

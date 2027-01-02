@@ -1,12 +1,12 @@
 # RS Code migration status · 2 January 2027
 
-**Five Rust units have passed isolated Linux checks. Zero production units have migrated.** The reference editor still calls TypeScript. No RS Code binary or hybrid build has been published. The [merge ledger](migration/reports/revisions.json) covers ten development merges through 5443e6a. [PR 24](https://github.com/rtolem00/rscode/pull/24) subsequently merged as [9198aef](https://github.com/rtolem00/rscode/commit/9198aefe9c5fb4883668f7f41fd7db2e584ea33d). The machine counts are dated snapshots.
+**Six Rust units have passed isolated Linux checks. Zero production units have migrated.** The editor still calls TypeScript. No RS Code binary or hybrid build has been published. The [merge ledger](migration/reports/revisions.json) covers twelve development merges through [41dfcaa](https://github.com/rtolem00/rscode/commit/41dfcaab72212a9044959383234d77f8f090a73b). The machine counts are dated snapshots.
 
 [Engineering milestone](https://github.com/rtolem00/rscode/milestone/1) · [Pull requests](https://github.com/rtolem00/rscode/pulls) · [Machine status](migration/reports/status.json) · [Next assignments](migration/migration-queue.json) · [Resume](docs/ONBOARDING.md)
 
 ## Public verification
 
-The [roadmap](ROADMAP.md) pairs each engineering stage with a reproducible example. Start with [the counter experiment](docs/where-the-port-breaks-01.md). [Issue 26](https://github.com/rtolem00/rscode/issues/26) collects independent runs, challenges and corrections. No external result changes migration state. The next example depends on the arithmetic review in #25.
+The [roadmap](ROADMAP.md) pairs each engineering stage with a reproducible example. Start with [the counter experiment](docs/where-the-port-breaks-01.md). [Issue 26](https://github.com/rtolem00/rscode/issues/26) collects independent runs, challenges and corrections. No external result changes migration state. The [ordered triangle experiment](docs/modules/triangle.md) now has independent arithmetic and isolated consumer evidence.
 
 ## Reference and progress
 
@@ -18,7 +18,7 @@ The [roadmap](ROADMAP.md) pairs each engineering stage with a reproducible examp
 | [Dependency analysis](migration/tools/graph/evidence/focus.json) | 17,179 JS/TS inputs, 196,334 imports, 45 declarations in four focused partitions | Resolve 450 missing and 100 computed imports. Review external edges and 21 fixture parse errors. Repository-wide symbol graph incomplete. |
 | Test discovery | 77,571 candidate registrations | Verify actual tests, generated cases, non-JS harnesses and mappings. The candidate count is not an executable test total. |
 | [Upstream reference](migration/reports/upstream.md) | Client transpiled. Node suite had 34,685 passes, 244 pending and 134 failures. Five focused suites passed 107 tests. | No waivers. Reproduce the [26 environment errors and 108 unresolved cases](migration/baseline-exceptions.json), complete install, type checking, application and platform checks. |
-| [Rust coverage](docs/COVERAGE.md) | Separate unit, integration and combined profiles each covered 68/68 lines, 12/12 functions and 16/16 branch outcomes | Coverage is scoped to one Linux library. Production contracts, full application checks, Windows and macOS are open. |
+| [Rust coverage](docs/COVERAGE.md) | Separate unit, integration and combined profiles each covered 83/83 lines, 13/13 functions and 20/20 branch outcomes | Coverage is scoped to one Linux library. Production contracts, full application checks, Windows and macOS are open. |
 
 ## Development library verification
 
@@ -29,15 +29,16 @@ The [roadmap](ROADMAP.md) pairs each engineering stage with a reproducible examp
 | [MIG-000003 · numeric ranges](docs/modules/range.md) | [#6](https://github.com/rtolem00/rscode/issues/6) · [#17](https://github.com/rtolem00/rscode/pull/17) | 4 unit, 1 integration test with 28 scenarios, 10,673 live tuples | Eight importers including layout, lists and tests. |
 | [MIG-000004 · clamp](docs/modules/clamp.md) | [#20](https://github.com/rtolem00/rscode/issues/20) · [#22](https://github.com/rtolem00/rscode/pull/22) | 3 unit, 2 integration, 5,444 inputs | 116 calls in 42 files remain in TypeScript. |
 | [MIG-000005 · request IDs](docs/modules/counter.md) | [#23](https://github.com/rtolem00/rscode/issues/23) · [#24](https://github.com/rtolem00/rscode/pull/24) | 2 unit, 2 integration, 8,203 comparisons | ExtHostWorkspace still manages live searches. |
+| [MIG-000006 · triangle membership](docs/modules/triangle.md) | [#25](https://github.com/rtolem00/rscode/issues/25) · [#29](https://github.com/rtolem00/rscode/pull/29) | 5 unit, 1 integration with 69 calls, 8,223 comparisons | SafeTriangle still runs in the browser. |
 
-All six differential tests (36,899 comparisons) and six documentation tests passed. The [workspace suite](migration/reports/counter-contracts.json) passed 51 tests, including 11 search cases. The three original harnesses passed 51, 29 and 6 tests. The focused runs overlap with upstream suites. Do not add them to the Node baseline count. [Independent QA](migration/reports/qa.json) discovered two surviving integration mutations even with full measured coverage. Disjoint NaN and infinite-bound tests now detect both. All ten deliberate defects were detected individually on the final integration recheck in the initial three units. The new clamp suites each caught ten further mutations.
+All seven differential tests (45,122 comparisons) and seven documentation tests passed. The [workspace suite](migration/reports/counter-contracts.json) passed 51 tests, including 11 search cases. The three original harnesses passed 51, 29 and 6 tests. The focused runs overlap with upstream suites. Do not add them to the Node baseline count. [Independent QA](migration/reports/qa.json) discovered two surviving integration mutations even with full measured coverage. Disjoint NaN and infinite-bound tests now detect both. All ten deliberate defects were detected individually on the final integration recheck in the initial three units. The new clamp suites each caught ten further mutations. The triangle tests initially missed a sign-bit substitution and a relaxed bound. Each suite now catches all nine injected faults.
 
 ## Manual verification and next work
 
 Use [the local gates](docs/TESTING.md) and [browser merge procedure](docs/adr/0002-reference-and-review.md). Pull requests, resolved conversations and the prohibition on administrative bypass remain enforced. GitHub Actions is optional. No hosted results are credited. The supervisor must check the proposed tree, independent evidence and final parents. [Development receipts](migration/reports/revisions.json) record the exact revisions. The duplicate verification drafts were archived without merging.
 
-The [manifest](migration/migration-manifest.json) and [supervisor journal](migration/supervisor-events.json) keep all five units blocked on production integration. Review the [native mapping](migration/source-mapping.json) and [remaining callers](migration/blocked-units.json) before assigning dependents. No legacy implementation has been retired.
+The [manifest](migration/migration-manifest.json) and [supervisor journal](migration/supervisor-events.json) keep all six units blocked on production integration. Review the [native mapping](migration/source-mapping.json) and [remaining callers](migration/blocked-units.json) before assigning dependents. No legacy implementation has been retired.
 
-Next up is [MIG-000006](https://github.com/rtolem00/rscode/issues/25). The [updated ranking](migration/reports/after-counter.json) identifies the triangle membership calculation as the next independent arithmetic candidate. Preserve the original edge exclusions and leave rendering deferred. Revalidate the shared file before assigning it. The [queue](migration/migration-queue.json) also retains baseline, normalization and deferred graphical work.
+Next up is [MIG-000007 · MovingAverage](https://github.com/rtolem00/rscode/issues/28). It ties the formatter at 10 in the [numeric analysis](migration/reports/after-counter.json). Its binary64 state can be tested directly while exact ECMAScript formatting needs further review. Revalidate the shared file after #29. The [queue](migration/migration-queue.json) retains baseline, normalization and deferred graphical work.
 
 Ten role definitions parsed and hosted agents worked in separate checkouts. Standalone CLI discovery remains unverified. No unattended scheduler is running.

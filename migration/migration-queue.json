@@ -8,23 +8,22 @@
     "MIG-000002",
     "MIG-000003",
     "MIG-000004",
-    "MIG-000005"
+    "MIG-000005",
+    "MIG-000006"
   ],
   "next": [
     {
-      "task": "Review next pure numeric leaf",
+      "task": "Revalidate the online mean and its two consumer files",
       "owner": "dependency_analyzer",
-      "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
-      "requires": "Revalidate the graph and resolve the status of #24 before assigning shared files.",
-      "action": "Review the three original tests and SafeTriangle boundary. Characterize floating-point edge behavior in isolation. Keep all visual presentation deferred.",
+      "source": "src/vs/base/common/numbers.ts#MovingAverage",
+      "requires": "Verify #29 and replay the input hashes and symbol graph before assigning shared paths.",
+      "action": "Capture both debounce aggregations and tunnel delay with recorded durations. Preserve update order, binary64 state and integer coercion.",
       "analysis": "migration/reports/after-counter.json",
-      "issue": 25,
-      "id": "MIG-000006",
+      "issue": 28,
+      "id": "MIG-000007",
       "related_tests": {
-        "direct": "src/vs/base/test/common/numbers.test.ts:13,18,23",
-        "indirect": "src/vs/base/test/browser/dom.test.ts:505,521",
-        "assertions_in_indirect_cases": 12,
-        "scope": "SafeTriangle fake element with four adjacent corner pairs including wraparound. Preserve all indirect assertions."
+        "direct": [],
+        "scope": "No direct mean assertions found. Inspect indirect coverage and preserve the original numbers suite."
       }
     },
     {
@@ -62,10 +61,10 @@
   ],
   "ranked_follow_up": [
     {
-      "symbol": "isPointWithinTriangle",
+      "symbol": "MovingAverage",
       "rank": 1,
-      "score": 3,
-      "eligibility": "Isolated arithmetic only"
+      "score": 10,
+      "eligibility": "Isolated class including both fields, update and getter"
     },
     {
       "symbol": "formatTokenCount",
@@ -74,20 +73,14 @@
       "eligibility": "Isolated formatter with ECMAScript number conversion parity required"
     },
     {
-      "symbol": "MovingAverage",
-      "rank": 3,
-      "score": 10,
-      "eligibility": "Isolated class including both fields, update and getter"
-    },
-    {
       "symbol": "SlidingWindowAverage",
-      "rank": 4,
+      "rank": 3,
       "score": 25,
       "eligibility": "Review array capacity, allocation errors and cache behavior before assigning the entire class"
     },
     {
       "symbol": "randomChance",
-      "rank": 5,
+      "rank": 4,
       "score": 27,
       "eligibility": "BLOCKED"
     }
@@ -108,8 +101,11 @@
       "source_unit": "MIG-000006",
       "issue": 25,
       "question": "Does rotating the vertex order change membership for the same point on an edge?",
-      "requires": "Recheck original tests and ordered vertices. Compare with an independently reviewed Rust implementation before claiming parity. No GUI claim."
+      "requires": "Recheck original tests and ordered vertices. Compare with an independently reviewed Rust implementation before claiming parity. No GUI claim.",
+      "engineering_evidence": "docs/modules/triangle.md",
+      "review": "Isolated arithmetic verified in PR 29. Personal communications require owner approval."
     },
     "review": "At each monthly review, record distinct external reruns, confirmed counterexamples, linked corrections and independent reuse in #26. Keep separate from eligibility and production state."
-  }
+  },
+  "tie_break": "Equal score 10 and no production unlocks. MovingAverage has a directly testable arithmetic and state contract. Exact ECMAScript string conversion for formatTokenCount requires a separate review."
 }

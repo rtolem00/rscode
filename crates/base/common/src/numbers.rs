@@ -79,5 +79,39 @@ impl Counter {
     }
 }
 
+/// Test a point against three ordered vertices using Code - OSS arithmetic.
+///
+/// In exact arithmetic the two edges meeting at the first vertex are included
+/// and the opposite edge is excluded. The order matters. Rounding near an edge
+/// can change the answer. Degenerate and nonfinite inputs go through the same
+/// calculation, so a NaN coordinate in the result fails the comparisons.
+///
+/// ```
+/// use rscode_base_common::numbers::is_point_within_triangle;
+/// let [a, b, c] = [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]];
+/// let point = [0.5, 0.5];
+/// assert!(!is_point_within_triangle(point, [a, b, c]));
+/// assert!(is_point_within_triangle(point, [b, c, a]));
+/// ```
+#[must_use]
+pub fn is_point_within_triangle(point: [f64; 2], vertices: [[f64; 2]; 3]) -> bool {
+    let [[ax, ay], [bx, by], [cx, cy]] = vertices;
+    let ac = [cx - ax, cy - ay];
+    let ab = [bx - ax, by - ay];
+    let ap = [point[0] - ax, point[1] - ay];
+
+    let ac_ac = ac[0] * ac[0] + ac[1] * ac[1];
+    let ac_ab = ac[0] * ab[0] + ac[1] * ab[1];
+    let ac_ap = ac[0] * ap[0] + ac[1] * ap[1];
+    let ab_ab = ab[0] * ab[0] + ab[1] * ab[1];
+    let ab_ap = ab[0] * ap[0] + ab[1] * ap[1];
+
+    // Direct division or fused operations would round differently at the boundary.
+    let reciprocal = 1.0 / (ac_ac * ab_ab - ac_ab * ac_ab);
+    let u = (ab_ab * ac_ap - ac_ab * ab_ap) * reciprocal;
+    let v = (ac_ac * ab_ap - ac_ab * ac_ap) * reciprocal;
+    u >= 0.0 && v >= 0.0 && u + v < 1.0
+}
+
 #[cfg(test)]
 mod tests;

@@ -6,7 +6,7 @@
 
 Two deliberately introduced counter faults escaped both the original integration and differential tests. Try the six-value replay and [challenge the result](https://github.com/rtolem00/rscode/issues/26).
 
-Five isolated Rust units have passed Linux checks. The production editor still runs upstream code. No native editor release is available.
+Six isolated Rust units have passed Linux checks. The production editor still runs upstream code. No native editor release is available.
 
 **[Roadmap](ROADMAP.md)** · [Current status and blockers](MIGRATION.md) · [Resume the work](docs/ONBOARDING.md) · [Build](docs/BUILD.md) · [Native coverage](docs/COVERAGE.md) · [Architecture](docs/ARCHITECTURE.md)
 
