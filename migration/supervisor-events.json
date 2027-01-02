@@ -298,5 +298,15 @@
     "id": "MIG-000006",
     "to": "CHARACTERIZED",
     "evidence": "030cb83914d9e274a158de3dfea15a6944e2d81d9869afbba7233e42e33db22d"
+  },
+  {
+    "id": "MIG-000006",
+    "to": "TESTS_PREPARED",
+    "evidence": "f6097b459f7cbef11351547dcfef77047f462e89ee913b4bc4a47ce7d393cbed"
+  },
+  {
+    "id": "MIG-000006",
+    "to": "IMPLEMENTING",
+    "evidence": "5a7b70c6cec4b0677f6f7a6125cd0f8e455711ffff3142963b62f853d038c502"
   }
 ]

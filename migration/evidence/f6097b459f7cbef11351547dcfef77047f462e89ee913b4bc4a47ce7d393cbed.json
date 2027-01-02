@@ -1,0 +1,26 @@
+{
+  "id": "MIG-000006",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "before": "Unit, integration and differential tests failed to compile with E0432 for the missing helper. Oracle output was deterministic.",
+  "expected": {
+    "unit": 4,
+    "integration": 1,
+    "differential": 8223
+  },
+  "consumer_calls": 54,
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests/triangle.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/triangle.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/triangle_differential.rs"
+    }
+  }
+}

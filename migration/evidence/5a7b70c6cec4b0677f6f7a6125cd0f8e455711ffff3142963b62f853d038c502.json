@@ -1,0 +1,12 @@
+{
+  "id": "MIG-000006",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "contract": "Point and ordered vertices are fixed-size f64 pairs. Preserve operation order, multiply by the rounded reciprocal, keep short circuiting and never insert tolerances.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000006/characterization.txt"
+    }
+  }
+}
