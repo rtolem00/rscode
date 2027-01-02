@@ -20,3 +20,7 @@ Link the tracking issue and migration ID. Name the original and destination file
 - [ ] Listed all unverified stages, production consumers, remaining blockers and next actions
 
 Explain each inapplicable check. Recheck the base and head before merging manually in the browser. Preserve commit history. A development merge alone cannot retire a reference implementation or close a blocked migration.
+
+## Public evidence
+
+Which behavior can another engineer verify? Link a pinned example or give the input, command, expected result and observed limit. Distinguish an injected fault from a discovered defect. Explain if behavior is unchanged. Identify the upstream source, human and agent roles, and any correction to an earlier claim. See the [roadmap](https://github.com/rtolem00/rscode/blob/main/ROADMAP.md).

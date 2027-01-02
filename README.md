@@ -1,12 +1,19 @@
 # Rust Studio Code · RS Code
 
-Independent native Rust migration of Code - OSS 1.151.1 for Windows, Linux and macOS. The development branch contains the upstream reference, migration tools, five isolated Rust units and their evidence. The production editor remains Code - OSS. No native editor release is available.
+**Can AI agents port a mature editor to Rust without changing its behavior?** [Ricardo Toledo](https://github.com/rtolem00) leads this open migration of Code - OSS 1.151.1 for Windows, Linux and macOS. Agents implement changes, write tests and review one another's work against the pinned Microsoft source.
 
-**[Current status and blockers](MIGRATION.md)** · [Resume the work](docs/ONBOARDING.md) · [Build](docs/BUILD.md) · [Native coverage](docs/COVERAGE.md) · [Architecture](docs/ARCHITECTURE.md)
+**[Where the Port Breaks · Which test catches request ID 16,777,217?](docs/where-the-port-breaks-01.md)**
+
+Two deliberately introduced counter faults escaped both the original integration and differential tests. Try the six-value replay and [challenge the result](https://github.com/rtolem00/rscode/issues/26).
+
+Five isolated Rust units have passed Linux checks. The production editor still runs upstream code. No native editor release is available.
+
+**[Roadmap](ROADMAP.md)** · [Current status and blockers](MIGRATION.md) · [Resume the work](docs/ONBOARDING.md) · [Build](docs/BUILD.md) · [Native coverage](docs/COVERAGE.md) · [Architecture](docs/ARCHITECTURE.md)
 
 Microsoft's original documentation follows. Its product links, services, distribution terms and support channels describe the upstream project. RS Code is independent of Microsoft. Preserve [LICENSE.txt](LICENSE.txt) and [third-party notices](ThirdPartyNotices.txt).
 
----
+<details>
+<summary>Microsoft’s original Code - OSS README</summary>
 
 # Visual Studio Code - Open Source ("Code - OSS")
 [![Feature Requests](https://img.shields.io/github/issues/microsoft/vscode/feature-request.svg)](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
@@ -84,3 +91,5 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 Copyright (c) Microsoft Corporation. All rights reserved.
 
 Licensed under the [MIT](LICENSE.txt) license.
+
+</details>

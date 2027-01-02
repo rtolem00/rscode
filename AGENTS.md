@@ -8,6 +8,10 @@ Agents implement Rust, tests, builds, reviews, documentation and GitHub operatio
 
 Keep GUI last. Preserve UTF-16 indices, numeric semantics, event order, cancellation and compatibility-sensitive names. Avoid runtime bridges. A Rust library passing isolated tests does not replace production code. Preserve security boundaries. Do not import proprietary assets or enable Microsoft distribution services. Record blockers, responsible roles and evidence. Recover independently and continue other eligible work. Escalate only genuine access, licensing or strategic decisions.
 
+## Public verification
+
+Follow the [roadmap](ROADMAP.md) alongside engineering work. At planning time identify the user-visible consequence or the behavior another team can test. For each PR link a reproducible check and its limits, or explain why behavior is unchanged. Independent QA checks public claims against the tested tree. The documentation engineer credits upstream, Ricardo Toledo as project lead, agent work and consenting contributors accurately. Log corrections and independent reruns in [#26](https://github.com/rtolem00/rscode/issues/26). Separate outside evidence from internal checks and production readiness. Never change engineering priority for publicity or post to personal accounts without authorization.
+
 ## Retained upstream guidance
 
 # VS Code Agents Instructions
