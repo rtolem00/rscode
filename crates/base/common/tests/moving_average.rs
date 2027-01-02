@@ -37,11 +37,11 @@ fn native_means_drive_both_debounce_defaults_in_observed_order() {
 
     // The outer mean asks each feature for its default, which computes an
     // inner mean. Instance creation order can differ from first update order.
-    let mut means: [MovingAverage; 89] = std::array::from_fn(|_| MovingAverage::default());
-    let mut finished = [false; 89];
+    let mut means: [MovingAverage; 117] = std::array::from_fn(|_| MovingAverage::default());
+    let mut finished = [false; 117];
     let (requests, remainder) = capture.stdout.as_chunks::<REQUEST>();
     assert!(remainder.is_empty(), "truncated debounce request");
-    assert_eq!(requests.len(), 125 + means.len());
+    assert_eq!(requests.len(), 165 + means.len());
     let mut replies = Vec::with_capacity(requests.len() * REPLY);
     for request in requests {
         let id = u32::from_be_bytes(request[..4].try_into().unwrap()) as usize;
@@ -66,7 +66,7 @@ fn native_means_drive_both_debounce_defaults_in_observed_order() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    assert_eq!(output.stdout, b"verified 89 214\n");
+    assert_eq!(output.stdout, b"verified 117 282\n");
 
     // A shorter successful prefix or ignored extra answer would mask drift.
     expect_rejection(&replies[..replies.len() - REPLY], "missing reply");

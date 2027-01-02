@@ -40,6 +40,17 @@ fn cancellation_and_inexact_division_round_at_each_step() {
     for (sample, expected) in [(1e16, 1e16), (1.0, 5e15), (-1e16, 0.0)] {
         check_update(&mut mean, sample, expected);
     }
+    // A reciprocal rounded before multiplication gives 113.99999999999999.
+    // The actual consumer would truncate that value to 113 milliseconds.
+    let mut delays = MovingAverage::default();
+    for (sample, expected) in [
+        (103.0, 103.0),
+        (70.0, 86.5),
+        (233.0, 135.33333333333334),
+        (50.0, 114.0),
+    ] {
+        check_update(&mut delays, sample, expected);
+    }
     let mut impulse = MovingAverage::default();
     check_update(&mut impulse, 1.0, 1.0);
     for expected in [

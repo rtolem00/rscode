@@ -97,7 +97,10 @@ function model(id) {
 // The exact mean is 122 in either order. Reverse accumulation lands one
 // binary64 step below it, and the service truncates before choosing a delay.
 const samples = [76, 91, 126, 130, 149, 160];
-for (const [values, expected] of [[samples, 122], [samples.toReversed(), 121]]) {
+// With the four other samples a rounded reciprocal would change 114 to 113.
+for (const [values, expected] of [
+	[samples, 122], [samples.toReversed(), 121], [[103, 70, 233, 50], 114]
+]) {
 	const oneFeature = feature(freshService());
 	const manyFeatures = freshService();
 	assert.equal(oneFeature.default(), 75);
@@ -120,6 +123,20 @@ const second = feature(owner);
 assert.equal(second.default(), 81);
 second.update(model('c'), 122.75);
 assert.equal(feature(owner).default(), 101);
+
+// Exceptional arithmetic affects later reads. Preserve the raw values in the
+// trace even when the public integer fallback produces the same default.
+for (const values of [
+	[Number.MIN_VALUE, 0, -Number.MIN_VALUE],
+	[Number.MAX_VALUE, -Number.MAX_VALUE, 0],
+	[Infinity, 1, 0], [1e16, 1, -1e16]
+]) {
+	const info = feature(freshService());
+	for (const [id, sample] of values.entries()) {
+		info.update(model(id), sample);
+	}
+	assert.equal(info.default(), 75);
+}
 
 // Coerce the raw window average to int32 before fallback and clamping.
 for (const [value, expected] of [
