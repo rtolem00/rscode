@@ -1,0 +1,27 @@
+{
+  "id": "MIG-000006",
+  "to": "CHARACTERIZED",
+  "attempt": 0,
+  "scope": "Unmodified numbers.ts in Code - OSS 1.151.1, with Node 24.24.0 and TypeScript API 6.0.3. Preserve the three original assertions, rounding across all corner orders, degeneracies and nonfinite inputs.",
+  "golden_sha256": "6899fed0f42734d844e74aa494a034295ec395b2b14873375c15a9afc5a36ea3",
+  "direct_cases": 31,
+  "differential_rows": 8223,
+  "consumer": {
+    "source": "migration/tests/MIG-000006/consumer.mjs",
+    "originalCases": 2,
+    "originalAssertions": 12,
+    "additionalCases": 8,
+    "helperCalls": 54,
+    "verified": "The recorded TypeScript answers replayed all assertions. Replaying a wrong first answer failed at call zero. A first-pair miss at (10,10) succeeds on the second pair. No rendering exercised."
+  },
+  "checks": {
+    "upstreamOracle": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000006/oracle.mjs"
+    },
+    "boundaryCases": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000006/characterization.txt"
+    }
+  }
+}
