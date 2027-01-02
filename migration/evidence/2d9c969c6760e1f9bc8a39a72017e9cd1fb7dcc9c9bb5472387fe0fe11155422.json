@@ -1,0 +1,19 @@
+{
+  "id": "MIG-000006",
+  "to": "IMPLEMENTED",
+  "attempt": 0,
+  "revision": "d96750ba812f75e33e62bb4fc2cdd9e7e8f8d731",
+  "remote": "b0030b7202be550ecc392d1961427b834c6954df",
+  "crateTree": "02d319b1e8c5631304c800bfa8e58b77aaf126dd",
+  "tests_revision": "1c70064b20c6854aff2fcf900b1a5852df012bf7",
+  "checks": {
+    "rustBuild": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-triangle.json"
+    },
+    "implementationCommit": {
+      "result": "pass",
+      "artifact": "b0030b7202be550ecc392d1961427b834c6954df"
+    }
+  }
+}

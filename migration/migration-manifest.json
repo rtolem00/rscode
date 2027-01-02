@@ -429,11 +429,71 @@
       "retry_history": [
         "Initial IT and differential comparisons did not detect binary32 rounding or premature wrapping at the safe integer limit. Added consumer and differential checks across 2^24. Private seed remains necessary for 2^53."
       ]
+    },
+    {
+      "id": "MIG-000006",
+      "state": "BLOCKED",
+      "stopped_at": "INTEGRATING",
+      "source": "src/vs/base/common/numbers.ts",
+      "source_blob": "423eee869140f4dcff8efd6ce2a2d30a1f30c4f9",
+      "scope": "isPointWithinTriangle",
+      "target": "crates/base/common/src/numbers.rs",
+      "target_blob": "92d7f5eaf2ce291fe27b8f18060dece32921e82f",
+      "owner": "base/common",
+      "assigned_role": "rust_engineer",
+      "branch": "migration/MIG-000006-triangle",
+      "issue": 25,
+      "pr": 29,
+      "remote_commit": "b0030b7202be550ecc392d1961427b834c6954df",
+      "local_commit": "d96750ba812f75e33e62bb4fc2cdd9e7e8f8d731",
+      "tests_revision": "1c70064b20c6854aff2fcf900b1a5852df012bf7",
+      "tests_local": "e70e9a29b8ecdd094f0921baf914ad48e8752307",
+      "graph": {
+        "fingerprint": "c42c50a6126150f62b0fef1a14921051aad682fb750da11cb4d7a2d4d36a399d",
+        "report": "migration/reports/after-counter.json",
+        "direct_module_importers": 60,
+        "call_sites": 1,
+        "direct_caller_files": 1,
+        "essential_application_runtime_outside_unit": [],
+        "local_scores": [
+          {
+            "symbol": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+            "score": 3
+          }
+        ],
+        "candidate_approved_for_isolated_work": true,
+        "eligible_for_integration": false
+      },
+      "contract": "docs/modules/triangle.md",
+      "test_mapping": "migration/tests/MIG-000006/README.md",
+      "unit_test": "crates/base/common/src/numbers/tests/triangle.rs",
+      "integration_test": "crates/base/common/tests/triangle.rs",
+      "differential_test": "crates/base/common/tests/triangle_differential.rs",
+      "linux": {
+        "unit_passed": 5,
+        "integration_passed": 1,
+        "consumer_calls": 69,
+        "differential_cases_passed": 8223,
+        "docs_passed": 1,
+        "coverage_report": "migration/reports/coverage/2027-01-02-linux-x86_64-triangle.json"
+      },
+      "qa": "migration/reports/qa.json",
+      "documentation": "Vertex ordering, reciprocal rounding, consumer test map and removal conditions",
+      "production_integrated": false,
+      "legacy_removed": false,
+      "remaining_blockers": [
+        "SafeTriangle.contains still calls the TypeScript helper. The isolated test replays native decisions through the original class with a fake element. Live DOM interaction and native callers are unverified.",
+        "Windows, macOS and full application parity unverified"
+      ],
+      "retry_history": [
+        "QA found that integration accepted a relaxed bound and both unit and integration accepted a sign-bit test. Added adjacent values and signed-zero cases. All three suites now reject each of nine faults.",
+        "Discarded an interim coverage rerun that mixed the 67-call test build with the 69-call input. Reran three clean profiles at the fixed tests revision."
+      ]
     }
   ],
   "production_migrations": 0,
-  "merged_prs": 10,
+  "merged_prs": 12,
   "runtime_bridges": 0,
   "active_reservations": {},
-  "merges_verified_through": "5443e6adcef30e1e9ea6eeac7146661f6be6cd7c"
+  "merges_verified_through": "41dfcaab72212a9044959383234d77f8f090a73b"
 }

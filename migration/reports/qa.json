@@ -8,7 +8,8 @@
     17,
     18,
     22,
-    24
+    24,
+    29
   ],
   "evidence": [
     {
@@ -163,6 +164,46 @@
         "integration": 7,
         "differential": 7
       }
+    },
+    {
+      "ids": [
+        "MIG-000006"
+      ],
+      "pr": 29,
+      "revision": "1c70064b20c6854aff2fcf900b1a5852df012bf7",
+      "local": "e70e9a29b8ecdd094f0921baf914ad48e8752307",
+      "production_unchanged": true,
+      "coverage": "migration/reports/coverage/2027-01-02-linux-x86_64-triangle.json",
+      "checks": [
+        "Independent debug and release runs passed 5 triangle unit tests, 1 integration test with 69 calls and 1 differential test with 8,223 inputs. Documentation example passed.",
+        "Supervisor verified 86 upstream regressions and clean unit, integration and combined coverage profiles."
+      ],
+      "initial_detected_of_nine": {
+        "unit": 8,
+        "integration": 7,
+        "differential": 9
+      },
+      "final_detected_of_nine": {
+        "unit": 9,
+        "integration": 9,
+        "differential": 9
+      },
+      "mutations_first_rejected_consumer_index_zero_based": {
+        "inclusive opposite edge": 14,
+        "strict u": 0,
+        "strict v": 15,
+        "direct divisions": 42,
+        "omit u bound": 2,
+        "omit v bound": 1,
+        "tolerate negative epsilon": 54,
+        "binary32 sum": 42,
+        "positive sign bit checks": 67
+      },
+      "independent_recheck": "All nine modified debug builds compiled. Each failed independently in all three test suites. The production implementation was unchanged throughout the test corrections.",
+      "limits": [
+        "SafeTriangle.contains still calls the TypeScript helper. The isolated test replays native decisions through the original class with a fake element. Live DOM interaction and native callers are unverified.",
+        "Windows, macOS and full application parity unverified"
+      ]
     }
   ],
   "unverified": [

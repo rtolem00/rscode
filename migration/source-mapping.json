@@ -15,7 +15,8 @@
         "MIG-000002",
         "MIG-000003",
         "MIG-000004",
-        "MIG-000005"
+        "MIG-000005",
+        "MIG-000006"
       ]
     },
     {
@@ -80,6 +81,24 @@
       "id": "MIG-000003",
       "source": "src/vs/base/common/range.ts",
       "target": "crates/base/common/src/range.rs",
+      "consumer_status": "TypeScript retained"
+    },
+    {
+      "id": "MIG-000004",
+      "source": "src/vs/base/common/numbers.ts#clamp",
+      "target": "crates/base/common/src/numbers.rs",
+      "consumer_status": "TypeScript retained"
+    },
+    {
+      "id": "MIG-000005",
+      "source": "src/vs/base/common/numbers.ts#Counter",
+      "target": "crates/base/common/src/numbers.rs",
+      "consumer_status": "TypeScript retained"
+    },
+    {
+      "id": "MIG-000006",
+      "source": "src/vs/base/common/numbers.ts#isPointWithinTriangle",
+      "target": "crates/base/common/src/numbers.rs",
       "consumer_status": "TypeScript retained"
     }
   ]

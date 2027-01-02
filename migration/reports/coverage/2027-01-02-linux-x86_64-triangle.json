@@ -1,0 +1,271 @@
+{
+  "previous_report": "2027-01-02-linux-x86_64-counter.json",
+  "date": "2027-01-02",
+  "platform": "x86_64-unknown-linux-gnu",
+  "rust": "1.101.0",
+  "node": "24.24.0",
+  "typescript_api": "6.0.3",
+  "coverage_toolchain": "nightly-2026-12-20",
+  "cargo_llvm_cov": "0.9.4",
+  "crate": "rscode-base-common",
+  "implementation": "b0030b7202be550ecc392d1961427b834c6954df",
+  "local_source": "d96750ba812f75e33e62bb4fc2cdd9e7e8f8d731",
+  "crates": "65fea2b534ef1919162a383b7f4ebe3cf1af1060",
+  "scope": "Isolated library only. Paired values are covered and instrumented counts. The combined lane includes differential tests. Unit and integration profiles are independent and exclude differential runs.",
+  "suites": {
+    "ut": {
+      "passed": 20,
+      "crate": {
+        "lines": [
+          83,
+          83
+        ],
+        "functions": [
+          13,
+          13
+        ],
+        "branches": [
+          20,
+          20
+        ],
+        "regions": [
+          113,
+          113
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            38,
+            38
+          ],
+          "functions": [
+            7,
+            7
+          ],
+          "branches": [
+            8,
+            8
+          ],
+          "regions": [
+            69,
+            69
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "8a1c0b31afa9acdf7e2aa7261868bf0dd91f914a2715046e7747d91aee60bc20"
+    },
+    "it": {
+      "passed": 10,
+      "crate": {
+        "lines": [
+          83,
+          83
+        ],
+        "functions": [
+          13,
+          13
+        ],
+        "branches": [
+          20,
+          20
+        ],
+        "regions": [
+          113,
+          113
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            38,
+            38
+          ],
+          "functions": [
+            7,
+            7
+          ],
+          "branches": [
+            8,
+            8
+          ],
+          "regions": [
+            69,
+            69
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "0d57262498fedd80c4b1fa09de798b8a9f5edbf4dfd0cc12682f5f7ea2c8f03c"
+    },
+    "combined": {
+      "passed": 37,
+      "crate": {
+        "lines": [
+          83,
+          83
+        ],
+        "functions": [
+          13,
+          13
+        ],
+        "branches": [
+          20,
+          20
+        ],
+        "regions": [
+          113,
+          113
+        ]
+      },
+      "modules": {
+        "numbers.rs": {
+          "lines": [
+            38,
+            38
+          ],
+          "functions": [
+            7,
+            7
+          ],
+          "branches": [
+            8,
+            8
+          ],
+          "regions": [
+            69,
+            69
+          ]
+        },
+        "range.rs": {
+          "lines": [
+            36,
+            36
+          ],
+          "functions": [
+            4,
+            4
+          ],
+          "branches": [
+            10,
+            10
+          ],
+          "regions": [
+            34,
+            34
+          ]
+        },
+        "uint.rs": {
+          "lines": [
+            9,
+            9
+          ],
+          "functions": [
+            2,
+            2
+          ],
+          "branches": [
+            2,
+            2
+          ],
+          "regions": [
+            10,
+            10
+          ]
+        }
+      },
+      "uncovered": [],
+      "profile_sha256": "1fd380063730d453713d1c37c975a7d73ea75599d2dccb1d59e3a9d577c25865"
+    }
+  },
+  "contracts": [
+    "Native IDs with original ExtHostWorkspace search callbacks in two workspaces, early cancellation, overlap, fan-out, mid-flight cancellation, rejection and completion",
+    "24 debounce sessions and 7 numeric notebook selections",
+    "28 range scenarios, grid insertion and integer conversion contracts",
+    "Workspace requests spanning the binary32 precision boundary using public counter increments. No public test seed.",
+    "SafeTriangle executes 12 original assertions and 16 additional checks with 69 ordered Rust decisions compared to the pinned helper."
+  ],
+  "unverified": [
+    "non-Linux hosts",
+    "live search provider",
+    "application execution",
+    "complete production integration",
+    "Live DOM and hover behavior",
+    "Separate branch instrumentation for the final triangle comparison. Both boolean results checked and the inclusive mutation rejected."
+  ],
+  "tests_revision": "1c70064b20c6854aff2fcf900b1a5852df012bf7",
+  "tests_local": "e70e9a29b8ecdd094f0921baf914ad48e8752307"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "MIG-000006",
+  "to": "UNIT_VERIFIED",
+  "attempt": 0,
+  "revision": "d96750ba812f75e33e62bb4fc2cdd9e7e8f8d731",
+  "suite": "UNIT",
+  "coverage": {
+    "lines": {
+      "covered": 83,
+      "total": 83
+    },
+    "functions": {
+      "covered": 13,
+      "total": 13
+    },
+    "branches": {
+      "covered": 20,
+      "total": 20
+    },
+    "regions": {
+      "covered": 113,
+      "total": 113
+    }
+  },
+  "tests": 5,
+  "crate_tests": 20,
+  "checks": {
+    "unitTests": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests/triangle.rs"
+    },
+    "unitCoverage": {
+      "result": "pass",
+      "artifact": "migration/reports/coverage/2027-01-02-linux-x86_64-triangle.json"
+    }
+  }
+}

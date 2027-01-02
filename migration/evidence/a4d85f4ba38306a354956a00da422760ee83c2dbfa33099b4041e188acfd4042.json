@@ -1,0 +1,11 @@
+{
+  "id": "MIG-000006",
+  "to": "BLOCKED",
+  "attempt": 0,
+  "revision": "d96750ba812f75e33e62bb4fc2cdd9e7e8f8d731",
+  "reason": "SafeTriangle.contains still calls the TypeScript helper. The isolated test replays native decisions through the original class with a fake element. Live DOM interaction and native callers are unverified.",
+  "artifact": "docs/modules/triangle.md",
+  "recovery": "Recheck once native pointer handling is ready. Retain the original until the caller and platform checks pass.",
+  "issue": "https://github.com/rtolem00/rscode/issues/25",
+  "legacyRetained": true
+}

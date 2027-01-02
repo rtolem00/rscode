@@ -1,0 +1,21 @@
+{
+  "id": "MIG-000006",
+  "to": "INTEGRATING",
+  "attempt": 0,
+  "revision": "d96750ba812f75e33e62bb4fc2cdd9e7e8f8d731",
+  "contracts": [
+    "crates/base/common/tests/triangle.rs"
+  ],
+  "isolatedIntegration": "migration/reports/coverage/2027-01-02-linux-x86_64-triangle.json",
+  "oracle": "migration/tests/MIG-000006/consumer.mjs",
+  "differential": {
+    "calls": 8223
+  },
+  "production_integrated": false,
+  "checks": {
+    "integrationPlan": {
+      "result": "pass",
+      "artifact": "docs/modules/triangle.md"
+    }
+  }
+}
