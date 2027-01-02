@@ -113,5 +113,51 @@ pub fn is_point_within_triangle(point: [f64; 2], vertices: [[f64; 2]; 3]) -> boo
     u >= 0.0 && v >= 0.0 && u + v < 1.0
 }
 
+/// Online mean used by language-feature debounce and delay calculations.
+///
+/// The initial value is positive zero. Each stream owns its state. The order of
+/// updates can affect the result, including which side of an integer it falls on.
+///
+/// ```
+/// use rscode_base_common::numbers::MovingAverage;
+/// let mut mean = MovingAverage::default();
+/// assert_eq!(mean.update(1.0), 1.0);
+/// assert_eq!(mean.update(3.0), 2.0);
+/// assert_eq!(mean.update(8.0), 4.0);
+/// assert_eq!(mean.value(), 4.0);
+/// ```
+pub struct MovingAverage {
+    // Divisor for the next sample. Like a JavaScript number, this stops
+    // advancing when adding one can no longer change the binary64 value.
+    count: f64,
+    value: f64,
+}
+
+impl Default for MovingAverage {
+    fn default() -> Self {
+        Self {
+            count: 1.0,
+            value: 0.0,
+        }
+    }
+}
+
+impl MovingAverage {
+    /// Include one sample and return the updated value.
+    ///
+    /// Subtraction can overflow even for finite inputs. Preserve the original
+    /// rounding order and let infinities and NaNs propagate through the stream.
+    pub fn update(&mut self, sample: f64) -> f64 {
+        self.value += (sample - self.value) / self.count;
+        self.count += 1.0;
+        self.value
+    }
+
+    /// Read the current mean without consuming a sample.
+    pub fn value(&self) -> f64 {
+        self.value
+    }
+}
+
 #[cfg(test)]
 mod tests;

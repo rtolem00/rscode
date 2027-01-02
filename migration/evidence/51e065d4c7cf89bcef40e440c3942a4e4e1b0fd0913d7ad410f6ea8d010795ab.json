@@ -1,0 +1,27 @@
+{
+  "id": "MIG-000007",
+  "to": "TESTS_PREPARED",
+  "attempt": 0,
+  "before": "Rust targets fail to compile before the port with E0432. All original reference traces captured independently.",
+  "expected": {
+    "unit": 5,
+    "integration": 2,
+    "differential": 8528
+  },
+  "debounce_calls": 214,
+  "delay_calls": 15,
+  "checks": {
+    "unitCases": {
+      "result": "pass",
+      "artifact": "crates/base/common/src/numbers/tests/moving_average.rs"
+    },
+    "integrationContracts": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/moving_average.rs"
+    },
+    "differentialInputs": {
+      "result": "pass",
+      "artifact": "crates/base/common/tests/moving_average_differential.rs"
+    }
+  }
+}

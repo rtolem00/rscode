@@ -1,0 +1,12 @@
+{
+  "id": "MIG-000007",
+  "to": "IMPLEMENTING",
+  "attempt": 0,
+  "contract": "Own independent f64 fields for running value and divisor. Use the previous divisor before incrementing it. Preserve operation order and do not round or sanitize the value.",
+  "checks": {
+    "contractsReviewed": {
+      "result": "pass",
+      "artifact": "migration/tests/MIG-000007/characterization.txt"
+    }
+  }
+}

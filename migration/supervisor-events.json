@@ -353,5 +353,15 @@
     "id": "MIG-000007",
     "to": "CHARACTERIZED",
     "evidence": "f225a19ddf8d55324f4295dd2ce48716d1f792ed173f65cbaeaf2861fbab54a5"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "TESTS_PREPARED",
+    "evidence": "51e065d4c7cf89bcef40e440c3942a4e4e1b0fd0913d7ad410f6ea8d010795ab"
+  },
+  {
+    "id": "MIG-000007",
+    "to": "IMPLEMENTING",
+    "evidence": "03dd7df1b3e1d12a070607da4b7db7ec838e56fa0e447e1f2a6db20c3e75836b"
   }
 ]
